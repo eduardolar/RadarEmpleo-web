@@ -1198,8 +1198,112 @@ kbd {
 .decision-titulo { font: 800 1.45rem/1.15 var(--display); margin: 18px 0 8px; }
 .decision p { margin: 0; color: var(--tinta); }
 
-/* Con Claude: bloque dentro de «Qué hace», tras las pestañas */
+/* Con Claude: bloque dentro de «Qué hace», tras las pestañas. Un recorrido de
+   pictogramas; la marca de cada paso dice quién lo hace (asterisco = Claude,
+   cursor lima = decido yo), con forma distinta y no solo color. */
 .con-claude { margin-top: clamp(80px, 10vw, 140px); }
+.con-claude .cabecera { max-width: none; margin-bottom: 20px; }
+.marca {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+}
+.marca svg { width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.marca-claude { background: var(--tinta); }
+.marca-claude svg { stroke: var(--blanco); }
+.marca-yo { background: var(--lima); }
+.marca-yo svg path { fill: var(--tinta); stroke: var(--tinta); stroke-width: 1.4; }
+.marca-yo svg .marca-clic { fill: none; stroke-width: 2; }
+.claude-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  font: 700 .875rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.claude-leyenda li { display: flex; align-items: center; gap: 10px; }
+
+.claude-pasos, .claude-ramas { margin: 0; padding: 0; list-style: none; display: grid; }
+.claude-pasos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px; }
+.paso {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 26px 14px 18px;
+  text-align: center;
+  background: var(--blanco);
+  border: 2px solid var(--tinta);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+.paso-yo { box-shadow: 6px 6px 0 var(--lima-texto); border-width: 3px; }
+/* Flecha entre pasos del recorrido */
+.claude-pasos .paso + .paso::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  translate: 0 -50%;
+  background: var(--tinta);
+  clip-path: polygon(0 38%, 55% 38%, 55% 10%, 100% 50%, 55% 90%, 55% 62%, 0 62%);
+}
+.paso-yo + .paso::before, .claude-pasos .paso-yo::before { left: -33px; }
+.paso-marcas { position: absolute; top: -15px; right: 10px; display: flex; gap: 4px; }
+.paso-icono {
+  width: clamp(64px, 6.5vw, 84px);
+  height: auto;
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.paso-icono .papel { fill: var(--blanco); }
+.paso-icono .sombra { fill: var(--tinta); }
+.paso-icono .acento { fill: var(--lima); }
+.paso-icono .tinta { fill: var(--tinta); }
+.paso-texto { font: 800 1.125rem/1.2 var(--display); text-wrap: balance; }
+
+.claude-aparte { margin-top: 34px; }
+.claude-aparte-titulo { margin: 0 0 18px; font: 700 .875rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--lima-texto); }
+.claude-ramas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.paso-rama { flex-direction: row; text-align: left; padding: 16px 18px; gap: 16px; }
+.paso-rama .paso-icono { width: 52px; flex: none; }
+.claude-matices { margin: 30px 0 0; max-width: none; font-size: .9375rem; line-height: 1.6; color: var(--lapiz); }
+
+@media (max-width: 900px) {
+  /* Móvil: tira vertical compacta, icono a la izquierda y la flecha hacia abajo */
+  .claude-pasos { grid-template-columns: 1fr; gap: 22px; }
+  .claude-pasos .paso { flex-direction: row; text-align: left; padding: 10px 16px; gap: 16px; }
+  .claude-pasos .paso-icono, .paso-rama .paso-icono { width: 44px; flex: none; }
+  .claude-pasos .paso + .paso::before, .claude-pasos .paso-yo::before {
+    left: 34px;
+    top: -21px;
+    width: 18px;
+    height: 18px;
+    translate: 0 0;
+    rotate: 90deg;
+  }
+  .paso-marcas { top: 50%; right: 12px; translate: 0 -50%; }
+  .paso-texto { font-size: 1.0625rem; padding-right: 68px; }
+  .claude-aparte { margin-top: 26px; }
+  .claude-ramas { grid-template-columns: 1fr; gap: 14px; }
+  .paso-rama { padding: 10px 16px; }
+  .claude-leyenda { margin-bottom: 20px; }
+}
 
 @media (max-width: 760px) {
   .decisiones { grid-template-columns: 1fr; }

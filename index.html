@@ -416,40 +416,63 @@
           <header class="cabecera revela">
             <p class="antetitulo">// Con Claude</p>
             <h2 class="h2" id="titulo-con-claude">Claude propone, <span class="subrayado">decido yo</span></h2>
-            <p class="entradilla">La app lanza Claude Code en mi PC para unas tareas fijas. No hay chat: cada tarea tiene su plantilla. Va con mi suscripción y tiene un tope de uso al día.</p>
+            <p class="entradilla">La app lanza Claude Code en mi PC para unas tareas fijas. Los clics que cuentan son míos.</p>
           </header>
-          <ul class="decisiones">
-            <li class="decision revela">
-              <span class="decision-codigo">encaje</span>
-              <h3 class="decision-titulo">¿Encaja la oferta?</h3>
-              <p>Descarga la oferta y la compara con mi perfil. Me dice qué encaja y qué falta. Si ya no está publicada, me propone descartarla.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">rastreo</span>
-              <h3 class="decision-titulo">Ofertas nuevas</h3>
-              <p>Con <strong>Lanzar rastreo</strong> busca ofertas que encajen con mi perfil y las deja en la bandeja.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">CV + carta</span>
-              <h3 class="decision-titulo">El CV y la carta, para esa oferta</h3>
-              <p>Un Claude adapta los textos y otro los revisa: nada inventado y todo en una página. La app deja el Word y el PDF en la carpeta de la semana. Mi CV original no se toca.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">correo</span>
-              <h3 class="decision-titulo">El último clic es mío</h3>
-              <p>Veo la vista previa y el correo solo sale cuando pulso <strong>Enviar correo</strong>. ¿He retocado el Word a mano? <strong>Ya lo he corregido</strong> saca el PDF nuevo y lo pone en el correo. De momento está en pruebas: solo envía a mi propia cuenta.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">perfil</span>
-              <h3 class="decision-titulo">Un perfil que se edita</h3>
-              <p>Cambio los filtros y el stack desde el PC, por secciones. Claude puede proponer mejoras y acepto una a una las que quiero.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">agentes</span>
-              <h3 class="decision-titulo">Todo a la vista</h3>
-              <p>Una página con las últimas tareas: hecha, en curso o no ha salido. Con <strong>Cancelar</strong> y <strong>Reintentar</strong>. Y en Ajustes, cuánto llevo usado hoy.</p>
-            </li>
+
+          <ul class="claude-leyenda revela" aria-label="Leyenda">
+            <li><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg></span>Claude hace</li>
+            <li><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg></span>Decido yo</li>
           </ul>
+
+          <ol class="claude-pasos revela">
+            <li class="paso">
+              <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude:</span></span></span>
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M20 12h24l10 10v38H20z"/><path class="papel" d="M16 8h24l10 10v38H16z"/><path d="M40 8v10h10"/><rect class="acento" x="23" y="17" width="12" height="7"/><path d="M23 32h20M23 40h20M23 48h12"/></svg>
+              <span class="paso-texto">La oferta<span class="sr-only">: Claude la descarga.</span></span>
+            </li>
+            <li class="paso paso-yo">
+              <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude propone</span></span><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg><span class="sr-only"> y decido yo:</span></span></span>
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><circle class="papel" cx="25" cy="32" r="16"/><circle class="papel" cx="39" cy="32" r="16"/><path class="acento" d="M32 17.7a16 16 0 0 1 0 28.6a16 16 0 0 1 0-28.6z"/><circle cx="25" cy="32" r="16" fill="none"/><circle cx="39" cy="32" r="16" fill="none"/></svg>
+              <span class="paso-texto">¿Encaja con mi perfil?<span class="sr-only"> Claude la compara con mi perfil y yo acepto o la descarto.</span></span>
+            </li>
+            <li class="paso">
+              <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude</span></span><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only"> y otro Claude:</span></span></span>
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="papel" d="M26 6h26v38H26z"/><path class="sombra" d="M18 22h26v40H18z"/><path class="papel" d="M14 18h26v40H14z"/><path d="M20 30h14M20 37h14M20 44h9"/><circle class="acento" cx="46" cy="48" r="11"/><path d="m41 48 4 4 6-7"/></svg>
+              <span class="paso-texto">CV&nbsp;y&nbsp;carta, revisados<span class="sr-only">: un Claude los adapta a la oferta y otro los revisa.</span></span>
+            </li>
+            <li class="paso">
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="papel" d="M5 32c7-12 16-18 27-18s20 6 27 18c-7 12-16 18-27 18S12 44 5 32z"/><circle class="acento" cx="32" cy="32" r="10"/><circle class="tinta" cx="32" cy="32" r="3.5"/></svg>
+              <span class="paso-texto">Vista previa<span class="sr-only">: veo el correo con el CV y la carta antes de enviarlo.</span></span>
+            </li>
+            <li class="paso paso-yo">
+              <span class="paso-marcas"><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg><span class="sr-only">Decido yo:</span></span></span>
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M12 20h44v32H12z"/><path class="papel" d="M8 16h44v32H8z"/><path d="m8 18 22 16 22-16"/><path class="acento" d="M42 6l18 8-18 8 3-8z"/></svg>
+              <span class="paso-texto">Enviar correo<span class="sr-only">: el correo solo sale cuando pulso el botón.</span></span>
+            </li>
+          </ol>
+
+          <div class="claude-aparte revela">
+            <p class="claude-aparte-titulo">Y además</p>
+            <ul class="claude-ramas">
+              <li class="paso paso-rama">
+                <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude:</span></span></span>
+                <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><circle class="papel" cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="13" fill="none"/><path d="M32 32 49 15"/><circle class="acento" cx="41" cy="40" r="5"/></svg>
+                <span class="paso-texto">Rastreo de ofertas nuevas<span class="sr-only">: con Lanzar rastreo, Claude busca ofertas que encajen con mi perfil.</span></span>
+              </li>
+              <li class="paso paso-rama paso-yo">
+                <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude propone</span></span><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg><span class="sr-only"> y decido yo:</span></span></span>
+                <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><circle class="papel" cx="28" cy="22" r="11"/><path class="papel" d="M8 56c0-12 9-19 20-19s20 7 20 19z"/><circle class="acento" cx="49" cy="17" r="10"/><path d="M49 12v10M44 17h10"/></svg>
+                <span class="paso-texto">Perfil: mejoras que acepto<span class="sr-only">. Claude propone mejoras y acepto una a una las que quiero.</span></span>
+              </li>
+              <li class="paso paso-rama paso-yo">
+                <span class="paso-marcas"><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg><span class="sr-only">Decido yo:</span></span></span>
+                <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M12 12h46v46H12z"/><path class="papel" d="M8 8h46v46H8z"/><rect class="acento" x="15" y="16" width="9" height="9"/><path d="M30 20.5h17M30 31.5h17M30 42.5h17"/><circle cx="19.5" cy="31.5" r="4" fill="none"/><path d="m16 39 7 7m0-7-7 7"/></svg>
+                <span class="paso-texto">Agentes: Cancelar o Reintentar<span class="sr-only">. Todas las tareas a la vista: hecha, en curso o no ha salido.</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <p class="claude-matices">Sin chat: tareas fijas <span aria-hidden="true">·</span> Con mi suscripción y un tope al día <span aria-hidden="true">·</span> El CV original no se toca <span aria-hidden="true">·</span> El correo, de momento, solo va a mi cuenta <span aria-hidden="true">·</span> «Ya lo he corregido» saca el PDF nuevo</p>
         </section>
       </div>
     </section>
