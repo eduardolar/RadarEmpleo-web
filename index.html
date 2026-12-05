@@ -20,7 +20,7 @@
   <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios y estadísticas. Con Claude, ofertas nuevas y el CV y la carta de cada una. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
   <link rel="icon" href="img/logo-radarempleo.svg?v=20261118-1" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2?v=20261118-1" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=20261205-2">
+  <link rel="stylesheet" href="css/estilos.css?v=20261205-3">
   <!-- Sin JS: los vídeos no se reproducen y el navegador les pondría sus controles encima;
        en su lugar se ve la imagen del póster (en <noscript>, solo donde se ve sin JS) -->
   <noscript><style>.video-marco video.video, .pausar, .pestanas-barra { display: none; }</style></noscript>
@@ -218,24 +218,6 @@
            Va fuera de .contenedor para que las vecinas lleguen a los bordes de la ventana.
            Sin JS se desliza igual (scroll horizontal con imán); la barra solo sale con JS. -->
       <div class="carrusel revela" id="pantallas" role="region" aria-roledescription="carrusel" aria-label="Pantallas de RadarEmpleo">
-        <div class="contenedor">
-          <div class="pestanas-barra">
-            <button class="flecha" type="button" data-mover="-1" aria-label="Pantalla anterior" aria-controls="carrusel-pista">
-              <span aria-hidden="true">←</span>
-            </button>
-            <div class="pestanas-lista" role="group" aria-label="Ir a una pantalla">
-              <button type="button" id="tab-inicio" aria-controls="panel-inicio" aria-current="true">Inicio</button>
-              <button type="button" id="tab-tablero" aria-controls="panel-tablero">Tablero</button>
-              <button type="button" id="tab-estadisticas" aria-controls="panel-estadisticas">Estadísticas</button>
-              <button type="button" id="tab-rastreos" aria-controls="panel-rastreos">Rastreos con Claude</button>
-              <button type="button" id="tab-importar" aria-controls="panel-importar">Importar</button>
-              <button type="button" id="tab-movil" aria-controls="panel-movil">Móvil</button>
-            </div>
-            <button class="flecha" type="button" data-mover="1" aria-label="Pantalla siguiente" aria-controls="carrusel-pista">
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </div>
         <!-- main.js lo rellena al cambiar de pantalla a mano; mientras pasan solas lleva aria-live="off" -->
         <p class="sr-only" id="carrusel-estado" aria-live="polite" aria-atomic="true"></p>
 
@@ -404,9 +386,21 @@
           </div>
         </div>
 
-        <!-- El mismo botón que «Pausar» del hero: para los vídeos y el paso automático de pantallas -->
-        <div class="contenedor carrusel-pie">
-          <button class="pausar-carrusel" type="button" data-pausa hidden><span class="pausar-icono" aria-hidden="true">❚❚</span> <span class="pausar-texto-carrusel" aria-hidden="true">Pausar</span></button>
+        <!-- Navegación discreta bajo la tarjeta: flechas, un punto por pantalla, el nombre de la
+             actual y la pausa (la misma que la del hero). Sin JS no hace falta: la pista se desliza. -->
+        <div class="contenedor pestanas-barra">
+          <button class="flecha" type="button" data-mover="-1" aria-label="Pantalla anterior" aria-controls="carrusel-pista"><span aria-hidden="true">←</span></button>
+          <div class="pestanas-lista" role="group" aria-label="Ir a una pantalla">
+              <button type="button" id="tab-inicio" aria-controls="panel-inicio" aria-current="true"><span class="sr-only">Inicio</span></button>
+              <button type="button" id="tab-tablero" aria-controls="panel-tablero"><span class="sr-only">Tablero</span></button>
+              <button type="button" id="tab-estadisticas" aria-controls="panel-estadisticas"><span class="sr-only">Estadísticas</span></button>
+              <button type="button" id="tab-rastreos" aria-controls="panel-rastreos"><span class="sr-only">Rastreos con Claude</span></button>
+              <button type="button" id="tab-importar" aria-controls="panel-importar"><span class="sr-only">Importar</span></button>
+              <button type="button" id="tab-movil" aria-controls="panel-movil"><span class="sr-only">Móvil</span></button>
+          </div>
+          <button class="flecha" type="button" data-mover="1" aria-label="Pantalla siguiente" aria-controls="carrusel-pista"><span aria-hidden="true">→</span></button>
+          <p class="carrusel-nombre" aria-hidden="true">01 · Inicio</p>
+          <button class="pausar-carrusel" type="button" data-pausa hidden><span class="pausar-icono" aria-hidden="true">❚❚</span><span class="pausar-texto-carrusel" aria-hidden="true">Pausar</span></button>
         </div>
       </div>
 
@@ -613,7 +607,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261205-1" defer></script>
+  <script src="js/main.js?v=20261205-3" defer></script>
   <script data-goatcounter="https://edulara.goatcounter.com/count" async src="js/count.js?v=20261119-1"></script>
 </body>
 </html>

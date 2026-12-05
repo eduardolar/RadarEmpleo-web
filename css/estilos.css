@@ -826,59 +826,58 @@ kbd {
 }
 
 /* ---------- Carrusel de pantallas ----------
-   Barra: flechas y un botón por pantalla (el activo, en lima). Debajo, la pista con las
-   seis tarjetas en fila: imán horizontal, la centrada entera y las vecinas asomando. */
+   La pista con las seis tarjetas en fila (imán horizontal, la centrada entera y las vecinas
+   asomando) y, debajo, una navegación discreta: flechas, un punto por pantalla, el nombre
+   de la actual y la pausa. Se ven pequeños, pero cada control mide 44 px para pulsarlo. */
 .pestanas-barra {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  margin-top: 4px;
 }
-.pestanas-lista {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 4px 8px 10px 4px;
-  margin: -4px 0 -10px;
-  scroll-behavior: smooth;
-}
-.pestanas-lista::-webkit-scrollbar { display: none; }
-.pestanas-lista button {
-  flex: none;
-  min-height: 50px;
-  padding: 10px 20px;
-  font: 700 1.0625rem/1 var(--texto);
-  color: var(--tinta);
-  background: var(--blanco);
-  border: 2px solid var(--tinta);
-  border-radius: 4px;
-  box-shadow: 3px 3px 0 var(--tinta);
-  cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
-}
-.pestanas-lista button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--tinta); }
-.pestanas-lista button[aria-current="true"] {
-  background: var(--lima);
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--tinta);
-}
-.flecha {
+.pestanas-lista { display: flex; }
+.pestanas-lista button,
+.flecha,
+.pausar-carrusel {
   flex: none;
   display: grid;
   place-items: center;
-  width: 50px; height: 50px;
-  font: 700 1.4rem/1 var(--texto);
-  color: var(--papel);
-  background: var(--tinta);
-  border: 2px solid var(--tinta);
-  border-radius: 4px;
-  box-shadow: 3px 3px 0 var(--lapiz);
+  width: 44px; height: 44px;
+  padding: 0;
+  color: var(--tinta);
+  background: none;
+  border: 0;
+  border-radius: 50%;
   cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease;
 }
-.flecha:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--lapiz); color: var(--lima); }
-.flecha:active { transform: translate(2px, 2px); box-shadow: 0 0 0 transparent; }
-.pestanas-barra .flecha:last-child { margin-left: auto; }
+.pestanas-lista button { width: 28px; }
+/* El punto se dibuja dentro de la zona pulsable; el activo se alarga en una rayita lima */
+.pestanas-lista button::before {
+  content: "";
+  width: 9px; height: 9px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 5px;
+  background: var(--blanco);
+  transition: width .2s ease, background-color .2s ease;
+}
+.pestanas-lista button:hover::before { background: var(--gris-borde); }
+.pestanas-lista button[aria-current="true"]::before { width: 22px; background: var(--lima); }
+.pestanas-lista button[aria-current="true"] { width: 40px; }
+.flecha { font: 700 1.25rem/1 var(--texto); transition: color .12s ease, background-color .12s ease; }
+.flecha:hover,
+.pausar-carrusel:hover { background: var(--gris-borde); }
+.pausar-carrusel[hidden] { display: none; }
+.pausar-icono { font: 500 .8125rem/1 var(--mono); }
+.pausar-texto-carrusel { display: none; }
+.carrusel-nombre {
+  min-width: 13ch;
+  margin: 0 6px;
+  font: 500 .8125rem/1 var(--mono);
+  color: var(--lapiz);
+  white-space: nowrap;
+}
 
 /* --asoma: lo que se ve de cada vecina; --hueco: la separación entre tarjetas.
    La tarjeta mide el ancho de la pista menos el relleno lateral (como mucho 1120 px), así
@@ -891,15 +890,14 @@ kbd {
 .carrusel-pista {
   display: flex;
   gap: var(--hueco);
-  margin-top: 14px;
   padding-inline: max(calc(var(--asoma) + var(--hueco)), calc((100% - 1120px) / 2));
-  padding-block: 26px 30px; /* sitio para la sombra y el anillo de foco */
+  padding-block: 16px 20px; /* sitio para la sombra y el anillo de foco */
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-color: var(--tinta) var(--gris-borde);
 }
-/* Con JS hay flechas y botones: la barra de desplazamiento sobra */
+/* Con JS hay flechas y puntos: la barra de desplazamiento sobra */
 .js-carrusel .carrusel-pista { scrollbar-width: none; }
 .js-carrusel .carrusel-pista::-webkit-scrollbar { display: none; }
 .carrusel-pista.arrastrando { scroll-snap-type: none; cursor: grabbing; user-select: none; }
@@ -910,46 +908,29 @@ kbd {
   gap: clamp(28px, 4vw, 60px);
   align-items: center;
 }
+/* Tarjeta ligera: borde fino, sombra suave y aire */
 .diapo {
   flex: 0 0 100%;
   scroll-snap-align: center;
   scroll-snap-stop: always;
   container-type: inline-size;
-  padding: clamp(16px, 3vw, 40px);
+  padding: clamp(20px, 3.6vw, 52px);
   background: var(--blanco);
-  border: 2px solid var(--tinta);
-  border-radius: 4px;
-  box-shadow: 6px 6px 0 var(--tinta);
+  border: 1px solid var(--gris-borde);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px -18px rgba(17, 24, 39, .35);
   transition: opacity .35s ease;
 }
-/* Las vecinas, atenuadas: se ve que hay más sin que compitan con la centrada */
-.js-carrusel .diapo:not(.actual) { opacity: .45; cursor: pointer; }
-.js-carrusel .diapo:not(.actual):hover { opacity: .7; }
+/* Las vecinas, más claras: se ve que hay más sin que compitan con la centrada */
+.js-carrusel .diapo:not(.actual) { opacity: .35; box-shadow: none; cursor: pointer; }
+.js-carrusel .diapo:not(.actual):hover { opacity: .6; }
 .js-carrusel .diapo:focus-within { opacity: 1; }
 /* Se arrastra con el ratón desde la imagen; el texto se sigue pudiendo seleccionar */
 .js-carrusel .diapo .portatil,
 .js-carrusel .diapo .moviles { cursor: grab; }
 .carrusel-pista img { -webkit-user-drag: none; }
-
-/* Pausar debajo del carrusel: es el mismo botón que el del hero */
-.carrusel-pie { display: flex; justify-content: flex-end; }
-.pausar-carrusel {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
-  font: 700 .875rem/1 var(--texto);
-  color: var(--tinta);
-  background: var(--blanco);
-  border: 2px solid var(--tinta);
-  border-radius: 4px;
-  box-shadow: 3px 3px 0 var(--tinta);
-  cursor: pointer;
-}
-.pausar-carrusel[hidden] { display: none; }
-.pausar-carrusel:hover { background: var(--lima); }
-.pausar-icono { font: 500 .875rem/1 var(--mono); }
+.diapo .etiquetas li { padding: 3px 8px; font-size: .6875rem; color: var(--lapiz); background: none; border-color: var(--gris-borde); border-radius: 999px; }
+.diapo .ampliar { font-weight: 500; font-size: .9375rem; text-decoration-thickness: 1px; }
 
 .portatil { margin: 0; filter: drop-shadow(8px 8px 0 var(--tinta)); }
 .portatil-pantalla {
@@ -1042,26 +1023,12 @@ kbd {
 
 @media (max-width: 960px) {
   .panel { grid-template-columns: 1fr; align-content: start; }
-  .pestanas-barra .flecha:last-child { margin-left: 0; }
   .m-izq, .m-der { width: min(230px, 26cqi); }
   .m-centro { width: min(270px, 31cqi); }
 }
 @media (max-width: 600px) {
-  .flecha { width: 48px; height: 50px; }
-  .pestanas-lista button { min-height: 48px; padding: 10px 16px; font-size: 1rem; scroll-snap-align: start; }
-  /* Las pestañas se deslizan: un degradado junto a la flecha derecha avisa de que
-     hay más; el relleno final deja la última pestaña fuera del degradado. */
-  .pestanas-barra { position: relative; }
-  .pestanas-barra::after {
-    content: "";
-    position: absolute;
-    top: 0; bottom: 0;
-    right: 58px; /* flecha (48 px) + hueco (10 px) */
-    width: 40px;
-    background: linear-gradient(to right, rgba(243, 244, 246, 0), var(--gris-claro) 85%);
-    pointer-events: none;
-  }
-  .pestanas-lista { padding-right: 44px; scroll-snap-type: x proximity; scroll-padding-inline: 4px; }
+  /* El nombre de la pantalla, en su propia línea bajo los puntos */
+  .carrusel-nombre { order: 5; flex-basis: 100%; margin: 2px 0 0; text-align: center; }
   .portatil { filter: drop-shadow(5px 5px 0 var(--tinta)); }
   .moviles { gap: 2cqi; padding-inline: 0; }
   .m-izq, .m-der { width: 28cqi; }

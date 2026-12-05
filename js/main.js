@@ -213,6 +213,7 @@
   const botonesPantalla = [...lista.querySelectorAll('button')];
   const diapos = botonesPantalla.map((b) => document.getElementById(b.getAttribute('aria-controls')));
   const total = diapos.length;
+  const nombreActual = carrusel.querySelector(".carrusel-nombre");
   raiz.classList.add('js-carrusel');
   let actual = 0;
   diapos[0].classList.add('actual');
@@ -396,6 +397,7 @@
       if (j === n) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
     });
+    if (nombreActual) nombreActual.textContent = String(n + 1).padStart(2, "0") + " · " + botonesPantalla[n].textContent;
     // Que el botón de la pantalla actual se vea dentro de la barra, sin mover la página
     const b = botonesPantalla[n];
     const izq = b.offsetLeft - lista.offsetLeft;
