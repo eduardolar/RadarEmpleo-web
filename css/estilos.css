@@ -1094,37 +1094,56 @@ kbd {
 .por-que-texto p { color: var(--lapiz-osc); font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.7; max-width: 58ch; }
 .txt { font-family: var(--mono); font-weight: 700; color: var(--lima); letter-spacing: -.04em; }
 
-.cifras { display: grid; gap: 22px; }
+/* A la derecha, el antes y después y las dos cifras como cadenas de pictogramas */
+.pq-lado { display: grid; gap: 22px; min-width: 0; }
+.pq-ico { width: 32px; height: auto; flex: none; fill: none; stroke: var(--papel); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.pq-ico .relleno { fill: var(--tinta); }
+.pq-ico .acento { fill: var(--lima); stroke: var(--tinta); }
+.pq-ico .acento-trazo { stroke: var(--lima); }
+.pq-ico-grande { width: 60px; stroke-width: 3.5; }
+.pq-antes { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.pq-pieza { margin: 0; display: grid; justify-items: center; gap: 8px; font: 700 .875rem/1.3 var(--mono); color: var(--papel); text-align: center; }
+.pq-codigo { padding: 2px 7px; color: var(--tinta); background: var(--lima); border-radius: 3px; }
+.pq-flecha { width: 44px; fill: none; stroke: var(--lima); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.cifras { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
 .cifra {
   display: grid;
-  grid-template-columns: clamp(150px, 16vw, 230px) 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 22px;
-  align-items: center;
-  padding: 22px 26px;
+  gap: 14px;
+  padding: 18px 20px;
   background: var(--tinta);
   border: 2px solid var(--lapiz-osc);
   border-radius: 4px;
   box-shadow: 6px 6px 0 var(--sombra-osc);
 }
+.cifra-cabeza { display: flex; align-items: baseline; gap: 12px; margin: 0; }
 .cifra-num {
-  grid-row: span 2;
-  font: 700 clamp(2.6rem, 4.2vw, 3.6rem)/1 var(--mono);
+  font: 700 clamp(2.2rem, 3.4vw, 2.8rem)/1 var(--mono);
   color: var(--lima);
   letter-spacing: -.04em;
   font-variant-numeric: tabular-nums;
 }
-.cifra-nombre { align-self: end; font: 700 1rem/1.3 var(--texto); letter-spacing: .06em; text-transform: uppercase; color: var(--papel); }
-.cifra-nota { align-self: start; font-size: .95rem; color: var(--lapiz-osc); }
-.cifra:nth-child(2) { transform: translateX(clamp(0px, 3vw, 36px)); }
+.cifra-nombre { font: 700 1rem/1.3 var(--texto); letter-spacing: .06em; text-transform: uppercase; color: var(--papel); }
+.cifra-nota { display: flex; align-items: center; gap: 10px; margin: 0; font-size: .95rem; color: var(--lapiz-osc); }
+.cifra-nota .marca { width: 26px; height: 26px; }
+.cifra-nota .marca svg { width: 16px; height: 16px; }
+.pq-cadena { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 6px; margin: 0; padding: 0; list-style: none; }
+.pq-estados { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 2px; }
+.pq-cadena.pq-estados li { font-size: .6875rem; overflow-wrap: normal; }
+.pq-cadena li { display: grid; justify-items: center; gap: 6px; font-size: .75rem; line-height: 1.2; color: var(--lapiz-osc); text-align: center; overflow-wrap: anywhere; }
+/* Los dos estados finales, separados del camino con una raya */
+.pq-final { opacity: .9; }
+.pq-estados li:nth-child(6) { border-left: 2px dashed var(--sombra-osc); padding-left: 6px; }
 
 @media (max-width: 960px) {
   .por-que { grid-template-columns: 1fr; }
-  .cifra:nth-child(2) { transform: none; }
 }
 @media (max-width: 480px) {
-  .cifra { grid-template-columns: 1fr; row-gap: 6px; padding: 20px; }
-  .cifra-num { grid-row: auto; margin-bottom: 4px; }
+  .pq-cadena { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pq-estados { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .pq-estados li:nth-child(6) { border-left: 0; padding-left: 0; }
+  .cifra { padding: 16px; }
+}
 }
 
 /* ---------- Cómo está hecha ---------- */
