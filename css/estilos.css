@@ -1131,6 +1131,9 @@ kbd {
 .decision-titulo { font: 800 1.45rem/1.15 var(--display); margin: 18px 0 8px; }
 .decision p { margin: 0; color: var(--tinta); }
 
+/* Con Claude: bloque dentro de «Qué hace», tras las pestañas */
+.con-claude { margin-top: clamp(80px, 10vw, 140px); }
+
 @media (max-width: 760px) {
   .decisiones { grid-template-columns: 1fr; }
   .stack > div { grid-template-columns: 1fr; gap: 2px; padding: 14px 18px; }
@@ -1189,6 +1192,8 @@ kbd {
 .anima-revela .decision.revela.visible:nth-child(2) { animation-delay: .08s; }
 .anima-revela .decision.revela.visible:nth-child(3) { animation-delay: .16s; }
 .anima-revela .decision.revela.visible:nth-child(4) { animation-delay: .24s; }
+.anima-revela .decision.revela.visible:nth-child(5) { animation-delay: .32s; }
+.anima-revela .decision.revela.visible:nth-child(6) { animation-delay: .4s; }
 .anima-revela .revela.ya-visible { animation: none; }
 @keyframes revela-entra { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
 
