@@ -518,36 +518,79 @@
         </header>
 
         <div class="como">
-          <dl class="stack revela">
-            <div><dt>API</dt><dd>ASP.NET Core Web API (.NET 10), ProblemDetails y OpenAPI</dd></div>
-            <div><dt>Datos</dt><dd>Entity Framework Core + SQLite, con migraciones</dd></div>
-            <div><dt>Front</dt><dd>Angular 22 (standalone, signals, zoneless), Tailwind 4 y Angular Material</dd></div>
-            <div><dt>Claude</dt><dd>Claude Code en el PC: una plantilla por tarea y la respuesta validada con un esquema</dd></div>
-            <div><dt>Correo</dt><dd>Microsoft Graph, con vista previa y confirmación</dd></div>
-            <div><dt>Tests</dt><dd>xUnit en .NET y Vitest en Angular</dd></div>
-            <div><dt>CI</dt><dd>GitHub Actions: compila y pasa los tests de las dos partes</dd></div>
-          </dl>
+          <figure class="esquema revela" aria-labelledby="esquema-alt">
+            <figcaption class="sr-only" id="esquema-alt">
+              Esquema de la app:
+              <ul>
+                <li>En mi PC, la API: ASP.NET Core Web API (.NET 10), ProblemDetails y OpenAPI.</li>
+                <li>La base de datos: Entity Framework Core + SQLite, con migraciones.</li>
+                <li>El front, que habla con la API: Angular 22 (standalone, signals, zoneless), Tailwind 4 y Angular Material.</li>
+                <li>El móvil entra por la red; para lo que lanza Claude o escribe archivos, la API le responde 403.</li>
+                <li>Desde el PC salen: Claude Code, con una plantilla por tarea y la respuesta validada con un esquema; el correo, por Microsoft Graph, con vista previa y confirmación; y la carpeta Curriculum, con lectura acotada.</li>
+                <li>Tests: xUnit en .NET y Vitest en Angular. CI: GitHub Actions compila y pasa los tests de las dos partes en cada push a main.</li>
+              </ul>
+            </figcaption>
+            <div class="esquema-dibujo" aria-hidden="true">
+              <div class="esq-col">
+                <div class="nodo">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><path class="sombra" d="M10 14h48v40H10z"/><path class="papel" d="M6 10h48v40H6z"/><path class="acento" d="M6 10h48v9H6z"/><path d="M6 19h48M14 28h16M14 36h26M14 43h20"/></svg>
+                  <p><b>Front</b><small>Angular 22 · signals · zoneless · Tailwind 4 · Material</small></p>
+                </div>
+                <div class="nodo">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><path class="sombra" d="M22 8h26v52H22z"/><path class="papel" d="M18 4h26v52H18z"/><path d="M27 48h8"/><path class="acento" d="M23 12h16v28H23z"/></svg>
+                  <p><b>Móvil</b><small>por la red</small></p>
+                  <span class="esq-codigo">403</span>
+                </div>
+              </div>
+              <svg class="esq-flecha esq-doble" viewBox="0 0 40 24"><path d="M4 12h32M10 5 3 12l7 7M30 5l7 7-7 7"/></svg>
+              <div class="nodo nodo-pc">
+                <p class="nodo-pc-titulo">Mi PC</p>
+                <div class="nodo-pc-partes">
+                  <div class="nodo-parte">
+                    <svg class="pd-ico" viewBox="0 0 64 64"><circle class="papel" cx="32" cy="32" r="20"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M13.6 50.4l5.7-5.7M44.7 19.3l5.7-5.7"/><circle class="acento" cx="32" cy="32" r="8"/></svg>
+                    <p><b>API</b><small>.NET 10 · ProblemDetails · OpenAPI</small></p>
+                  </div>
+                  <div class="nodo-parte">
+                    <svg class="pd-ico" viewBox="0 0 64 64"><path class="papel" d="M12 14v36c0 5 9 9 20 9s20-4 20-9V14z"/><ellipse class="acento" cx="32" cy="14" rx="20" ry="8"/><path d="M12 26c0 5 9 9 20 9s20-4 20-9M12 38c0 5 9 9 20 9s20-4 20-9"/></svg>
+                    <p><b>Datos</b><small>EF Core + SQLite · migraciones</small></p>
+                  </div>
+                </div>
+              </div>
+              <svg class="esq-flecha" viewBox="0 0 40 24"><path d="M4 12h32M30 5l7 7-7 7"/></svg>
+              <div class="esq-col">
+                <div class="nodo nodo-peque">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><circle class="tinta" cx="32" cy="32" r="26"/><path class="blanco" d="M32 14v36M14 32h36M19.3 19.3l25.4 25.4M44.7 19.3 19.3 44.7"/></svg>
+                  <p><b>Claude Code</b><small>plantilla por tarea · respuesta con esquema</small></p>
+                </div>
+                <div class="nodo nodo-peque">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><path class="sombra" d="M10 18h48v34H10z"/><path class="papel" d="M6 14h48v34H6z"/><path d="m6 16 24 17 24-17"/></svg>
+                  <p><b>Correo</b><small>Microsoft Graph · vista previa</small></p>
+                </div>
+                <div class="nodo nodo-peque">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><path class="sombra" d="M10 18h20l5 6h23v32H10z"/><path class="papel" d="M6 14h20l5 6h23v32H6z"/><path class="acento" d="M24 32h14v12H24z"/><path d="M27 32v-4a4 4 0 0 1 8 0v4"/></svg>
+                  <p><b>Curriculum</b><small>lectura acotada</small></p>
+                </div>
+              </div>
+              <p class="esq-banda"><span><b>Tests</b> xUnit · Vitest</span><span><b>CI</b> GitHub Actions en cada push</span></p>
+            </div>
+          </figure>
 
-          <ul class="decisiones">
-            <li class="decision revela">
-              <span class="decision-codigo">409</span>
-              <h3 class="decision-titulo">Concurrencia optimista</h3>
-              <p>Si cambio la misma candidatura desde dos sitios, el segundo recibe un 409 en vez de pisar el cambio.</p>
+          <ul class="claves">
+            <li class="clave revela">
+              <svg class="pd-ico" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M14 12h20v44H14z"/><path class="papel" d="M10 8h20v44H10z"/><path class="papel" d="M38 8h20v44H38z"/><path d="M15 18h10M15 26h10M43 18h10M43 26h10"/><path class="acento" d="M27 30h10v12H27z"/><path d="M27 30h10v12H27z"/></svg>
+              <p><span class="clave-codigo">409</span><span class="clave-texto">No se pisa un cambio</span><span class="sr-only">: si cambio la misma candidatura desde dos sitios, el segundo recibe un 409 en vez de pisar el cambio (concurrencia optimista).</span></p>
             </li>
-            <li class="decision revela">
-              <span class="decision-codigo">/curriculum</span>
-              <h3 class="decision-titulo">Acceso a archivos acotado</h3>
-              <p>Solo abre CV y cartas de unas carpetas concretas. Comprueba rutas, enlaces duros y la ruta final del archivo ya abierto, para que nunca sirva otra cosa.</p>
+            <li class="clave revela">
+              <svg class="pd-ico" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M10 18h20l5 6h23v32H10z"/><path class="papel" d="M6 14h20l5 6h23v32H6z"/><path class="acento" d="M24 32h14v12H24z"/><path d="M27 32v-4a4 4 0 0 1 8 0v4"/></svg>
+              <p><span class="clave-codigo">/curriculum</span><span class="clave-texto">Solo sus carpetas</span><span class="sr-only">: solo abre CV y cartas de unas carpetas concretas. Comprueba rutas, enlaces duros y la ruta final del archivo ya abierto, para que nunca sirva otra cosa.</span></p>
             </li>
-            <li class="decision revela">
-              <span class="decision-codigo">403</span>
-              <h3 class="decision-titulo">Claude, solo desde el PC</h3>
-              <p>Lo que lanza Claude o escribe archivos solo se pide desde el propio PC. Desde el móvil, la API responde 403.</p>
+            <li class="clave revela">
+              <svg class="pd-ico" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M20 8h26v52H20z"/><path class="papel" d="M16 4h26v52H16z"/><path d="M25 48h8"/><circle class="acento" cx="44" cy="40" r="13"/><path d="M38 34l12 12M50 34 38 46"/></svg>
+              <p><span class="clave-codigo">403</span><span class="clave-texto">Claude, solo desde el PC</span><span class="sr-only">: lo que lanza Claude o escribe archivos solo se pide desde el propio PC. Desde el móvil, la API responde 403.</span></p>
             </li>
-            <li class="decision revela">
-              <span class="decision-codigo">Europe/Madrid</span>
-              <h3 class="decision-titulo">Fechas en hora de Madrid</h3>
-              <p>Probado con el cambio de hora de marzo, incluida la hora que ese día no existe.</p>
+            <li class="clave revela">
+              <svg class="pd-ico" viewBox="0 0 64 64" aria-hidden="true"><circle class="tinta" cx="35" cy="35" r="24"/><circle class="papel" cx="31" cy="31" r="24"/><path d="M31 15v16l10 7"/><circle class="acento" cx="31" cy="31" r="4"/></svg>
+              <p><span class="clave-codigo">Europe/Madrid</span><span class="clave-texto">Cambio de hora incluido</span><span class="sr-only">: fechas en hora de Madrid, probado con el cambio de hora de marzo, incluida la hora que ese día no existe.</span></p>
             </li>
           </ul>
         </div>
