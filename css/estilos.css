@@ -148,6 +148,18 @@ main:focus { outline: none; }
 .boton-peque { min-height: 42px; padding: 8px 16px; font-size: .95rem; box-shadow: 3px 3px 0 var(--sombra-osc); }
 .boton-peque:hover { box-shadow: 5px 5px 0 var(--sombra-osc); }
 
+/* Hueco de «Probar la demo» mientras no está publicada: no es un enlace ni se puede pulsar */
+.boton-pronto {
+  background: transparent;
+  color: var(--lapiz-osc);
+  border-style: dashed;
+  border-color: var(--sombra-osc);
+  cursor: default;
+}
+.boton-pronto:hover,
+.boton-pronto:active { transform: none; }
+.boton-pronto small { font: 500 .875rem/1 var(--mono); color: var(--lima); }
+
 /* ---------- Navegación ---------- */
 .nav-envoltura {
   position: fixed;

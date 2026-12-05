@@ -49,6 +49,13 @@ cambiarlos, sube la versión en `index.html` (y en las `url()` de las fuentes de
 para que nadie vea la copia vieja de la caché. Los pósters de los vídeos van en el `style` de cada
 `<video>`, también con su `?v=`.
 
+## La demo
+
+Mientras la demo en línea no esté publicada, el hero enseña un botón «Probar la demo · pronto» que no
+se puede pulsar (`<span class="boton boton-pronto">` en `index.html`). Justo encima hay un comentario
+`DEMO:` con el enlace ya escrito: basta con poner la URL en lugar de `URL-DE-LA-DEMO`, cambiar el
+`<span>` por ese enlace y quitar «está en camino» de la nota de debajo.
+
 ## Visitas
 
 La web cuenta visitas de forma anónima con [GoatCounter](https://www.goatcounter.com), sin cookies
