@@ -20,7 +20,7 @@
   <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios y estadísticas. Con Claude, ofertas nuevas y el CV y la carta de cada una. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
   <link rel="icon" href="img/logo-radarempleo.svg?v=20261118-1" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2?v=20261118-1" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=20261205-3">
+  <link rel="stylesheet" href="css/estilos.css?v=20261205-4">
   <!-- Sin JS: los vídeos no se reproducen y el navegador les pondría sus controles encima;
        en su lugar se ve la imagen del póster (en <noscript>, solo donde se ve sin JS) -->
   <noscript><style>.video-marco video.video, .pausar, .pestanas-barra { display: none; }</style></noscript>
@@ -493,18 +493,47 @@
           <p>Así llevaba la búsqueda: un archivo de texto (un Markdown, para ser exactos) con la empresa, el puesto y la fecha. Pasadas las treinta ya no sabía a quién me tocaba escribir esa semana ni qué CV había mandado a cada sitio.</p>
           <p>Así que me hice una app para ordenarlo. De paso es mi proyecto de portfolio, con el stack que piden las ofertas a las que me presento. La uso yo, así que los fallos los sufro el primero.</p>
         </div>
-        <ul class="cifras" aria-label="RadarEmpleo en cifras">
-          <li class="cifra revela">
-            <span class="cifra-num" data-cuenta="5">5</span>
-            <span class="cifra-nombre">tareas con Claude</span>
-            <span class="cifra-nota">y ninguna se aplica sin mi OK</span>
-          </li>
-          <li class="cifra revela">
-            <span class="cifra-num" data-cuenta="7">7</span>
-            <span class="cifra-nombre">estados por candidatura</span>
-            <span class="cifra-nota">de Detectada a Cerrada</span>
-          </li>
-        </ul>
+        <div class="pq-lado">
+          <div class="pq-antes revela">
+            <figure class="pq-pieza">
+              <svg class="pq-ico pq-ico-grande" viewBox="0 0 64 64" aria-hidden="true"><path class="relleno" d="M12 4h28l12 12v44H12z"/><path d="M40 4v12h12M19 22h20M19 27h26M19 32h22M19 37h26M19 42h18M19 47h24M19 52h20"/></svg>
+              <figcaption><span class="pq-codigo">+30</span> en un .txt</figcaption>
+            </figure>
+            <svg class="pq-flecha" viewBox="0 0 40 24" aria-hidden="true"><path d="M4 12h32M30 5l7 7-7 7"/></svg>
+            <figure class="pq-pieza">
+              <svg class="pq-ico pq-ico-grande" viewBox="0 0 64 64" aria-hidden="true"><path class="relleno" d="M4 8h56v48H4z"/><path class="acento" d="M10 18h12v8H10z"/><path d="M4 14h56M26 14v42M42 14v42"/><path class="acento" d="M30 18h8v8h-8zM46 18h8v8h-8zM30 30h8v8h-8z"/><path d="M10 30h12v8H10zM10 42h12v8H10zM46 30h8v8h-8z"/></svg>
+              <figcaption>RadarEmpleo</figcaption>
+            </figure>
+          </div>
+
+          <ul class="cifras" aria-label="RadarEmpleo en cifras">
+            <li class="cifra revela">
+              <p class="cifra-cabeza"><span class="cifra-num" data-cuenta="6">6</span> <span class="cifra-nombre">tareas con Claude</span></p>
+              <ol class="pq-cadena">
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="relleno" cx="12" cy="16" r="8"/><circle class="relleno" cx="20" cy="16" r="8"/><path class="acento" d="M16 9.1a8 8 0 0 1 0 13.8a8 8 0 0 1 0-13.8z"/></svg>Encaje</li>
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="relleno" d="M6 3h14l6 6v20H6z"/><path d="M11 13h10M11 18h10"/><path class="acento-trazo" d="M16 21v6m-3-3 3 3 3-3"/></svg>Importar registro</li>
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="relleno" cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><path d="m16 16 8-8"/><circle class="acento" cx="21" cy="20" r="2.5"/></svg>Rastreo</li>
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="relleno" d="M6 3h20v26H6z"/><path d="M10 10h12M10 15h12M10 20h6"/><path class="acento" d="m19 27 9-9 3 3-9 9h-3z"/></svg>Redactar</li>
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="relleno" d="M6 3h20v26H6z"/><path d="M10 10h12M10 15h8"/><circle class="acento" cx="22" cy="23" r="7"/><path d="m19 23 2 2 4-4"/></svg>Revisar</li>
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="relleno" cx="14" cy="11" r="6"/><path class="relleno" d="M3 29c0-6 5-10 11-10s11 4 11 10z"/><circle class="acento" cx="25" cy="8" r="5"/><path d="M25 5.5v5M22.5 8h5"/></svg>Mejorar perfil</li>
+              </ol>
+              <p class="cifra-nota"><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg></span>y ninguna se aplica sin mi OK</p>
+            </li>
+            <li class="cifra revela">
+              <p class="cifra-cabeza"><span class="cifra-num" data-cuenta="7">7</span> <span class="cifra-nombre">estados por candidatura</span></p>
+              <ol class="pq-cadena pq-estados">
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="relleno" cx="14" cy="14" r="9"/><path d="m21 21 7 7"/><circle class="acento" cx="14" cy="14" r="3"/></svg>Detectada</li>
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="relleno" d="M7 3h18v26H7z"/><path d="M11 10h10M11 15h10M11 20h6"/><path class="acento" d="M11 4h10v3H11z"/></svg>Preparada</li>
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="relleno" d="M3 8h26v18H3z"/><path d="m3 9 13 9 13-9"/><circle class="acento" cx="26" cy="8" r="4"/></svg>Enviada</li>
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="relleno" d="M3 5h22v15H12l-6 6v-6H3z"/><path class="acento" d="M18 13h11v11h-3v4l-4-4h-4z"/></svg>Entrevista</li>
+                <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="acento" d="m16 3 4 8.5 9 1.2-6.6 6.3 1.7 9L16 23.6 7.9 28l1.7-9L3 12.7l9-1.2z"/></svg>Oferta</li>
+                <li class="pq-final"><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="relleno" cx="16" cy="16" r="12"/><path d="m11 11 10 10m0-10L11 21"/></svg>Descartada</li>
+                <li class="pq-final"><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="relleno" d="M5 12h22v17H5z"/><path d="M5 12 9 4h14l4 8M12 18h8"/></svg>Cerrada</li>
+              </ol>
+              <p class="cifra-nota">Cinco en orden y dos finales, desde cualquiera</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -518,36 +547,79 @@
         </header>
 
         <div class="como">
-          <dl class="stack revela">
-            <div><dt>API</dt><dd>ASP.NET Core Web API (.NET 10), ProblemDetails y OpenAPI</dd></div>
-            <div><dt>Datos</dt><dd>Entity Framework Core + SQLite, con migraciones</dd></div>
-            <div><dt>Front</dt><dd>Angular 22 (standalone, signals, zoneless), Tailwind 4 y Angular Material</dd></div>
-            <div><dt>Claude</dt><dd>Claude Code en el PC: una plantilla por tarea y la respuesta validada con un esquema</dd></div>
-            <div><dt>Correo</dt><dd>Microsoft Graph, con vista previa y confirmación</dd></div>
-            <div><dt>Tests</dt><dd>xUnit en .NET y Vitest en Angular</dd></div>
-            <div><dt>CI</dt><dd>GitHub Actions: compila y pasa los tests de las dos partes</dd></div>
-          </dl>
+          <figure class="esquema revela" aria-labelledby="esquema-alt">
+            <figcaption class="sr-only" id="esquema-alt">
+              Esquema de la app:
+              <ul>
+                <li>En mi PC, la API: ASP.NET Core Web API (.NET 10), ProblemDetails y OpenAPI.</li>
+                <li>La base de datos: Entity Framework Core + SQLite, con migraciones.</li>
+                <li>El front, que habla con la API: Angular 22 (standalone, signals, zoneless), Tailwind 4 y Angular Material.</li>
+                <li>El móvil entra por la red; para lo que lanza Claude o escribe archivos, la API le responde 403.</li>
+                <li>Desde el PC salen: Claude Code, con una plantilla por tarea y la respuesta validada con un esquema; el correo, por Microsoft Graph, con vista previa y confirmación; y la carpeta Curriculum, con lectura acotada.</li>
+                <li>Tests: xUnit en .NET y Vitest en Angular. CI: GitHub Actions compila y pasa los tests de las dos partes en cada push a main.</li>
+              </ul>
+            </figcaption>
+            <div class="esquema-dibujo" aria-hidden="true">
+              <div class="esq-col">
+                <div class="nodo">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><path class="sombra" d="M10 14h48v40H10z"/><path class="papel" d="M6 10h48v40H6z"/><path class="acento" d="M6 10h48v9H6z"/><path d="M6 19h48M14 28h16M14 36h26M14 43h20"/></svg>
+                  <p><b>Front</b><small>Angular 22 · signals · zoneless · Tailwind 4 · Material</small></p>
+                </div>
+                <div class="nodo">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><path class="sombra" d="M22 8h26v52H22z"/><path class="papel" d="M18 4h26v52H18z"/><path d="M27 48h8"/><path class="acento" d="M23 12h16v28H23z"/></svg>
+                  <p><b>Móvil</b><small>por la red</small></p>
+                  <span class="esq-codigo">403</span>
+                </div>
+              </div>
+              <svg class="esq-flecha esq-doble" viewBox="0 0 40 24"><path d="M4 12h32M10 5 3 12l7 7M30 5l7 7-7 7"/></svg>
+              <div class="nodo nodo-pc">
+                <p class="nodo-pc-titulo">Mi PC</p>
+                <div class="nodo-pc-partes">
+                  <div class="nodo-parte">
+                    <svg class="pd-ico" viewBox="0 0 64 64"><circle class="papel" cx="32" cy="32" r="20"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M13.6 50.4l5.7-5.7M44.7 19.3l5.7-5.7"/><circle class="acento" cx="32" cy="32" r="8"/></svg>
+                    <p><b>API</b><small>.NET 10 · ProblemDetails · OpenAPI</small></p>
+                  </div>
+                  <div class="nodo-parte">
+                    <svg class="pd-ico" viewBox="0 0 64 64"><path class="papel" d="M12 14v36c0 5 9 9 20 9s20-4 20-9V14z"/><ellipse class="acento" cx="32" cy="14" rx="20" ry="8"/><path d="M12 26c0 5 9 9 20 9s20-4 20-9M12 38c0 5 9 9 20 9s20-4 20-9"/></svg>
+                    <p><b>Datos</b><small>EF Core + SQLite · migraciones</small></p>
+                  </div>
+                </div>
+              </div>
+              <svg class="esq-flecha" viewBox="0 0 40 24"><path d="M4 12h32M30 5l7 7-7 7"/></svg>
+              <div class="esq-col">
+                <div class="nodo nodo-peque">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><circle class="tinta" cx="32" cy="32" r="26"/><path class="blanco" d="M32 14v36M14 32h36M19.3 19.3l25.4 25.4M44.7 19.3 19.3 44.7"/></svg>
+                  <p><b>Claude Code</b><small>plantilla por tarea · respuesta con esquema</small></p>
+                </div>
+                <div class="nodo nodo-peque">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><path class="sombra" d="M10 18h48v34H10z"/><path class="papel" d="M6 14h48v34H6z"/><path d="m6 16 24 17 24-17"/></svg>
+                  <p><b>Correo</b><small>Microsoft Graph · vista previa</small></p>
+                </div>
+                <div class="nodo nodo-peque">
+                  <svg class="pd-ico" viewBox="0 0 64 64"><path class="sombra" d="M10 18h20l5 6h23v32H10z"/><path class="papel" d="M6 14h20l5 6h23v32H6z"/><path class="acento" d="M24 32h14v12H24z"/><path d="M27 32v-4a4 4 0 0 1 8 0v4"/></svg>
+                  <p><b>Curriculum</b><small>lectura acotada</small></p>
+                </div>
+              </div>
+              <p class="esq-banda"><span><b>Tests</b> xUnit · Vitest</span><span><b>CI</b> GitHub Actions en cada push</span></p>
+            </div>
+          </figure>
 
-          <ul class="decisiones">
-            <li class="decision revela">
-              <span class="decision-codigo">409</span>
-              <h3 class="decision-titulo">Concurrencia optimista</h3>
-              <p>Si cambio la misma candidatura desde dos sitios, el segundo recibe un 409 en vez de pisar el cambio.</p>
+          <ul class="claves">
+            <li class="clave revela">
+              <svg class="pd-ico" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M14 12h20v44H14z"/><path class="papel" d="M10 8h20v44H10z"/><path class="papel" d="M38 8h20v44H38z"/><path d="M15 18h10M15 26h10M43 18h10M43 26h10"/><path class="acento" d="M27 30h10v12H27z"/><path d="M27 30h10v12H27z"/></svg>
+              <p><span class="clave-codigo">409</span><span class="clave-texto">No se pisa un cambio</span><span class="sr-only">: si cambio la misma candidatura desde dos sitios, el segundo recibe un 409 en vez de pisar el cambio (concurrencia optimista).</span></p>
             </li>
-            <li class="decision revela">
-              <span class="decision-codigo">/curriculum</span>
-              <h3 class="decision-titulo">Acceso a archivos acotado</h3>
-              <p>Solo abre CV y cartas de unas carpetas concretas. Comprueba rutas, enlaces duros y la ruta final del archivo ya abierto, para que nunca sirva otra cosa.</p>
+            <li class="clave revela">
+              <svg class="pd-ico" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M10 18h20l5 6h23v32H10z"/><path class="papel" d="M6 14h20l5 6h23v32H6z"/><path class="acento" d="M24 32h14v12H24z"/><path d="M27 32v-4a4 4 0 0 1 8 0v4"/></svg>
+              <p><span class="clave-codigo">/curriculum</span><span class="clave-texto">Solo sus carpetas</span><span class="sr-only">: solo abre CV y cartas de unas carpetas concretas. Comprueba rutas, enlaces duros y la ruta final del archivo ya abierto, para que nunca sirva otra cosa.</span></p>
             </li>
-            <li class="decision revela">
-              <span class="decision-codigo">403</span>
-              <h3 class="decision-titulo">Claude, solo desde el PC</h3>
-              <p>Lo que lanza Claude o escribe archivos solo se pide desde el propio PC. Desde el móvil, la API responde 403.</p>
+            <li class="clave revela">
+              <svg class="pd-ico" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M20 8h26v52H20z"/><path class="papel" d="M16 4h26v52H16z"/><path d="M25 48h8"/><circle class="acento" cx="44" cy="40" r="13"/><path d="M38 34l12 12M50 34 38 46"/></svg>
+              <p><span class="clave-codigo">403</span><span class="clave-texto">Claude, solo desde el PC</span><span class="sr-only">: lo que lanza Claude o escribe archivos solo se pide desde el propio PC. Desde el móvil, la API responde 403.</span></p>
             </li>
-            <li class="decision revela">
-              <span class="decision-codigo">Europe/Madrid</span>
-              <h3 class="decision-titulo">Fechas en hora de Madrid</h3>
-              <p>Probado con el cambio de hora de marzo, incluida la hora que ese día no existe.</p>
+            <li class="clave revela">
+              <svg class="pd-ico" viewBox="0 0 64 64" aria-hidden="true"><circle class="tinta" cx="35" cy="35" r="24"/><circle class="papel" cx="31" cy="31" r="24"/><path d="M31 15v16l10 7"/><circle class="acento" cx="31" cy="31" r="4"/></svg>
+              <p><span class="clave-codigo">Europe/Madrid</span><span class="clave-texto">Cambio de hora incluido</span><span class="sr-only">: fechas en hora de Madrid, probado con el cambio de hora de marzo, incluida la hora que ese día no existe.</span></p>
             </li>
           </ul>
         </div>
