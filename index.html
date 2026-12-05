@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RadarEmpleo: app full stack .NET 10 + Angular para gestionar la búsqueda de empleo</title>
-  <meta name="description" content="¿La de trabajar te la sabes? RadarEmpleo es la app con la que Eduardo Lara Navarro lleva su búsqueda de empleo: tablero por estados, recordatorios, estadísticas y un radar semanal de ofertas con Claude. Hecha con .NET 10 y Angular 22.">
+  <meta name="description" content="¿La de trabajar te la sabes? RadarEmpleo es la app con la que Eduardo Lara Navarro lleva su búsqueda de empleo: tablero por estados, recordatorios y estadísticas. Con Claude busca ofertas y prepara el CV y la carta de cada una. Hecha con .NET 10 y Angular 22.">
   <meta name="theme-color" content="#0b111e">
   <link rel="canonical" href="https://eduardolar.github.io/RadarEmpleo-web/">
   <meta property="og:type" content="website">
@@ -17,10 +17,10 @@
   <meta property="og:image:alt" content="RadarEmpleo: la pantalla Inicio de la app, en grises y lima">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="RadarEmpleo: app full stack .NET 10 + Angular para gestionar la búsqueda de empleo">
-  <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios, estadísticas y un radar semanal de ofertas con Claude. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
+  <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios y estadísticas. Con Claude, ofertas nuevas y el CV y la carta de cada una. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
   <link rel="icon" href="img/logo-radarempleo.svg?v=20261118-1" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2?v=20261118-1" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=20261118-5">
+  <link rel="stylesheet" href="css/estilos.css?v=20261205-1">
   <!-- Sin JS: los vídeos no se reproducen y el navegador les pondría sus controles encima;
        en su lugar se ve la imagen del póster (en <noscript>, solo donde se ve sin JS) -->
   <noscript><style>.video-marco video.video, .pausar { display: none; }</style></noscript>
@@ -150,7 +150,7 @@
             <span class="titulo-empleo" aria-hidden="true">EMPLEO</span>
           </p>
           <p class="hero-eslogan"><span aria-hidden="true">// </span>¿La de trabajar te la sabes?</p>
-          <h1 class="hero-titulo" id="titulo-hero">Mi búsqueda de empleo, <span class="lima">en una app</span>: tablero, recordatorios, estadísticas y un radar semanal de ofertas con Claude.</h1>
+          <h1 class="hero-titulo" id="titulo-hero">Mi búsqueda de empleo, <span class="lima">en una app</span>: tablero, recordatorios y, con Claude, ofertas nuevas y el CV y la carta para cada una.</h1>
           <ul class="hero-stack" aria-label="Stack">
             <li>ASP.NET Core 10</li>
             <li>Angular 22</li>
@@ -164,8 +164,14 @@
               Ver el código en GitHub<span class="sr-only"> (se abre en otra pestaña)</span>
             </a>
             <a class="boton boton-borde" href="#pantallas">Verla en 30&nbsp;s <span aria-hidden="true">↓</span></a>
+            <!-- DEMO: cuando esté publicada, cambia este <span> por el enlace y quita «está en camino» de la nota:
+            <a class="boton boton-borde" href="URL-DE-LA-DEMO" target="_blank" rel="noopener">
+              Probar la demo <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span>
+            </a>
+            -->
+            <span class="boton boton-pronto">Probar la demo <small>· pronto</small></span>
           </div>
-          <p class="hero-nota">Sin demo en línea: la app funciona en local. Aquí la tienes en vídeo, con datos inventados.</p>
+          <p class="hero-nota">La demo en línea, con datos inventados, está en camino. Mientras, aquí la tienes en vídeo.</p>
         </div>
 
         <!-- Vídeo de la app: el portátil en escritorio y el teléfono en el móvil (solo se ve uno) -->
@@ -320,7 +326,7 @@
             <div class="panel-texto">
               <p class="panel-num">04 / 06</p>
               <h3 class="h3">Las ofertas de la semana, sin repetir</h3>
-              <p>Cada semana, un rastreo con Claude deja un informe con las ofertas que encajan. Paso al tablero las que me interesan y el resto se queda fuera.</p>
+              <p>Cada semana, un rastreo con Claude deja un informe con las ofertas que encajan. También lo lanzo yo cuando quiero, con <strong>Lanzar rastreo</strong>. Paso al tablero las que me interesan y el resto se queda fuera.</p>
               <p>Si la empresa ya tiene una candidatura, avisa antes de duplicarla: <q>Puede que ya la tengas</q>.</p>
               <ul class="etiquetas"><li>Informe semanal</li><li>Aviso de duplicadas</li><li>Pasar al tablero</li></ul>
             </div>
@@ -347,7 +353,7 @@
               <p class="panel-num">05 / 06</p>
               <h3 class="h3">El registro de antes, dentro de una vez</h3>
               <p>Las candidaturas que llevaba en el Markdown no las copié a mano: la app lee la tabla del registro, aparta las que ya tengo y añade el resto de golpe. El archivo no se toca.</p>
-              <p>Si una fecha no está clara, lo dice: <q>La fecha es aproximada</q>.</p>
+              <p>Si una fecha no está clara, lo dice: <q>La fecha es aproximada</q>. Lo que apunté en frases sueltas lo lee Claude, y no entra nada hasta que pulso <strong>Aplicar</strong>.</p>
               <ul class="etiquetas"><li>Importar</li><li>Sin duplicadas</li><li>Archivo intacto</li></ul>
             </div>
           </div>
@@ -383,6 +389,47 @@
             </div>
           </div>
         </div>
+
+        <!-- CON CLAUDE: dentro de «Qué hace», para no romper la alternancia de fondos ni el menú -->
+        <section class="con-claude" id="con-claude" aria-labelledby="titulo-con-claude">
+          <header class="cabecera revela">
+            <p class="antetitulo">// Con Claude</p>
+            <h2 class="h2" id="titulo-con-claude">Claude propone, <span class="subrayado">decido yo</span></h2>
+            <p class="entradilla">La app lanza Claude Code en mi PC para unas tareas fijas. No hay chat: cada tarea tiene su plantilla. Va con mi suscripción y tiene un tope de uso al día.</p>
+          </header>
+          <ul class="decisiones">
+            <li class="decision revela">
+              <span class="decision-codigo">encaje</span>
+              <h3 class="decision-titulo">¿Encaja la oferta?</h3>
+              <p>Descarga la oferta y la compara con mi perfil. Me dice qué encaja y qué falta. Si ya no está publicada, me propone descartarla.</p>
+            </li>
+            <li class="decision revela">
+              <span class="decision-codigo">rastreo</span>
+              <h3 class="decision-titulo">Ofertas nuevas</h3>
+              <p>Con <strong>Lanzar rastreo</strong> busca ofertas que encajen con mi perfil y las deja en la bandeja.</p>
+            </li>
+            <li class="decision revela">
+              <span class="decision-codigo">CV + carta</span>
+              <h3 class="decision-titulo">El CV y la carta, para esa oferta</h3>
+              <p>Un Claude adapta los textos y otro los revisa: nada inventado y todo en una página. La app deja el Word y el PDF en la carpeta de la semana. Mi CV original no se toca.</p>
+            </li>
+            <li class="decision revela">
+              <span class="decision-codigo">correo</span>
+              <h3 class="decision-titulo">El último clic es mío</h3>
+              <p>Veo la vista previa y el correo solo sale cuando pulso <strong>Enviar correo</strong>. ¿He retocado el Word a mano? <strong>Ya lo he corregido</strong> saca el PDF nuevo y lo pone en el correo. De momento está en pruebas: solo envía a mi propia cuenta.</p>
+            </li>
+            <li class="decision revela">
+              <span class="decision-codigo">perfil</span>
+              <h3 class="decision-titulo">Un perfil que se edita</h3>
+              <p>Cambio los filtros y el stack desde el PC, por secciones. Claude puede proponer mejoras y acepto una a una las que quiero.</p>
+            </li>
+            <li class="decision revela">
+              <span class="decision-codigo">agentes</span>
+              <h3 class="decision-titulo">Todo a la vista</h3>
+              <p>Una página con las últimas tareas: hecha, en curso o no ha salido. Con <strong>Cancelar</strong> y <strong>Reintentar</strong>. Y en Ajustes, cuánto llevo usado hoy.</p>
+            </li>
+          </ul>
+        </section>
       </div>
     </section>
 
@@ -410,9 +457,9 @@
         </div>
         <ul class="cifras" aria-label="RadarEmpleo en cifras">
           <li class="cifra revela">
-            <span class="cifra-num" data-cuenta="7">7</span>
-            <span class="cifra-nombre">fases terminadas</span>
-            <span class="cifra-nota">de la F0 a la F6; la F7 (agentes de Claude), en marcha</span>
+            <span class="cifra-num" data-cuenta="5">5</span>
+            <span class="cifra-nombre">tareas con Claude</span>
+            <span class="cifra-nota">y ninguna se aplica sin mi OK</span>
           </li>
           <li class="cifra revela">
             <span class="cifra-num" data-cuenta="7">7</span>
@@ -437,6 +484,8 @@
             <div><dt>API</dt><dd>ASP.NET Core Web API (.NET 10), ProblemDetails y OpenAPI</dd></div>
             <div><dt>Datos</dt><dd>Entity Framework Core + SQLite, con migraciones</dd></div>
             <div><dt>Front</dt><dd>Angular 22 (standalone, signals, zoneless), Tailwind 4 y Angular Material</dd></div>
+            <div><dt>Claude</dt><dd>Claude Code en el PC: una plantilla por tarea y la respuesta validada con un esquema</dd></div>
+            <div><dt>Correo</dt><dd>Microsoft Graph, con vista previa y confirmación</dd></div>
             <div><dt>Tests</dt><dd>xUnit en .NET y Vitest en Angular</dd></div>
             <div><dt>CI</dt><dd>GitHub Actions: compila y pasa los tests de las dos partes</dd></div>
           </dl>
@@ -453,9 +502,9 @@
               <p>Solo abre CV y cartas de unas carpetas concretas. Comprueba rutas, enlaces duros y la ruta final del archivo ya abierto, para que nunca sirva otra cosa.</p>
             </li>
             <li class="decision revela">
-              <span class="decision-codigo">localhost</span>
-              <h3 class="decision-titulo">Solo en local</h3>
-              <p>La API solo acepta peticiones de localhost y la base de datos vive fuera del repositorio.</p>
+              <span class="decision-codigo">403</span>
+              <h3 class="decision-titulo">Claude, solo desde el PC</h3>
+              <p>Lo que lanza Claude o escribe archivos solo se pide desde el propio PC. Desde el móvil, la API responde 403.</p>
             </li>
             <li class="decision revela">
               <span class="decision-codigo">Europe/Madrid</span>
@@ -515,7 +564,7 @@
     </div>
     <div class="contenedor pie-notas">
       <p>Vídeos y capturas con datos de ejemplo: las empresas y las ofertas son inventadas.</p>
-      <p>Web de presentación del proyecto · Actualizado: <time datetime="2026-11">nov 2026</time></p>
+      <p>Web de presentación del proyecto · Actualizado: <time datetime="2026-12">dic 2026</time></p>
       <p>Esta web cuenta visitas de forma anónima con GoatCounter, sin cookies.</p>
     </div>
   </footer>
