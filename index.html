@@ -20,10 +20,10 @@
   <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios y estadísticas. Con Claude, ofertas nuevas y el CV y la carta de cada una. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
   <link rel="icon" href="img/logo-radarempleo.svg?v=20261118-1" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2?v=20261118-1" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=20261205-1">
+  <link rel="stylesheet" href="css/estilos.css?v=20261205-2">
   <!-- Sin JS: los vídeos no se reproducen y el navegador les pondría sus controles encima;
        en su lugar se ve la imagen del póster (en <noscript>, solo donde se ve sin JS) -->
-  <noscript><style>.video-marco video.video, .pausar { display: none; }</style></noscript>
+  <noscript><style>.video-marco video.video, .pausar, .pestanas-barra { display: none; }</style></noscript>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -212,31 +212,41 @@
           <h2 class="h2" id="titulo-que-hace"><span class="subrayado">Seis pantallas</span> y ni un archivo de texto</h2>
           <p class="entradilla">Son las que uso cada día. Los vídeos y capturas son de la app de verdad, con datos inventados.</p>
         </header>
+      </div>
 
-        <div class="pestanas revela" id="pantallas">
+      <!-- Carrusel: las seis pantallas en fila, la centrada grande y las vecinas asomando.
+           Va fuera de .contenedor para que las vecinas lleguen a los bordes de la ventana.
+           Sin JS se desliza igual (scroll horizontal con imán); la barra solo sale con JS. -->
+      <div class="carrusel revela" id="pantallas" role="region" aria-roledescription="carrusel" aria-label="Pantallas de RadarEmpleo">
+        <div class="contenedor">
           <div class="pestanas-barra">
-            <button class="flecha" type="button" data-mover="-1" aria-label="Pantalla anterior">
+            <button class="flecha" type="button" data-mover="-1" aria-label="Pantalla anterior" aria-controls="carrusel-pista">
               <span aria-hidden="true">←</span>
             </button>
-            <div class="pestanas-lista" role="tablist" aria-label="Pantallas de RadarEmpleo">
-              <button role="tab" type="button" id="tab-inicio" aria-controls="panel-inicio" aria-selected="true">Inicio</button>
-              <button role="tab" type="button" id="tab-tablero" aria-controls="panel-tablero" aria-selected="false" tabindex="-1">Tablero</button>
-              <button role="tab" type="button" id="tab-estadisticas" aria-controls="panel-estadisticas" aria-selected="false" tabindex="-1">Estadísticas</button>
-              <button role="tab" type="button" id="tab-rastreos" aria-controls="panel-rastreos" aria-selected="false" tabindex="-1">Rastreos con Claude</button>
-              <button role="tab" type="button" id="tab-importar" aria-controls="panel-importar" aria-selected="false" tabindex="-1">Importar</button>
-              <button role="tab" type="button" id="tab-movil" aria-controls="panel-movil" aria-selected="false" tabindex="-1">Móvil</button>
+            <div class="pestanas-lista" role="group" aria-label="Ir a una pantalla">
+              <button type="button" id="tab-inicio" aria-controls="panel-inicio" aria-current="true">Inicio</button>
+              <button type="button" id="tab-tablero" aria-controls="panel-tablero">Tablero</button>
+              <button type="button" id="tab-estadisticas" aria-controls="panel-estadisticas">Estadísticas</button>
+              <button type="button" id="tab-rastreos" aria-controls="panel-rastreos">Rastreos con Claude</button>
+              <button type="button" id="tab-importar" aria-controls="panel-importar">Importar</button>
+              <button type="button" id="tab-movil" aria-controls="panel-movil">Móvil</button>
             </div>
-            <button class="flecha" type="button" data-mover="1" aria-label="Pantalla siguiente">
+            <button class="flecha" type="button" data-mover="1" aria-label="Pantalla siguiente" aria-controls="carrusel-pista">
               <span aria-hidden="true">→</span>
             </button>
           </div>
+        </div>
+        <!-- main.js lo rellena al cambiar de pantalla a mano; mientras pasan solas lleva aria-live="off" -->
+        <p class="sr-only" id="carrusel-estado" aria-live="polite" aria-atomic="true"></p>
+
+        <div class="carrusel-pista" id="carrusel-pista">
 
           <!-- Inicio -->
-          <div class="panel" role="tabpanel" id="panel-inicio" aria-labelledby="tab-inicio" tabindex="0">
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-inicio" aria-label="1 de 6: Inicio">
             <div class="panel-medio">
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
-                  <video class="video" role="img" muted loop playsinline preload="none" width="1280" height="800"
+                  <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
                          style="background-image: url('video/inicio-poster.webp?v=20261118-3')"
                          aria-label="Vídeo sin sonido de la pantalla Inicio: un recordatorio vencido se marca como hecho, sale el aviso con «Deshacer» y, al deshacerlo, vuelve a la lista de pendientes. A la derecha, el resumen: 9 candidaturas activas, un 17 % de tasa de respuesta y la semana del 16 al 22 de noviembre.">
                     <source src="video/inicio.mp4?v=20261118-3" type="video/mp4">
@@ -259,16 +269,17 @@
           </div>
 
           <!-- Tablero -->
-          <div class="panel" role="tabpanel" id="panel-tablero" aria-labelledby="tab-tablero" tabindex="0" hidden>
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-tablero" aria-label="2 de 6: Tablero">
             <div class="panel-medio">
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
-                  <video class="video" role="img" muted loop playsinline preload="none" width="1280" height="800"
+                  <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
                          style="background-image: url('video/tablero-poster.webp?v=20261118-3')"
                          aria-label="Vídeo sin sonido del tablero: la candidatura «Programador/a Angular» se arrastra de la columna Enviada a Entrevista, sale el aviso con «Deshacer» y, en su ficha, se le pone un recordatorio para la entrevista de mañana a las 10:00.">
                     <source src="video/tablero.mp4?v=20261118-3" type="video/mp4">
                     <source src="video/tablero.webm?v=20261118-3" type="video/webm">
                   </video>
+                  <noscript><img class="video" src="video/tablero-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Tablero de RadarEmpleo: las candidaturas en columnas por estado."></noscript>
                   <button class="video-boton" type="button" data-nombre="del tablero" hidden><span aria-hidden="true">▶</span></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
@@ -285,7 +296,7 @@
           </div>
 
           <!-- Estadísticas -->
-          <div class="panel" role="tabpanel" id="panel-estadisticas" aria-labelledby="tab-estadisticas" tabindex="0" hidden>
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-estadisticas" aria-label="3 de 6: Estadísticas">
             <figure class="portatil con-movil">
               <div class="portatil-pantalla">
                 <picture>
@@ -307,16 +318,17 @@
           </div>
 
           <!-- Rastreos con Claude -->
-          <div class="panel" role="tabpanel" id="panel-rastreos" aria-labelledby="tab-rastreos" tabindex="0" hidden>
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-rastreos" aria-label="4 de 6: Rastreos con Claude">
             <div class="panel-medio">
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
-                  <video class="video" role="img" muted loop playsinline preload="none" width="1280" height="800"
+                  <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
                          style="background-image: url('video/radar-poster.webp?v=20261118-3')"
                          aria-label="Vídeo sin sonido de la pantalla Rastreos: a la izquierda, el informe del rastreo del lunes con cuatro ofertas; a la derecha, una pasa al tablero, otra avisa «Puede que ya la tengas» porque la empresa ya tiene una candidatura y otra se descarta con «No me interesa».">
                     <source src="video/radar.mp4?v=20261118-3" type="video/mp4">
                     <source src="video/radar.webm?v=20261118-3" type="video/webm">
                   </video>
+                  <noscript><img class="video" src="video/radar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Rastreos de RadarEmpleo: el informe del rastreo con las ofertas de la semana."></noscript>
                   <button class="video-boton" type="button" data-nombre="de Rastreos" hidden><span aria-hidden="true">▶</span></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
@@ -333,16 +345,17 @@
           </div>
 
           <!-- Importar -->
-          <div class="panel" role="tabpanel" id="panel-importar" aria-labelledby="tab-importar" tabindex="0" hidden>
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-importar" aria-label="5 de 6: Importar">
             <div class="panel-medio">
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
-                  <video class="video" role="img" muted loop playsinline preload="none" width="1280" height="800"
+                  <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
                          style="background-image: url('video/importar-poster.webp?v=20261118-3')"
                          aria-label="Vídeo sin sonido de Importar del registro: la app lee el archivo de candidaturas enviadas, separa 5 nuevas de 3 que ya están en el tablero, se pulsa «Añadir 5 candidaturas» y queda «Todo al día».">
                     <source src="video/importar.webm?v=20261118-3" type="video/webm">
                     <source src="video/importar.mp4?v=20261118-3" type="video/mp4">
                   </video>
+                  <noscript><img class="video" src="video/importar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="Importar del registro en RadarEmpleo: las candidaturas nuevas separadas de las que ya están en el tablero."></noscript>
                   <button class="video-boton" type="button" data-nombre="de Importar" hidden><span aria-hidden="true">▶</span></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
@@ -359,19 +372,20 @@
           </div>
 
           <!-- Móvil -->
-          <div class="panel panel-movil" role="tabpanel" id="panel-movil" aria-labelledby="tab-movil" tabindex="0" hidden>
+          <div class="panel diapo panel-movil" role="group" aria-roledescription="diapositiva" id="panel-movil" aria-label="6 de 6: Móvil">
             <div class="moviles">
               <figure class="movil m-izq">
                 <img src="img/movil-inicio.webp?v=20261118-1" width="620" height="1377" loading="lazy" decoding="async"
                      alt="Inicio en el móvil, en modo oscuro: el botón «Nuevo recordatorio», los filtros por tipo y los recordatorios de hoy con Hecho y Posponer.">
               </figure>
               <figure class="movil m-centro video-marco">
-                <video class="video video-movil" role="img" muted loop playsinline preload="none" width="720" height="1558"
+                <video class="video video-movil" role="img" muted playsinline preload="none" width="720" height="1558"
                        style="background-image: url('video/movil-poster.webp?v=20261118-3')"
                        aria-label="Vídeo sin sonido de la app en el móvil: la ficha de una candidatura enviada, con su sello, el CV, los recordatorios y el historial con notas; al final cambia a modo oscuro.">
                   <source src="video/movil.webm?v=20261118-3" type="video/webm">
                   <source src="video/movil.mp4?v=20261118-3" type="video/mp4">
                 </video>
+                <noscript><img class="video video-movil" src="video/movil-poster.webp?v=20261118-3" width="720" height="1558" loading="lazy" alt="RadarEmpleo en el móvil: la ficha de una candidatura enviada, con su sello."></noscript>
                 <button class="video-boton" type="button" data-nombre="del móvil" hidden><span aria-hidden="true">▶</span></button>
               </figure>
               <figure class="movil m-der">
@@ -390,6 +404,13 @@
           </div>
         </div>
 
+        <!-- El mismo botón que «Pausar» del hero: para los vídeos y el paso automático de pantallas -->
+        <div class="contenedor carrusel-pie">
+          <button class="pausar-carrusel" type="button" data-pausa hidden><span class="pausar-icono" aria-hidden="true">❚❚</span> <span class="pausar-texto-carrusel" aria-hidden="true">Pausar</span></button>
+        </div>
+      </div>
+
+      <div class="contenedor">
         <!-- CON CLAUDE: dentro de «Qué hace», para no romper la alternancia de fondos ni el menú -->
         <section class="con-claude" id="con-claude" aria-labelledby="titulo-con-claude">
           <header class="cabecera revela">
@@ -569,7 +590,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261118-4" defer></script>
+  <script src="js/main.js?v=20261205-1" defer></script>
   <script data-goatcounter="https://edulara.goatcounter.com/count" async src="js/count.js?v=20261119-1"></script>
 </body>
 </html>
