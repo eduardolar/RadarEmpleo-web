@@ -825,7 +825,9 @@ kbd {
   border-radius: 4px;
 }
 
-/* ---------- Pestañas ---------- */
+/* ---------- Carrusel de pantallas ----------
+   Barra: flechas y un botón por pantalla (el activo, en lima). Debajo, la pista con las
+   seis tarjetas en fila: imán horizontal, la centrada entera y las vecinas asomando. */
 .pestanas-barra {
   display: flex;
   align-items: center;
@@ -841,7 +843,7 @@ kbd {
   scroll-behavior: smooth;
 }
 .pestanas-lista::-webkit-scrollbar { display: none; }
-.pestanas-lista [role="tab"] {
+.pestanas-lista button {
   flex: none;
   min-height: 50px;
   padding: 10px 20px;
@@ -854,8 +856,8 @@ kbd {
   cursor: pointer;
   transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
 }
-.pestanas-lista [role="tab"]:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--tinta); }
-.pestanas-lista [role="tab"][aria-selected="true"] {
+.pestanas-lista button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--tinta); }
+.pestanas-lista button[aria-current="true"] {
   background: var(--lima);
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--tinta);
@@ -878,19 +880,76 @@ kbd {
 .flecha:active { transform: translate(2px, 2px); box-shadow: 0 0 0 transparent; }
 .pestanas-barra .flecha:last-child { margin-left: auto; }
 
+/* --asoma: lo que se ve de cada vecina; --hueco: la separación entre tarjetas.
+   La tarjeta mide el ancho de la pista menos el relleno lateral (como mucho 1120 px), así
+   que la primera y la última también pueden quedar centradas. */
+.carrusel {
+  --asoma: clamp(16px, 8vw - 12px, 120px);
+  --hueco: clamp(10px, 2vw, 28px);
+  scroll-margin-top: 96px;
+}
+.carrusel-pista {
+  display: flex;
+  gap: var(--hueco);
+  margin-top: 14px;
+  padding-inline: max(calc(var(--asoma) + var(--hueco)), calc((100% - 1120px) / 2));
+  padding-block: 26px 30px; /* sitio para la sombra y el anillo de foco */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--tinta) var(--gris-borde);
+}
+/* Con JS hay flechas y botones: la barra de desplazamiento sobra */
+.js-carrusel .carrusel-pista { scrollbar-width: none; }
+.js-carrusel .carrusel-pista::-webkit-scrollbar { display: none; }
+.carrusel-pista.arrastrando { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 60px);
   align-items: center;
-  margin-top: 40px;
 }
-.panel[hidden] { display: none; }
-.panel:focus-visible { outline-offset: 8px; }
-/* Con el foco (tabindex=0), que no quede bajo la barra fija */
-.panel { scroll-margin-top: 96px; }
-.panel.entra { animation: aparecer .5s cubic-bezier(.2, .7, .2, 1); }
-@keyframes aparecer { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.diapo {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  container-type: inline-size;
+  padding: clamp(16px, 3vw, 40px);
+  background: var(--blanco);
+  border: 2px solid var(--tinta);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--tinta);
+  transition: opacity .35s ease;
+}
+/* Las vecinas, atenuadas: se ve que hay más sin que compitan con la centrada */
+.js-carrusel .diapo:not(.actual) { opacity: .45; cursor: pointer; }
+.js-carrusel .diapo:not(.actual):hover { opacity: .7; }
+.js-carrusel .diapo:focus-within { opacity: 1; }
+/* Se arrastra con el ratón desde la imagen; el texto se sigue pudiendo seleccionar */
+.js-carrusel .diapo .portatil,
+.js-carrusel .diapo .moviles { cursor: grab; }
+.carrusel-pista img { -webkit-user-drag: none; }
+
+/* Pausar debajo del carrusel: es el mismo botón que el del hero */
+.carrusel-pie { display: flex; justify-content: flex-end; }
+.pausar-carrusel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font: 700 .875rem/1 var(--texto);
+  color: var(--tinta);
+  background: var(--blanco);
+  border: 2px solid var(--tinta);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--tinta);
+  cursor: pointer;
+}
+.pausar-carrusel[hidden] { display: none; }
+.pausar-carrusel:hover { background: var(--lima); }
+.pausar-icono { font: 500 .875rem/1 var(--mono); }
 
 .portatil { margin: 0; filter: drop-shadow(8px 8px 0 var(--tinta)); }
 .portatil-pantalla {
@@ -922,13 +981,8 @@ kbd {
   border-radius: 0 0 8px 8px;
 }
 
-.panel-texto {
-  padding: clamp(22px, 3vw, 34px);
-  background: var(--blanco);
-  border: 2px solid var(--tinta);
-  border-radius: 4px;
-  box-shadow: 6px 6px 0 var(--tinta);
-}
+/* El texto va dentro de la tarjeta: sin marco propio para no apilar bordes */
+.panel-texto { min-width: 0; }
 .panel-num { font: 700 .875rem/1 var(--mono); color: var(--lima-texto); margin-bottom: 14px; }
 .panel-texto p { color: var(--tinta); }
 .panel-texto q { font-weight: 700; quotes: "«" "»"; }
@@ -967,7 +1021,7 @@ kbd {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: clamp(10px, 2.2vw, 30px);
+  gap: 2cqi;
   padding: 10px 10px 24px;
 }
 .movil {
@@ -980,20 +1034,21 @@ kbd {
 }
 .movil img,
 .movil .video { display: block; width: 100%; border-radius: clamp(13px, 2vw, 26px); }
-.m-izq, .m-der { width: clamp(98px, 18vw, 230px); }
-.m-centro { width: clamp(120px, 21vw, 270px); margin-bottom: 26px; }
+/* Medidas respecto a la tarjeta (container-type en .diapo), no a la ventana */
+.m-izq, .m-der { width: min(230px, 16cqi); }
+.m-centro { width: min(270px, 19cqi); margin-bottom: 26px; }
 .m-izq { transform: rotate(-4deg); }
 .m-der { transform: rotate(4deg); }
 
 @media (max-width: 960px) {
-  .panel { grid-template-columns: 1fr; margin-top: 32px; }
+  .panel { grid-template-columns: 1fr; align-content: start; }
   .pestanas-barra .flecha:last-child { margin-left: 0; }
-  .m-izq, .m-der { width: clamp(96px, 27vw, 230px); }
-  .m-centro { width: clamp(116px, 32vw, 270px); }
+  .m-izq, .m-der { width: min(230px, 26cqi); }
+  .m-centro { width: min(270px, 31cqi); }
 }
 @media (max-width: 600px) {
   .flecha { width: 48px; height: 50px; }
-  .pestanas-lista [role="tab"] { min-height: 48px; padding: 10px 16px; font-size: 1rem; scroll-snap-align: start; }
+  .pestanas-lista button { min-height: 48px; padding: 10px 16px; font-size: 1rem; scroll-snap-align: start; }
   /* Las pestañas se deslizan: un degradado junto a la flecha derecha avisa de que
      hay más; el relleno final deja la última pestaña fuera del degradado. */
   .pestanas-barra { position: relative; }
@@ -1008,15 +1063,15 @@ kbd {
   }
   .pestanas-lista { padding-right: 44px; scroll-snap-type: x proximity; scroll-padding-inline: 4px; }
   .portatil { filter: drop-shadow(5px 5px 0 var(--tinta)); }
-  .moviles { gap: 6px; padding-inline: 0; }
-  .m-izq, .m-der { width: 25vw; }
-  .m-centro { width: 30vw; margin-bottom: 18px; }
+  .moviles { gap: 2cqi; padding-inline: 0; }
+  .m-izq, .m-der { width: 28cqi; }
+  .m-centro { width: 33cqi; margin-bottom: 18px; }
   .m-izq { transform: rotate(-3deg); }
   .m-der { transform: rotate(3deg); }
   .movil { box-shadow: 4px 4px 0 #9ca3af; }
 
   /* Estadísticas cambia a la captura del móvil (<picture>): marco de teléfono */
-  .con-movil { width: min(250px, 72vw); margin-inline: auto; filter: none; }
+  .con-movil { width: min(250px, 80cqi); margin-inline: auto; filter: none; }
   .con-movil .portatil-pantalla {
     padding: 7px;
     border-radius: 30px;
@@ -1143,8 +1198,112 @@ kbd {
 .decision-titulo { font: 800 1.45rem/1.15 var(--display); margin: 18px 0 8px; }
 .decision p { margin: 0; color: var(--tinta); }
 
-/* Con Claude: bloque dentro de «Qué hace», tras las pestañas */
+/* Con Claude: bloque dentro de «Qué hace», tras las pestañas. Un recorrido de
+   pictogramas; la marca de cada paso dice quién lo hace (asterisco = Claude,
+   cursor lima = decido yo), con forma distinta y no solo color. */
 .con-claude { margin-top: clamp(80px, 10vw, 140px); }
+.con-claude .cabecera { max-width: none; margin-bottom: 20px; }
+.marca {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+}
+.marca svg { width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.marca-claude { background: var(--tinta); }
+.marca-claude svg { stroke: var(--blanco); }
+.marca-yo { background: var(--lima); }
+.marca-yo svg path { fill: var(--tinta); stroke: var(--tinta); stroke-width: 1.4; }
+.marca-yo svg .marca-clic { fill: none; stroke-width: 2; }
+.claude-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  font: 700 .875rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.claude-leyenda li { display: flex; align-items: center; gap: 10px; }
+
+.claude-pasos, .claude-ramas { margin: 0; padding: 0; list-style: none; display: grid; }
+.claude-pasos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px; }
+.paso {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 26px 14px 18px;
+  text-align: center;
+  background: var(--blanco);
+  border: 2px solid var(--tinta);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+.paso-yo { box-shadow: 6px 6px 0 var(--lima-texto); border-width: 3px; }
+/* Flecha entre pasos del recorrido */
+.claude-pasos .paso + .paso::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  translate: 0 -50%;
+  background: var(--tinta);
+  clip-path: polygon(0 38%, 55% 38%, 55% 10%, 100% 50%, 55% 90%, 55% 62%, 0 62%);
+}
+.paso-yo + .paso::before, .claude-pasos .paso-yo::before { left: -33px; }
+.paso-marcas { position: absolute; top: -15px; right: 10px; display: flex; gap: 4px; }
+.paso-icono {
+  width: clamp(64px, 6.5vw, 84px);
+  height: auto;
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.paso-icono .papel { fill: var(--blanco); }
+.paso-icono .sombra { fill: var(--tinta); }
+.paso-icono .acento { fill: var(--lima); }
+.paso-icono .tinta { fill: var(--tinta); }
+.paso-texto { font: 800 1.125rem/1.2 var(--display); text-wrap: balance; }
+
+.claude-aparte { margin-top: 34px; }
+.claude-aparte-titulo { margin: 0 0 18px; font: 700 .875rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--lima-texto); }
+.claude-ramas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.paso-rama { flex-direction: row; text-align: left; padding: 16px 18px; gap: 16px; }
+.paso-rama .paso-icono { width: 52px; flex: none; }
+.claude-matices { margin: 30px 0 0; max-width: none; font-size: .9375rem; line-height: 1.6; color: var(--lapiz); }
+
+@media (max-width: 900px) {
+  /* Móvil: tira vertical compacta, icono a la izquierda y la flecha hacia abajo */
+  .claude-pasos { grid-template-columns: 1fr; gap: 22px; }
+  .claude-pasos .paso { flex-direction: row; text-align: left; padding: 10px 16px; gap: 16px; }
+  .claude-pasos .paso-icono, .paso-rama .paso-icono { width: 44px; flex: none; }
+  .claude-pasos .paso + .paso::before, .claude-pasos .paso-yo::before {
+    left: 34px;
+    top: -21px;
+    width: 18px;
+    height: 18px;
+    translate: 0 0;
+    rotate: 90deg;
+  }
+  .paso-marcas { top: 50%; right: 12px; translate: 0 -50%; }
+  .paso-texto { font-size: 1.0625rem; padding-right: 68px; }
+  .claude-aparte { margin-top: 26px; }
+  .claude-ramas { grid-template-columns: 1fr; gap: 14px; }
+  .paso-rama { padding: 10px 16px; }
+  .claude-leyenda { margin-bottom: 20px; }
+}
 
 @media (max-width: 760px) {
   .decisiones { grid-template-columns: 1fr; }
@@ -1218,9 +1377,9 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .radar-barrido { animation: none; transform: rotate(35deg); }
-  .vaiven, .franja-cinta, .panel.entra { animation: none; }
+  .vaiven, .franja-cinta { animation: none; }
   .franja-cinta { transform: translateX(-12%); }
   .anima-revela .revela.visible { animation: none; }
-  .boton, .flecha, .pestanas-lista [role="tab"] { transition: none; }
-  .pausar { display: none; }
+  .boton, .flecha, .pestanas-lista button, .diapo { transition: none; }
+  .pausar, .pausar-carrusel { display: none; }
 }

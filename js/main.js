@@ -112,6 +112,7 @@
   const botonPausa = document.querySelector('.pausar');
   const iconoPausa = botonPausa.querySelector('[aria-hidden]');
   const textoPausa = botonPausa.querySelector('.pausar-texto');
+  const botonPausaCarrusel = document.querySelector('[data-pausa]');
   // Con «reducir movimiento» los vídeos no arrancan solos: el botón no los promete
   const rotularPausa = () => {
     const pausado = raiz.classList.contains('pausado');
@@ -120,6 +121,14 @@
     botonPausa.title = texto;
     iconoPausa.textContent = pausado ? '▶' : '❚❚';
     textoPausa.textContent = pausado ? 'Reanudar' : 'Pausar';
+    // El de debajo del carrusel hace lo mismo; su nombre dice lo que para allí
+    if (botonPausaCarrusel) {
+      const textoCarrusel = (pausado ? 'Reanudar' : 'Pausar') + ' los vídeos y el paso automático de pantallas';
+      botonPausaCarrusel.setAttribute('aria-label', textoCarrusel);
+      botonPausaCarrusel.title = textoCarrusel;
+      botonPausaCarrusel.querySelector('.pausar-icono').textContent = pausado ? '▶' : '❚❚';
+      botonPausaCarrusel.querySelector('.pausar-texto-carrusel').textContent = pausado ? 'Reanudar' : 'Pausar';
+    }
   };
   botonPausa.addEventListener('click', () => {
     raiz.classList.toggle('pausado');
@@ -192,63 +201,139 @@
     revelables.forEach((el) => el.classList.add('visible'));
   }
 
-  /* ---------- Pestañas de «Qué hace» ---------- */
-  const lista = document.querySelector('[role="tablist"]');
-  const pestanas = [...lista.querySelectorAll('[role="tab"]')];
-  const paneles = pestanas.map((p) => document.getElementById(p.getAttribute('aria-controls')));
+  /* ---------- Carrusel de «Qué hace» ----------
+     Las seis pantallas en fila dentro de una pista con imán horizontal: se deslizan con el
+     dedo, el ratón (arrastrando desde la imagen), las flechas, los botones de cada pantalla
+     o el teclado. La tarjeta centrada es la «actual»: marca su botón y es la única cuyo
+     vídeo se reproduce. Todo el desplazamiento es dentro de la pista: la página no salta. */
+  const carrusel = document.getElementById('pantallas');
+  const pista = document.getElementById('carrusel-pista');
+  const estado = document.getElementById('carrusel-estado');
+  const lista = carrusel.querySelector('.pestanas-lista');
+  const botonesPantalla = [...lista.querySelectorAll('button')];
+  const diapos = botonesPantalla.map((b) => document.getElementById(b.getAttribute('aria-controls')));
+  const total = diapos.length;
+  raiz.classList.add('js-carrusel');
+  let actual = 0;
+  diapos[0].classList.add('actual');
 
-  const activar = (i, conFoco) => {
-    const n = (i + pestanas.length) % pestanas.length;
-    pestanas.forEach((p, j) => {
-      const sel = j === n;
-      p.setAttribute('aria-selected', String(sel));
-      p.tabIndex = sel ? 0 : -1;
-      paneles[j].hidden = !sel;
-    });
-    const panel = paneles[n];
-    panel.classList.remove('entra');
-    void panel.offsetWidth; // reinicia la animación
-    panel.classList.add('entra');
-    if (conFoco) pestanas[n].focus();
-    // Que la pestaña elegida se vea dentro de la barra, sin mover la página
-    const p = pestanas[n];
-    const izq = p.offsetLeft - lista.offsetLeft;
-    if (izq < lista.scrollLeft || izq + p.offsetWidth > lista.scrollLeft + lista.clientWidth) {
-      lista.scrollLeft = izq - (lista.clientWidth - p.offsetWidth) / 2;
-    }
+  // Mientras la pista se mueve sola hacia una tarjeta, las que cruza por el camino no cuentan
+  let destino = null;
+  let finDestino = 0;
+  const soltarDestino = () => { destino = null; clearTimeout(finDestino); };
+  pista.addEventListener('scrollend', soltarDestino);
+
+  const desplazar = (i, suave) => {
+    const d = diapos[i];
+    const izq = pista.scrollLeft + d.getBoundingClientRect().left - pista.getBoundingClientRect().left
+      - (pista.clientWidth - d.offsetWidth) / 2;
+    destino = i;
+    clearTimeout(finDestino);
+    finDestino = setTimeout(soltarDestino, 1200); // por si no llega «scrollend»
+    pista.scrollTo({ left: izq, behavior: suave && !movReducido.matches ? 'smooth' : 'auto' });
   };
-  const actual = () => pestanas.findIndex((p) => p.getAttribute('aria-selected') === 'true');
 
-  pestanas.forEach((p, i) => {
-    p.addEventListener('click', () => activar(i, false));
-    p.addEventListener('keydown', (e) => {
-      const teclas = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: pestanas.length - 1 };
-      if (e.key in teclas) {
-        e.preventDefault();
-        activar(teclas[e.key], true);
-      }
-    });
+  let marcar = () => {}; // se completa abajo, cuando ya están los vídeos
+  // origen: «mano» (lo ha movido la persona: se anuncia), «auto» o «foco»
+  const ir = (i, origen, suave = true) => {
+    const n = (i + total) % total;
+    marcar(n, origen);
+    desplazar(n, suave);
+  };
+
+  botonesPantalla.forEach((b, i) => b.addEventListener('click', () => ir(i, 'mano')));
+  carrusel.querySelectorAll('[data-mover]').forEach((b) => {
+    b.addEventListener('click', () => ir(actual + parseInt(b.dataset.mover, 10), 'mano'));
   });
-  document.querySelectorAll('[data-mover]').forEach((b) => {
-    b.addEventListener('click', () => activar(actual() + parseInt(b.dataset.mover, 10), false));
+
+  // Teclado: ← → (y Inicio/Fin en los botones) cambian de pantalla; en los botones, el foco
+  // acompaña. Tab recorre todo y, al entrar en una tarjeta vecina, la centra.
+  carrusel.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const enLista = botonesPantalla.includes(e.target);
+    const enBarra = enLista || e.target.classList.contains('flecha');
+    if (!enBarra && !pista.contains(e.target)) return;
+    // En los botones se cuenta desde el que tiene el foco; dentro de la pista, desde la actual
+    const base = enLista ? botonesPantalla.indexOf(e.target) : actual;
+    const teclas = { ArrowRight: base + 1, ArrowLeft: base - 1 };
+    if (enLista) Object.assign(teclas, { Home: 0, End: total - 1 });
+    if (!(e.key in teclas)) return;
+    e.preventDefault();
+    const n = (teclas[e.key] + total) % total;
+    ir(n, 'mano');
+    if (enLista) botonesPantalla[n].focus({ preventScroll: true });
   });
+  pista.addEventListener('focusin', (e) => {
+    const i = diapos.findIndex((d) => d.contains(e.target));
+    if (i >= 0 && i !== actual) ir(i, 'foco');
+  });
+
+  // Arrastrar con el ratón (con el dedo ya se desliza solo). En la tarjeta centrada, solo
+  // desde la imagen, para poder seguir seleccionando el texto.
+  let arrastre = null;
+  let trasArrastre = false;
+  pista.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a, button')) return;
+    const d = e.target.closest('.diapo');
+    if (!d || (d.classList.contains('actual') && !e.target.closest('.portatil, .moviles'))) return;
+    arrastre = { x: e.clientX, izq: pista.scrollLeft, id: e.pointerId, movido: false };
+  });
+  pista.addEventListener('pointermove', (e) => {
+    if (!arrastre) return;
+    const dx = e.clientX - arrastre.x;
+    if (!arrastre.movido) {
+      if (Math.abs(dx) < 6) return;
+      arrastre.movido = true;
+      pista.setPointerCapture(arrastre.id);
+      pista.classList.add('arrastrando');
+    }
+    pista.scrollLeft = arrastre.izq - dx;
+  });
+  const soltar = (e) => {
+    if (!arrastre) return;
+    const a = arrastre;
+    arrastre = null;
+    if (!a.movido) return;
+    pista.classList.remove('arrastrando');
+    trasArrastre = true;
+    setTimeout(() => { trasArrastre = false; }, 0);
+    const dx = e.clientX - a.x;
+    let n = actual;
+    if (dx < -40) n = actual + 1;
+    else if (dx > 40) n = actual - 1;
+    ir(Math.min(Math.max(n, 0), total - 1), 'mano');
+  };
+  pista.addEventListener('pointerup', soltar);
+  pista.addEventListener('pointercancel', soltar);
+  pista.addEventListener('dragstart', (e) => e.preventDefault());
+  // Pulsar una vecina (fuera de sus enlaces y botones) la trae al centro
+  pista.addEventListener('click', (e) => {
+    if (trasArrastre || e.target.closest('a, button')) return;
+    const i = diapos.findIndex((d) => d.contains(e.target));
+    if (i >= 0 && i !== actual) ir(i, 'mano');
+  });
+
+  // Al cambiar el tamaño de la ventana, la actual sigue centrada
+  window.addEventListener('resize', () => desplazar(actual, false));
 
   /* ---------- Vídeos de la app ----------
      El HTML no lleva «autoplay»: así nada se descarga antes de pintar la página y, con
      «reducir movimiento» o el ahorro de datos, ninguno arranca solo (se ve el póster
      con su botón ▶). Cada vídeo se reproduce mientras se ve al menos la mitad y se
-     pausa al salir de la pantalla; los de las pestañas ocultas no llegan a verse. */
+     pausa al salir de la pantalla; en el carrusel, además, solo el de la tarjeta centrada. */
   const ahorroDatos = Boolean(navigator.connection && navigator.connection.saveData);
   const videos = [...document.querySelectorAll('.video-marco')].map((marco) => ({
     marco,
     v: marco.querySelector('video'),
     boton: marco.querySelector('.video-boton'),
-    visible: false,
+    diapo: marco.closest('.diapo'), // null en el del hero
+    visto: false, // al menos la mitad dentro de la ventana
     eleccion: '', // «ver» o «parar» si la persona lo ha elegido para ese vídeo
   }));
   const arrancaSolo = () => !movReducido.matches && !ahorroDatos && !raiz.classList.contains('pausado');
   // ¿Debe reproducirse cuando esté a la vista?
   const encendido = (o) => o.eleccion === 'ver' || (o.eleccion === '' && arrancaSolo());
+  const aLaVista = (o) => o.visto && (!o.diapo || o.diapo === diapos[actual]);
 
   // El botón cuenta lo que pasa de verdad (v.paused); el ▶ grande, que no va a arrancar solo
   const pintarBoton = (o) => {
@@ -260,7 +345,7 @@
   };
 
   const aplicar = (o) => {
-    if (encendido(o) && o.visible) {
+    if (encendido(o) && aLaVista(o)) {
       if (o.v.paused) {
         o.v.play().catch((e) => {
           // Si no se puede reproducir (ahorro de energía, formato…), queda el póster con ▶
@@ -273,35 +358,128 @@
     pintarBoton(o);
   };
 
+  /* ---------- Paso automático de pantallas ----------
+     Al acabar el vídeo de la tarjeta centrada pasa a la siguiente (de la última, a la
+     primera); las que no tienen vídeo, o cuyo vídeo no se reproduce, esperan 8 s. Se
+     detiene con «Pausar», con «reducir movimiento», con la sección fuera de la pantalla y
+     mientras el ratón o el foco del teclado están dentro del carrusel. */
+  const ESPERA = 8000;
+  let carruselEnPantalla = false;
+  let ratonDentro = false;
+  let tecladoDentro = false;
+  let temporizador = 0;
+  const avanceActivo = () => !movReducido.matches && !raiz.classList.contains('pausado')
+    && carruselEnPantalla && !ratonDentro && !tecladoDentro;
+  const videoActual = () => videos.find((o) => o.diapo && o.diapo === diapos[actual]);
+
+  const programar = (recienAnunciado = false) => {
+    clearTimeout(temporizador);
+    const activo = avanceActivo();
+    // Los cambios automáticos no se anuncian; tras uno a mano se deja leer el aviso
+    if (!recienAnunciado) estado.setAttribute('aria-live', activo ? 'off' : 'polite');
+    if (!activo) return;
+    const o = videoActual();
+    if (o && encendido(o) && o.visto) return; // espera a «ended»
+    temporizador = setTimeout(() => {
+      if (!avanceActivo()) return;
+      estado.setAttribute('aria-live', 'off');
+      ir(actual + 1, 'auto');
+    }, ESPERA);
+  };
+
+  marcar = (n, origen) => {
+    if (n === actual) { programar(); return; }
+    const antes = actual;
+    actual = n;
+    diapos.forEach((d, j) => d.classList.toggle('actual', j === n));
+    botonesPantalla.forEach((b, j) => {
+      if (j === n) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+    // Que el botón de la pantalla actual se vea dentro de la barra, sin mover la página
+    const b = botonesPantalla[n];
+    const izq = b.offsetLeft - lista.offsetLeft;
+    if (izq < lista.scrollLeft || izq + b.offsetWidth > lista.scrollLeft + lista.clientWidth) {
+      lista.scrollLeft = izq - (lista.clientWidth - b.offsetWidth) / 2;
+    }
+    // La que se va se para y vuelve al principio; la que llega arranca si toca
+    videos.forEach((o) => {
+      if (!o.diapo) return;
+      if (o.diapo === diapos[antes] && o.v.currentTime > 0) {
+        o.v.pause();
+        o.v.currentTime = 0;
+      }
+      aplicar(o);
+    });
+    if (origen === 'mano') {
+      estado.setAttribute('aria-live', 'polite');
+      estado.textContent = `Pantalla ${diapos[n].getAttribute('aria-label')}`;
+    }
+    programar(origen === 'mano');
+  };
+
   videos.forEach((o) => {
     o.boton.addEventListener('click', () => {
       o.eleccion = o.v.paused ? 'ver' : 'parar';
       aplicar(o);
+      if (o.diapo) programar();
     });
     // Si se pausa o se reanuda desde fuera (el menú contextual del navegador), se respeta.
-    // Las pausas propias llegan con el vídeo apagado o fuera de la vista: no cuentan.
+    // Las pausas propias llegan con el vídeo apagado o fuera de la vista, o al acabar: no cuentan.
     o.v.addEventListener('play', () => {
       if (!encendido(o)) o.eleccion = 'ver';
       pintarBoton(o);
     });
     o.v.addEventListener('pause', () => {
-      if (o.visible && encendido(o)) o.eleccion = 'parar';
+      if (!o.v.ended && aLaVista(o) && encendido(o)) o.eleccion = 'parar';
       pintarBoton(o);
     });
+    // Los del carrusel no llevan «loop»: al acabar pasa a la siguiente pantalla o, si el
+    // paso automático está detenido, vuelve a empezar
+    if (o.diapo) {
+      o.v.addEventListener('ended', () => {
+        if (o.diapo !== diapos[actual]) return;
+        if (avanceActivo()) {
+          estado.setAttribute('aria-live', 'off');
+          ir(actual + 1, 'auto');
+        } else if (encendido(o) && aLaVista(o)) {
+          o.v.currentTime = 0;
+          o.v.play().catch(() => {});
+        }
+      });
+    }
   });
 
   // «Pausar animaciones» y «reducir movimiento» mandan sobre lo elegido en cada vídeo
-  const reiniciarVideos = () => videos.forEach((o) => { o.eleccion = ''; aplicar(o); });
+  const reiniciarVideos = () => { videos.forEach((o) => { o.eleccion = ''; aplicar(o); }); programar(); };
   botonPausa.addEventListener('click', reiniciarVideos);
   movReducido.addEventListener('change', reiniciarVideos);
 
-  // «Verla en 30 s»: abre la primera pestaña y arranca su vídeo. Con «reducir
+  // El «Pausar» del carrusel es el mismo que el del hero
+  if (botonPausaCarrusel) {
+    botonPausaCarrusel.hidden = false;
+    botonPausaCarrusel.addEventListener('click', () => botonPausa.click());
+  }
+
+  // El ratón encima o el teclado dentro detienen el paso automático (un clic con el ratón, no)
+  carrusel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { ratonDentro = true; programar(); } });
+  carrusel.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { ratonDentro = false; programar(); } });
+  carrusel.addEventListener('focusin', (e) => {
+    const conTeclado = e.target.matches(':focus-visible');
+    if (conTeclado !== tecladoDentro) { tecladoDentro = conTeclado; programar(); }
+  });
+  carrusel.addEventListener('keydown', () => { if (!tecladoDentro) { tecladoDentro = true; programar(); } });
+  carrusel.addEventListener('focusout', (e) => {
+    if (!carrusel.contains(e.relatedTarget) && tecladoDentro) { tecladoDentro = false; programar(); }
+  });
+
+  // «Verla en 30 s»: lleva a la primera pantalla y arranca su vídeo. Con «reducir
   // movimiento» no lo arranca: lleva el foco a su botón ▶.
   const primerVideo = videos.find((o) => o.marco.closest('#panel-inicio'));
   const verla = document.querySelector('.hero-botones a[href="#pantallas"]');
   if (primerVideo && verla) {
     verla.addEventListener('click', () => {
-      activar(0, false);
+      ir(0, 'programa', false);
       if (movReducido.matches) {
         requestAnimationFrame(() => primerVideo.boton.focus({ preventScroll: true }));
       } else {
@@ -311,18 +489,35 @@
     });
   }
 
-  // Sin IntersectionObserver no se sabe qué se ve: los vídeos se quedan en el póster y sin botón
+  // Sin IntersectionObserver no se sabe qué se ve: los vídeos se quedan en el póster y sin
+  // botón, y las pantallas no pasan solas
   if ('IntersectionObserver' in window) {
+    // La tarjeta que ocupa el centro de la pista es la actual (también al deslizar a mano)
+    const obsDiapos = new IntersectionObserver((entradas) => {
+      if (destino !== null || (arrastre && arrastre.movido)) return;
+      entradas.forEach((en) => {
+        if (en.isIntersecting && en.intersectionRatio >= 0.6) marcar(diapos.indexOf(en.target), 'mano');
+      });
+    }, { root: pista, threshold: 0.6 });
+    diapos.forEach((d) => obsDiapos.observe(d));
+
+    const obsCarrusel = new IntersectionObserver((entradas) => {
+      carruselEnPantalla = entradas[entradas.length - 1].isIntersecting;
+      programar();
+    }, { rootMargin: '-20% 0px -20% 0px' });
+    obsCarrusel.observe(pista);
+
     videos.forEach((o) => { o.boton.hidden = false; pintarBoton(o); });
     let primeraRonda = true;
     const obsVideos = new IntersectionObserver((entradas) => {
       entradas.forEach((en) => {
         const o = videos.find((x) => x.v === en.target);
-        o.visible = en.isIntersecting;
+        o.visto = en.isIntersecting;
         // El que se ve al cargar pide ya sus datos básicos (duración y primer fotograma),
         // salvo con el ahorro de datos
-        if (primeraRonda && o.visible && !ahorroDatos && o.v.preload === 'none') o.v.preload = 'metadata';
+        if (primeraRonda && aLaVista(o) && !ahorroDatos && o.v.preload === 'none') o.v.preload = 'metadata';
         aplicar(o);
+        if (o === videoActual()) programar();
       });
       primeraRonda = false;
     }, { threshold: 0.5 });

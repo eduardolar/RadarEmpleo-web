@@ -20,10 +20,10 @@
   <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios y estadísticas. Con Claude, ofertas nuevas y el CV y la carta de cada una. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
   <link rel="icon" href="img/logo-radarempleo.svg?v=20261118-1" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2?v=20261118-1" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=20261205-1">
+  <link rel="stylesheet" href="css/estilos.css?v=20261205-2">
   <!-- Sin JS: los vídeos no se reproducen y el navegador les pondría sus controles encima;
        en su lugar se ve la imagen del póster (en <noscript>, solo donde se ve sin JS) -->
-  <noscript><style>.video-marco video.video, .pausar { display: none; }</style></noscript>
+  <noscript><style>.video-marco video.video, .pausar, .pestanas-barra { display: none; }</style></noscript>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -212,31 +212,41 @@
           <h2 class="h2" id="titulo-que-hace"><span class="subrayado">Seis pantallas</span> y ni un archivo de texto</h2>
           <p class="entradilla">Son las que uso cada día. Los vídeos y capturas son de la app de verdad, con datos inventados.</p>
         </header>
+      </div>
 
-        <div class="pestanas revela" id="pantallas">
+      <!-- Carrusel: las seis pantallas en fila, la centrada grande y las vecinas asomando.
+           Va fuera de .contenedor para que las vecinas lleguen a los bordes de la ventana.
+           Sin JS se desliza igual (scroll horizontal con imán); la barra solo sale con JS. -->
+      <div class="carrusel revela" id="pantallas" role="region" aria-roledescription="carrusel" aria-label="Pantallas de RadarEmpleo">
+        <div class="contenedor">
           <div class="pestanas-barra">
-            <button class="flecha" type="button" data-mover="-1" aria-label="Pantalla anterior">
+            <button class="flecha" type="button" data-mover="-1" aria-label="Pantalla anterior" aria-controls="carrusel-pista">
               <span aria-hidden="true">←</span>
             </button>
-            <div class="pestanas-lista" role="tablist" aria-label="Pantallas de RadarEmpleo">
-              <button role="tab" type="button" id="tab-inicio" aria-controls="panel-inicio" aria-selected="true">Inicio</button>
-              <button role="tab" type="button" id="tab-tablero" aria-controls="panel-tablero" aria-selected="false" tabindex="-1">Tablero</button>
-              <button role="tab" type="button" id="tab-estadisticas" aria-controls="panel-estadisticas" aria-selected="false" tabindex="-1">Estadísticas</button>
-              <button role="tab" type="button" id="tab-rastreos" aria-controls="panel-rastreos" aria-selected="false" tabindex="-1">Rastreos con Claude</button>
-              <button role="tab" type="button" id="tab-importar" aria-controls="panel-importar" aria-selected="false" tabindex="-1">Importar</button>
-              <button role="tab" type="button" id="tab-movil" aria-controls="panel-movil" aria-selected="false" tabindex="-1">Móvil</button>
+            <div class="pestanas-lista" role="group" aria-label="Ir a una pantalla">
+              <button type="button" id="tab-inicio" aria-controls="panel-inicio" aria-current="true">Inicio</button>
+              <button type="button" id="tab-tablero" aria-controls="panel-tablero">Tablero</button>
+              <button type="button" id="tab-estadisticas" aria-controls="panel-estadisticas">Estadísticas</button>
+              <button type="button" id="tab-rastreos" aria-controls="panel-rastreos">Rastreos con Claude</button>
+              <button type="button" id="tab-importar" aria-controls="panel-importar">Importar</button>
+              <button type="button" id="tab-movil" aria-controls="panel-movil">Móvil</button>
             </div>
-            <button class="flecha" type="button" data-mover="1" aria-label="Pantalla siguiente">
+            <button class="flecha" type="button" data-mover="1" aria-label="Pantalla siguiente" aria-controls="carrusel-pista">
               <span aria-hidden="true">→</span>
             </button>
           </div>
+        </div>
+        <!-- main.js lo rellena al cambiar de pantalla a mano; mientras pasan solas lleva aria-live="off" -->
+        <p class="sr-only" id="carrusel-estado" aria-live="polite" aria-atomic="true"></p>
+
+        <div class="carrusel-pista" id="carrusel-pista">
 
           <!-- Inicio -->
-          <div class="panel" role="tabpanel" id="panel-inicio" aria-labelledby="tab-inicio" tabindex="0">
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-inicio" aria-label="1 de 6: Inicio">
             <div class="panel-medio">
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
-                  <video class="video" role="img" muted loop playsinline preload="none" width="1280" height="800"
+                  <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
                          style="background-image: url('video/inicio-poster.webp?v=20261118-3')"
                          aria-label="Vídeo sin sonido de la pantalla Inicio: un recordatorio vencido se marca como hecho, sale el aviso con «Deshacer» y, al deshacerlo, vuelve a la lista de pendientes. A la derecha, el resumen: 9 candidaturas activas, un 17 % de tasa de respuesta y la semana del 16 al 22 de noviembre.">
                     <source src="video/inicio.mp4?v=20261118-3" type="video/mp4">
@@ -259,16 +269,17 @@
           </div>
 
           <!-- Tablero -->
-          <div class="panel" role="tabpanel" id="panel-tablero" aria-labelledby="tab-tablero" tabindex="0" hidden>
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-tablero" aria-label="2 de 6: Tablero">
             <div class="panel-medio">
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
-                  <video class="video" role="img" muted loop playsinline preload="none" width="1280" height="800"
+                  <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
                          style="background-image: url('video/tablero-poster.webp?v=20261118-3')"
                          aria-label="Vídeo sin sonido del tablero: la candidatura «Programador/a Angular» se arrastra de la columna Enviada a Entrevista, sale el aviso con «Deshacer» y, en su ficha, se le pone un recordatorio para la entrevista de mañana a las 10:00.">
                     <source src="video/tablero.mp4?v=20261118-3" type="video/mp4">
                     <source src="video/tablero.webm?v=20261118-3" type="video/webm">
                   </video>
+                  <noscript><img class="video" src="video/tablero-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Tablero de RadarEmpleo: las candidaturas en columnas por estado."></noscript>
                   <button class="video-boton" type="button" data-nombre="del tablero" hidden><span aria-hidden="true">▶</span></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
@@ -285,7 +296,7 @@
           </div>
 
           <!-- Estadísticas -->
-          <div class="panel" role="tabpanel" id="panel-estadisticas" aria-labelledby="tab-estadisticas" tabindex="0" hidden>
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-estadisticas" aria-label="3 de 6: Estadísticas">
             <figure class="portatil con-movil">
               <div class="portatil-pantalla">
                 <picture>
@@ -307,16 +318,17 @@
           </div>
 
           <!-- Rastreos con Claude -->
-          <div class="panel" role="tabpanel" id="panel-rastreos" aria-labelledby="tab-rastreos" tabindex="0" hidden>
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-rastreos" aria-label="4 de 6: Rastreos con Claude">
             <div class="panel-medio">
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
-                  <video class="video" role="img" muted loop playsinline preload="none" width="1280" height="800"
+                  <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
                          style="background-image: url('video/radar-poster.webp?v=20261118-3')"
                          aria-label="Vídeo sin sonido de la pantalla Rastreos: a la izquierda, el informe del rastreo del lunes con cuatro ofertas; a la derecha, una pasa al tablero, otra avisa «Puede que ya la tengas» porque la empresa ya tiene una candidatura y otra se descarta con «No me interesa».">
                     <source src="video/radar.mp4?v=20261118-3" type="video/mp4">
                     <source src="video/radar.webm?v=20261118-3" type="video/webm">
                   </video>
+                  <noscript><img class="video" src="video/radar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Rastreos de RadarEmpleo: el informe del rastreo con las ofertas de la semana."></noscript>
                   <button class="video-boton" type="button" data-nombre="de Rastreos" hidden><span aria-hidden="true">▶</span></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
@@ -333,16 +345,17 @@
           </div>
 
           <!-- Importar -->
-          <div class="panel" role="tabpanel" id="panel-importar" aria-labelledby="tab-importar" tabindex="0" hidden>
+          <div class="panel diapo" role="group" aria-roledescription="diapositiva" id="panel-importar" aria-label="5 de 6: Importar">
             <div class="panel-medio">
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
-                  <video class="video" role="img" muted loop playsinline preload="none" width="1280" height="800"
+                  <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
                          style="background-image: url('video/importar-poster.webp?v=20261118-3')"
                          aria-label="Vídeo sin sonido de Importar del registro: la app lee el archivo de candidaturas enviadas, separa 5 nuevas de 3 que ya están en el tablero, se pulsa «Añadir 5 candidaturas» y queda «Todo al día».">
                     <source src="video/importar.webm?v=20261118-3" type="video/webm">
                     <source src="video/importar.mp4?v=20261118-3" type="video/mp4">
                   </video>
+                  <noscript><img class="video" src="video/importar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="Importar del registro en RadarEmpleo: las candidaturas nuevas separadas de las que ya están en el tablero."></noscript>
                   <button class="video-boton" type="button" data-nombre="de Importar" hidden><span aria-hidden="true">▶</span></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
@@ -359,19 +372,20 @@
           </div>
 
           <!-- Móvil -->
-          <div class="panel panel-movil" role="tabpanel" id="panel-movil" aria-labelledby="tab-movil" tabindex="0" hidden>
+          <div class="panel diapo panel-movil" role="group" aria-roledescription="diapositiva" id="panel-movil" aria-label="6 de 6: Móvil">
             <div class="moviles">
               <figure class="movil m-izq">
                 <img src="img/movil-inicio.webp?v=20261118-1" width="620" height="1377" loading="lazy" decoding="async"
                      alt="Inicio en el móvil, en modo oscuro: el botón «Nuevo recordatorio», los filtros por tipo y los recordatorios de hoy con Hecho y Posponer.">
               </figure>
               <figure class="movil m-centro video-marco">
-                <video class="video video-movil" role="img" muted loop playsinline preload="none" width="720" height="1558"
+                <video class="video video-movil" role="img" muted playsinline preload="none" width="720" height="1558"
                        style="background-image: url('video/movil-poster.webp?v=20261118-3')"
                        aria-label="Vídeo sin sonido de la app en el móvil: la ficha de una candidatura enviada, con su sello, el CV, los recordatorios y el historial con notas; al final cambia a modo oscuro.">
                   <source src="video/movil.webm?v=20261118-3" type="video/webm">
                   <source src="video/movil.mp4?v=20261118-3" type="video/mp4">
                 </video>
+                <noscript><img class="video video-movil" src="video/movil-poster.webp?v=20261118-3" width="720" height="1558" loading="lazy" alt="RadarEmpleo en el móvil: la ficha de una candidatura enviada, con su sello."></noscript>
                 <button class="video-boton" type="button" data-nombre="del móvil" hidden><span aria-hidden="true">▶</span></button>
               </figure>
               <figure class="movil m-der">
@@ -390,45 +404,75 @@
           </div>
         </div>
 
+        <!-- El mismo botón que «Pausar» del hero: para los vídeos y el paso automático de pantallas -->
+        <div class="contenedor carrusel-pie">
+          <button class="pausar-carrusel" type="button" data-pausa hidden><span class="pausar-icono" aria-hidden="true">❚❚</span> <span class="pausar-texto-carrusel" aria-hidden="true">Pausar</span></button>
+        </div>
+      </div>
+
+      <div class="contenedor">
         <!-- CON CLAUDE: dentro de «Qué hace», para no romper la alternancia de fondos ni el menú -->
         <section class="con-claude" id="con-claude" aria-labelledby="titulo-con-claude">
           <header class="cabecera revela">
             <p class="antetitulo">// Con Claude</p>
             <h2 class="h2" id="titulo-con-claude">Claude propone, <span class="subrayado">decido yo</span></h2>
-            <p class="entradilla">La app lanza Claude Code en mi PC para unas tareas fijas. No hay chat: cada tarea tiene su plantilla. Va con mi suscripción y tiene un tope de uso al día.</p>
+            <p class="entradilla">La app lanza Claude Code en mi PC para unas tareas fijas. Los clics que cuentan son míos.</p>
           </header>
-          <ul class="decisiones">
-            <li class="decision revela">
-              <span class="decision-codigo">encaje</span>
-              <h3 class="decision-titulo">¿Encaja la oferta?</h3>
-              <p>Descarga la oferta y la compara con mi perfil. Me dice qué encaja y qué falta. Si ya no está publicada, me propone descartarla.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">rastreo</span>
-              <h3 class="decision-titulo">Ofertas nuevas</h3>
-              <p>Con <strong>Lanzar rastreo</strong> busca ofertas que encajen con mi perfil y las deja en la bandeja.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">CV + carta</span>
-              <h3 class="decision-titulo">El CV y la carta, para esa oferta</h3>
-              <p>Un Claude adapta los textos y otro los revisa: nada inventado y todo en una página. La app deja el Word y el PDF en la carpeta de la semana. Mi CV original no se toca.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">correo</span>
-              <h3 class="decision-titulo">El último clic es mío</h3>
-              <p>Veo la vista previa y el correo solo sale cuando pulso <strong>Enviar correo</strong>. ¿He retocado el Word a mano? <strong>Ya lo he corregido</strong> saca el PDF nuevo y lo pone en el correo. De momento está en pruebas: solo envía a mi propia cuenta.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">perfil</span>
-              <h3 class="decision-titulo">Un perfil que se edita</h3>
-              <p>Cambio los filtros y el stack desde el PC, por secciones. Claude puede proponer mejoras y acepto una a una las que quiero.</p>
-            </li>
-            <li class="decision revela">
-              <span class="decision-codigo">agentes</span>
-              <h3 class="decision-titulo">Todo a la vista</h3>
-              <p>Una página con las últimas tareas: hecha, en curso o no ha salido. Con <strong>Cancelar</strong> y <strong>Reintentar</strong>. Y en Ajustes, cuánto llevo usado hoy.</p>
-            </li>
+
+          <ul class="claude-leyenda revela" aria-label="Leyenda">
+            <li><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg></span>Claude hace</li>
+            <li><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg></span>Decido yo</li>
           </ul>
+
+          <ol class="claude-pasos revela">
+            <li class="paso">
+              <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude:</span></span></span>
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M20 12h24l10 10v38H20z"/><path class="papel" d="M16 8h24l10 10v38H16z"/><path d="M40 8v10h10"/><rect class="acento" x="23" y="17" width="12" height="7"/><path d="M23 32h20M23 40h20M23 48h12"/></svg>
+              <span class="paso-texto">La oferta<span class="sr-only">: Claude la descarga.</span></span>
+            </li>
+            <li class="paso paso-yo">
+              <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude propone</span></span><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg><span class="sr-only"> y decido yo:</span></span></span>
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><circle class="papel" cx="25" cy="32" r="16"/><circle class="papel" cx="39" cy="32" r="16"/><path class="acento" d="M32 17.7a16 16 0 0 1 0 28.6a16 16 0 0 1 0-28.6z"/><circle cx="25" cy="32" r="16" fill="none"/><circle cx="39" cy="32" r="16" fill="none"/></svg>
+              <span class="paso-texto">¿Encaja con mi perfil?<span class="sr-only"> Claude la compara con mi perfil y yo acepto o la descarto.</span></span>
+            </li>
+            <li class="paso">
+              <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude</span></span><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only"> y otro Claude:</span></span></span>
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="papel" d="M26 6h26v38H26z"/><path class="sombra" d="M18 22h26v40H18z"/><path class="papel" d="M14 18h26v40H14z"/><path d="M20 30h14M20 37h14M20 44h9"/><circle class="acento" cx="46" cy="48" r="11"/><path d="m41 48 4 4 6-7"/></svg>
+              <span class="paso-texto">CV&nbsp;y&nbsp;carta, revisados<span class="sr-only">: un Claude los adapta a la oferta y otro los revisa.</span></span>
+            </li>
+            <li class="paso">
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="papel" d="M5 32c7-12 16-18 27-18s20 6 27 18c-7 12-16 18-27 18S12 44 5 32z"/><circle class="acento" cx="32" cy="32" r="10"/><circle class="tinta" cx="32" cy="32" r="3.5"/></svg>
+              <span class="paso-texto">Vista previa<span class="sr-only">: veo el correo con el CV y la carta antes de enviarlo.</span></span>
+            </li>
+            <li class="paso paso-yo">
+              <span class="paso-marcas"><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg><span class="sr-only">Decido yo:</span></span></span>
+              <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M12 20h44v32H12z"/><path class="papel" d="M8 16h44v32H8z"/><path d="m8 18 22 16 22-16"/><path class="acento" d="M42 6l18 8-18 8 3-8z"/></svg>
+              <span class="paso-texto">Enviar correo<span class="sr-only">: el correo solo sale cuando pulso el botón.</span></span>
+            </li>
+          </ol>
+
+          <div class="claude-aparte revela">
+            <p class="claude-aparte-titulo">Y además</p>
+            <ul class="claude-ramas">
+              <li class="paso paso-rama">
+                <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude:</span></span></span>
+                <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><circle class="papel" cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="13" fill="none"/><path d="M32 32 49 15"/><circle class="acento" cx="41" cy="40" r="5"/></svg>
+                <span class="paso-texto">Rastreo de ofertas nuevas<span class="sr-only">: con Lanzar rastreo, Claude busca ofertas que encajen con mi perfil.</span></span>
+              </li>
+              <li class="paso paso-rama paso-yo">
+                <span class="paso-marcas"><span class="marca marca-claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg><span class="sr-only">Claude propone</span></span><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg><span class="sr-only"> y decido yo:</span></span></span>
+                <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><circle class="papel" cx="28" cy="22" r="11"/><path class="papel" d="M8 56c0-12 9-19 20-19s20 7 20 19z"/><circle class="acento" cx="49" cy="17" r="10"/><path d="M49 12v10M44 17h10"/></svg>
+                <span class="paso-texto">Perfil: mejoras que acepto<span class="sr-only">. Claude propone mejoras y acepto una a una las que quiero.</span></span>
+              </li>
+              <li class="paso paso-rama paso-yo">
+                <span class="paso-marcas"><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg><span class="sr-only">Decido yo:</span></span></span>
+                <svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path class="sombra" d="M12 12h46v46H12z"/><path class="papel" d="M8 8h46v46H8z"/><rect class="acento" x="15" y="16" width="9" height="9"/><path d="M30 20.5h17M30 31.5h17M30 42.5h17"/><circle cx="19.5" cy="31.5" r="4" fill="none"/><path d="m16 39 7 7m0-7-7 7"/></svg>
+                <span class="paso-texto">Agentes: Cancelar o Reintentar<span class="sr-only">. Todas las tareas a la vista: hecha, en curso o no ha salido.</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <p class="claude-matices">Sin chat: tareas fijas <span aria-hidden="true">·</span> Con mi suscripción y un tope al día <span aria-hidden="true">·</span> El CV original no se toca <span aria-hidden="true">·</span> El correo, de momento, solo va a mi cuenta <span aria-hidden="true">·</span> «Ya lo he corregido» saca el PDF nuevo</p>
         </section>
       </div>
     </section>
@@ -569,7 +613,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261118-4" defer></script>
+  <script src="js/main.js?v=20261205-1" defer></script>
   <script data-goatcounter="https://edulara.goatcounter.com/count" async src="js/count.js?v=20261119-1"></script>
 </body>
 </html>
