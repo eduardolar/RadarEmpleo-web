@@ -709,8 +709,8 @@ button { font: inherit; color: inherit; }
 .boton-contorno-tinta { box-shadow: inset 0 0 0 2px var(--tinta); color: var(--tinta); }
 .boton-contorno-tinta:hover { background: rgba(17, 24, 39, .08); }
 .t-contacto :focus-visible { outline-color: var(--tinta); }
-.boton-contorno { box-shadow: inset 0 0 0 1px var(--lapiz); color: var(--papel); }
-.boton-contorno:hover { box-shadow: inset 0 0 0 1px var(--lima); color: var(--lima); }
+.boton-contorno, .boton-borde { box-shadow: inset 0 0 0 1px var(--lapiz); color: var(--papel); }
+.boton-contorno:hover, .boton-borde:hover { box-shadow: inset 0 0 0 1px var(--lima); color: var(--lima); }
 
 /* Foco sobre tarjetas claras o lima: anillo oscuro para que se vea */
 .t-txt .abrir:focus-visible, .t-claude .abrir:focus-visible, .t-movil .abrir:focus-visible { outline-color: var(--tinta); }
@@ -722,6 +722,27 @@ button { font: inherit; color: inherit; }
   color: #9ca3af;
 }
 .pie-web strong { color: var(--papel); font-weight: 600; }
+.pie-creditos { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.pie-enlaces { display: flex; gap: 4px; }
+.pie-enlaces a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  border-radius: 10px; color: var(--papel); text-underline-offset: 3px;
+}
+.pie-enlaces a:hover { color: var(--lima); }
+.pie-notas { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.pie-notas p + p::before { content: "·"; margin-right: 10px; }
+
+/* La demo, aún sin publicar: se ve, pero no se puede pulsar */
+.boton-pronto {
+  min-height: 36px; padding: 0 14px; margin-top: 4px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--borde);
+  border: 1px dashed transparent;
+  font: 600 .8125rem/1 var(--mono);
+  color: var(--lapiz-osc);
+  cursor: default;
+}
+.boton-pronto small { font-size: inherit; color: var(--lima); margin-left: 4px; }
 
 /* ================= Visor ================= */
 .visor {

@@ -6,6 +6,18 @@
   <title>RadarEmpleo: app full stack .NET 10 + Angular para gestionar la búsqueda de empleo</title>
   <meta name="description" content="¿La de trabajar te la sabes? RadarEmpleo es la app con la que Eduardo Lara Navarro lleva su búsqueda de empleo: tablero por estados, recordatorios y estadísticas. Con Claude busca ofertas y prepara el CV y la carta de cada una. Hecha con .NET 10 y Angular 22.">
   <meta name="theme-color" content="#0b111e">
+  <link rel="canonical" href="https://eduardolar.github.io/RadarEmpleo-web/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RadarEmpleo">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://eduardolar.github.io/RadarEmpleo-web/">
+  <meta property="og:image" content="https://eduardolar.github.io/RadarEmpleo-web/img/og-radarempleo.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="RadarEmpleo: la pantalla Inicio de la app, en grises y lima">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="RadarEmpleo: app full stack .NET 10 + Angular para gestionar la búsqueda de empleo">
+  <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios y estadísticas. Con Claude, ofertas nuevas y el CV y la carta de cada una. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
   <link rel="icon" href="img/logo-radarempleo.svg?v=20261118-1" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2?v=20261118-1" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/estilos.css">
@@ -38,6 +50,12 @@
       <div class="hero-pie">
         <p class="eslogan"><span aria-hidden="true">// </span>¿La de trabajar te la sabes?</p>
         <p class="hero-texto">Mi búsqueda de empleo, en una app. <strong>Con Claude</strong>, el CV y la carta para cada oferta.</p>
+        <!-- DEMO: cuando esté publicada, cambia este <span> por el enlace:
+        <a class="boton boton-borde" href="URL-DE-LA-DEMO" target="_blank" rel="noopener">
+          Probar la demo <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span>
+        </a>
+        -->
+        <span class="boton boton-pronto">Probar la demo <small>· pronto</small></span>
       </div>
     </header>
 
@@ -415,8 +433,19 @@
   </main>
 
   <footer class="pie-web">
-    <p>Hecho por <strong>Eduardo Lara Navarro</strong></p>
-    <p>Vídeos y capturas con datos de ejemplo: las empresas y las ofertas son inventadas.</p>
+    <div class="pie-creditos">
+      <p>Hecho por <strong>Eduardo Lara Navarro</strong></p>
+      <ul class="pie-enlaces">
+        <li><a href="https://github.com/eduardolar" target="_blank" rel="noopener">GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/eduardo-lara-navarro-007138100/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+        <li><a href="https://github.com/eduardolar/RadarEmpleo/actions" target="_blank" rel="noopener">CI<span class="sr-only"> en GitHub Actions (se abre en otra pestaña)</span></a></li>
+      </ul>
+    </div>
+    <div class="pie-notas">
+      <p>Vídeos y capturas con datos de ejemplo: las empresas y las ofertas son inventadas.</p>
+      <p>Actualizado: <time datetime="2026-12">dic 2026</time></p>
+      <p>Visitas anónimas con GoatCounter, sin cookies.</p>
+    </div>
   </footer>
 
   <dialog class="visor" aria-labelledby="visor-titulo">
@@ -434,5 +463,6 @@
   </dialog>
 
   <script src="js/main.js" defer></script>
+  <script data-goatcounter="https://edulara.goatcounter.com/count" async src="js/count.js"></script>
 </body>
 </html>
