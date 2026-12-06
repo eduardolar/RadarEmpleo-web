@@ -855,7 +855,7 @@ kbd {
   .m-der { transform: rotate(3deg); }
 
   /* Estadísticas cambia a la captura del móvil (<picture>): marco de teléfono */
-  .con-movil { width: min(250px, 80cqi); margin-inline: auto; filter: none; }
+  .con-movil { width: min(190px, 60cqi); margin-inline: auto; filter: none; }
   .con-movil .portatil-pantalla {
     padding: 7px;
     border-radius: 30px;
