@@ -510,6 +510,31 @@ main:focus { outline: none; }
   box-shadow: 0 10px 30px -10px rgba(17, 24, 39, .6);
 }
 .video-marco.parado .video-boton:hover { color: var(--tinta); background: var(--papel); }
+/* Pantalla completa (main.js lo muestra si el navegador sabe): el vídeo se ve en grande sin
+   salir de la página y se cierra con Esc, «atrás» o el botón del propio reproductor.
+   En el portátil, abajo a la derecha; en el teléfono, abajo a la derecha también. */
+.video-completa {
+  position: absolute;
+  right: calc(clamp(6px, 1.1vw, 14px) + 6px);
+  bottom: calc(clamp(8px, 1.4vw, 18px) + 6px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  color: var(--papel);
+  background: rgba(17, 24, 39, .85);
+  border: 1px solid var(--sombra-osc);
+  border-radius: var(--radio-peque);
+  cursor: pointer;
+}
+.video-completa svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.movil .video-completa { right: 12px; bottom: 12px; }
+.video-completa[hidden] { display: none; }
+.video-completa:hover { color: var(--lima); border-color: var(--lima); }
+.video-completa:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; box-shadow: 0 0 0 8px var(--lima); }
+/* A pantalla completa, el vídeo entero y sin recortes */
+.video:fullscreen { object-fit: contain; background: #000; border-radius: 0; }
 .video-marco.parado .video-boton:focus-visible { box-shadow: 0 0 0 8px var(--lima); }
 /* Teléfono pequeño de la pestaña Móvil: el ▶ un poco más contenido */
 .m-centro.parado .video-boton { width: 56px; height: 56px; font-size: 1.4rem; }
@@ -731,7 +756,6 @@ kbd {
 .js-carrusel .diapo .moviles { cursor: grab; }
 .carrusel-pista img { -webkit-user-drag: none; }
 .diapo .etiquetas li { font-size: .6875rem; }
-.diapo .ampliar { font-weight: 500; font-size: .9375rem; }
 
 .portatil { margin: 0; filter: drop-shadow(0 18px 22px rgba(17, 24, 39, .16)); }
 .portatil-pantalla {
@@ -763,7 +787,8 @@ kbd {
 }
 
 /* El texto va dentro de la tarjeta: sin marco propio para no apilar bordes */
-.panel-texto { min-width: 0; }
+.panel-texto,
+.panel-medio { min-width: 0; }
 .panel-num { font: 700 .875rem/1 var(--mono); color: var(--lima-texto); margin-bottom: 14px; }
 .panel-texto p { color: var(--tinta); }
 .panel-texto q { font-weight: 700; quotes: "«" "»"; }
@@ -777,25 +802,6 @@ kbd {
   color: var(--lapiz);
   border: 1px solid var(--linea-clara);
   border-radius: 999px;
-}
-.ampliar {
-  display: inline-block;
-  margin-top: 20px;
-  font-weight: 700;
-  color: var(--lima-texto);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.ampliar:hover { color: var(--tinta); }
-/* Bajo el portátil: el enlace al vídeo en grande; en el móvil avisa de que se ve mejor en horizontal */
-.panel-medio { min-width: 0; }
-.ampliar-video { margin-top: 26px; }
-.ampliar-nota { display: none; }
-@media (max-width: 600px) {
-  .ampliar-nota { display: inline; font-weight: 500; }
-  /* Una sola línea de texto que puede partirse, no columnas de flex */
-  .ampliar.ampliar-video { display: block; margin-top: 22px; text-align: center; line-height: 1.4; }
 }
 
 .moviles {
@@ -847,22 +853,6 @@ kbd {
   }
   .con-movil .portatil-pantalla img { border-radius: 24px; }
   .con-movil .portatil-base { display: none; }
-
-  /* El enlace para ver el vídeo o la captura en grande pasa a ser un botón claro */
-  .ampliar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 10px 16px;
-    color: var(--tinta);
-    text-decoration: none;
-    background: var(--blanco);
-    border: 1px solid var(--linea-clara);
-    border-radius: var(--radio-peque);
-  }
-  .ampliar:hover { color: var(--tinta); border-color: var(--tinta); }
 }
 
 /* ---------- Por qué ---------- */

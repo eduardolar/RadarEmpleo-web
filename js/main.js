@@ -388,8 +388,9 @@
   let ratonDentro = false;
   let tecladoDentro = false;
   let temporizador = 0;
+  let enCompleta = false; // un vídeo a pantalla completa: no se cambia de pantalla por debajo
   const avanceActivo = () => !movReducido.matches && !raiz.classList.contains('pausado')
-    && carruselEnPantalla && !ratonDentro && !tecladoDentro;
+    && carruselEnPantalla && !ratonDentro && !tecladoDentro && !enCompleta;
   const videoActual = () => videos.find((o) => o.diapo && o.diapo === diapos[actual]);
 
   const programar = (recienAnunciado = false) => {
@@ -470,6 +471,52 @@
         }
       });
     }
+  });
+
+  /* ---------- Vídeo a pantalla completa ----------
+     Sin salir de la página: la Fullscreen API sobre el propio <video> (en el iPhone, su
+     reproductor nativo). Mientras dura lleva los controles del navegador, que incluyen el
+     de salir; también se sale con Esc o con «atrás». En el móvil intenta girar a horizontal. */
+  const sabeCompleta = (v) => Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled
+    || typeof v.webkitEnterFullscreen === 'function');
+  const salirCompleta = () => {
+    enCompleta = false;
+    videos.forEach((o) => { o.v.controls = false; aplicar(o); });
+    if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch { /* no se puede */ } }
+    programar();
+  };
+  const entrarCompleta = (o) => {
+    // Desde una tarjeta vecina, primero se trae al centro
+    if (o.diapo && o.diapo !== diapos[actual]) ir(diapos.indexOf(o.diapo), 'mano', false);
+    const v = o.v;
+    enCompleta = true;
+    clearTimeout(temporizador);
+    o.eleccion = 'ver';
+    v.controls = true;
+    let peticion;
+    if (v.requestFullscreen) peticion = v.requestFullscreen();
+    else if (v.webkitRequestFullscreen) peticion = v.webkitRequestFullscreen();
+    else peticion = v.webkitEnterFullscreen(); // iPhone
+    Promise.resolve(peticion).then(() => {
+      v.play().catch(() => {});
+      pintarBoton(o);
+      // Los del portátil se ven mejor en horizontal; el del teléfono, en vertical
+      if (!o.marco.classList.contains('movil') && screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+    }).catch(() => { v.controls = false; enCompleta = false; programar(); });
+  };
+  const alCambiarCompleta = () => {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) salirCompleta();
+  };
+  document.addEventListener('fullscreenchange', alCambiarCompleta);
+  document.addEventListener('webkitfullscreenchange', alCambiarCompleta);
+  videos.forEach((o) => {
+    const boton = o.marco.querySelector('.video-completa');
+    if (!boton || !sabeCompleta(o.v)) return;
+    boton.hidden = false;
+    boton.addEventListener('click', () => entrarCompleta(o));
+    o.v.addEventListener('webkitendfullscreen', salirCompleta); // iPhone
   });
 
   // «Pausar animaciones» y «reducir movimiento» mandan sobre lo elegido en cada vídeo
