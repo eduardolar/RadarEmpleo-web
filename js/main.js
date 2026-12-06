@@ -314,6 +314,25 @@
     if (i >= 0 && i !== actual) ir(i, 'mano');
   });
 
+  // En una columna (móvil y tableta) cada tarjeta mide lo suyo: la pista toma la altura de
+  // la que se ve, sin el hueco que dejaría la más alta. La transición la pone el CSS.
+  const unaColumna = window.matchMedia('(max-width: 960px)');
+  const ajustarAltura = () => {
+    if (!unaColumna.matches) { pista.style.height = ''; return; }
+    const s = getComputedStyle(pista);
+    const alto = diapos[actual].offsetHeight + parseFloat(s.paddingTop) + parseFloat(s.paddingBottom);
+    pista.style.height = alto + 'px';
+  };
+  // Si la tarjeta actual cambia de tamaño (fuentes, giro de pantalla), la pista la sigue
+  if ('ResizeObserver' in window) {
+    const obsTamano = new ResizeObserver((entradas) => {
+      if (entradas.some((en) => en.target === diapos[actual])) ajustarAltura();
+    });
+    diapos.forEach((d) => obsTamano.observe(d));
+  }
+  unaColumna.addEventListener('change', ajustarAltura);
+  ajustarAltura();
+
   // Al cambiar el tamaño de la ventana, la actual sigue centrada
   window.addEventListener('resize', () => desplazar(actual, false));
 
@@ -393,6 +412,7 @@
     const antes = actual;
     actual = n;
     diapos.forEach((d, j) => d.classList.toggle('actual', j === n));
+    ajustarAltura();
     botonesPantalla.forEach((b, j) => {
       if (j === n) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');

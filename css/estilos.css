@@ -822,6 +822,10 @@ kbd {
 .m-der { transform: rotate(4deg); }
 
 @media (max-width: 960px) {
+  /* En una columna las tarjetas miden distinto: cada una, su altura, y la pista toma la de
+     la que se ve (main.js le pone la altura y la cambia con una transición suave) */
+  .carrusel-pista { align-items: flex-start; }
+  .js-carrusel .carrusel-pista { overflow-y: hidden; transition: height .35s ease; }
   .panel { grid-template-columns: 1fr; align-content: start; }
   .m-izq, .m-der { width: min(230px, 26cqi); }
   .m-centro { width: min(270px, 31cqi); }
@@ -1202,6 +1206,6 @@ kbd {
   html { scroll-behavior: auto; }
   .radar-barrido { animation: none; transform: rotate(35deg); }
   .anima-revela .revela.visible { animation: none; }
-  .flecha, .pestanas-lista button, .diapo { transition: none; }
+  .flecha, .pestanas-lista button, .diapo, .js-carrusel .carrusel-pista { transition: none; }
   .pausar, .pausar-carrusel { display: none; }
 }
