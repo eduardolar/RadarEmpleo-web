@@ -37,7 +37,7 @@
   --lapiz: #4b5563;
   --lapiz-osc: #c9ced6;
   --lima: #a3e635;
-  --lima-texto: #3f6212;
+  --lima-texto: #365314;
   --naranja: #fdba74;
   --naranja-fuerte: #fb923c;
 
@@ -289,8 +289,8 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 0 4px rgba(163, 230, 53, .2);
   animation: parpadea 6s ease-in-out infinite;
 }
-.e1 { left: 26%; top: 30%; }
-.e2 { left: 18%; top: 52%; animation-delay: -2.4s; }
+.e1 { left: 54%; top: 38%; }
+.e2 { left: 47%; top: 53%; animation-delay: -2.4s; }
 @keyframes parpadea { 0%, 100% { opacity: .25; } 15% { opacity: 1; } 40% { opacity: .25; } }
 
 .hero-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -411,10 +411,11 @@ button { font: inherit; color: inherit; }
     repeating-radial-gradient(circle at 50% 110%, transparent 0 34px, rgba(17, 24, 39, .08) 34px 36px),
     var(--lima);
 }
-.t-movil .pie { display: grid; gap: 4px; padding: 18px 60px 0 18px; }
+.t-movil .pie { position: relative; z-index: 2; display: grid; gap: 4px; padding: 18px 60px 0 18px; }
 .t-movil .num { color: var(--lima-texto); }
 .telefono {
   position: relative;
+  overflow: hidden;
   flex: 1 1 auto;
   display: grid; place-items: end center;
   min-height: 0;
@@ -458,7 +459,7 @@ button { font: inherit; color: inherit; }
 .t-txt {
   --fondo: var(--naranja);
   --texto-t: var(--tinta);
-  --suave: #7c2d12;
+  --suave: var(--tinta);
   --acento: var(--papel);
   --anillo: transparent;
   /* Un .txt: renglones */
@@ -520,18 +521,18 @@ button { font: inherit; color: inherit; }
 }
 .flujo b { font: 700 1rem/1.15 var(--display); order: -1; flex: 1; }
 .flujo li::before { order: -2; }
-@container (min-width: 520px) {
+@container (min-width: 460px) {
   .flujo { grid-template-columns: repeat(5, 1fr); gap: 0; }
   .flujo li {
-    flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px;
-    min-height: 96px; padding: 12px;
+    flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px;
+    min-height: 88px; padding: 10px 12px;
     border-radius: 0;
     box-shadow: 0 0 0 1px #e5e7eb;
   }
   .flujo li:first-child { border-radius: 14px 0 0 14px; }
   .flujo li:last-child { border-radius: 0 14px 14px 0; background: var(--tinta); color: var(--papel); box-shadow: none; }
   .flujo li:last-child::before { color: var(--lapiz-osc); }
-  .flujo b { flex: 0; order: 0; }
+  .flujo b { flex: none; order: 0; }
   .flujo li::before { order: 0; }
   .flujo .quien { order: 1; }
 }
