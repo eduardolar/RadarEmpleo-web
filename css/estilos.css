@@ -306,9 +306,7 @@ button { font: inherit; color: inherit; }
 }
 .hero-texto strong { color: var(--lima); font-weight: 800; }
 
-/* Sin botón de pausa: los vídeos no van en bucle y el radar da una sola vuelta. El botón
-   sigue en el HTML porque js/main.js lo usa; aquí solo se esconde. */
-.pausa { display: none !important; }
+/* Sin botón de pausa: los vídeos no van en bucle y el radar da una sola vuelta. */
 
 /* ================= Pantallas en vídeo =================
    La tarjeta toma la proporción real del vídeo (o de la captura): se ve entera, sin recortar. */

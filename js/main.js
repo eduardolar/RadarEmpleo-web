@@ -1,35 +1,34 @@
 // RadarEmpleo · página de presentación
-// 1) Los vídeos del mosaico solo se reproducen mientras se ven; con «reducir movimiento» o el
+// 1) Cada vídeo del mosaico se reproduce una sola vez, la primera vez que se ve, y se queda en
+//    su último fotograma: sin bucle no hace falta botón de pausa. Con «reducir movimiento» o el
 //    ahorro de datos no arranca ninguno solo. El póster se pone al acercarse a la pantalla.
 // 2) Cada tarjeta con .abrir se amplía en un <dialog> con su .detalle. Se pasa de una a otra
 //    con las flechas (botones o teclado) o deslizando el dedo, y se cierra con Esc, la X, un
 //    toque fuera o el botón «atrás» del navegador.
 (() => {
-  const raiz = document.documentElement;
   const reducir = matchMedia('(prefers-reduced-motion: reduce)');
   const ahorroDatos = Boolean(navigator.connection && navigator.connection.saveData);
   const visor = document.querySelector('.visor');
   const cuerpo = visor.querySelector('.visor-cuerpo');
   const contador = visor.querySelector('.visor-contador');
-  const botonPausa = document.querySelector('.pausa');
 
   // ---------- Vídeos del mosaico ----------
   const videos = [...document.querySelectorAll('.mosaico .media video, .mosaico .telefono video')];
   const visibles = new Set();
-  let pausado = reducir.matches || ahorroDatos;
+  const vistos = new WeakSet(); // ya se reprodujeron enteros: no vuelven a empezar
+  const quieto = () => reducir.matches || ahorroDatos;
 
   const actualizar = () => {
     for (const v of videos) {
-      if (!pausado && !visor.open && visibles.has(v)) v.play().catch(() => {});
+      if (!quieto() && !visor.open && visibles.has(v) && !vistos.has(v)) v.play().catch(() => {});
       else v.pause();
     }
   };
 
-  const pintarPausa = () => {
-    raiz.classList.toggle('pausado', pausado);
-    botonPausa.querySelector('.pausa-texto').textContent = pausado ? 'Reproducir' : 'Pausar';
-    botonPausa.setAttribute('aria-label', pausado ? 'Reproducir los vídeos' : 'Pausar los vídeos');
-  };
+  videos.forEach((v) => {
+    v.loop = false;
+    v.addEventListener('ended', () => vistos.add(v));
+  });
 
   const ponerPoster = (v) => {
     if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; }
@@ -48,10 +47,7 @@
     videos.forEach(ponerPoster);
   }
 
-  botonPausa.hidden = false;
-  botonPausa.addEventListener('click', () => { pausado = !pausado; pintarPausa(); actualizar(); });
-  reducir.addEventListener('change', () => { pausado = reducir.matches || ahorroDatos; pintarPausa(); actualizar(); });
-  pintarPausa();
+  reducir.addEventListener('change', actualizar);
 
   // ---------- Visor ----------
   const teselas = [...document.querySelectorAll('.tesela')].filter((t) => t.querySelector(':scope > .abrir'));
@@ -75,7 +71,7 @@
     actualizar();
     for (const v of cuerpo.querySelectorAll('video')) {
       v.preload = 'metadata';
-      if (!reducir.matches && !pausado) v.play().catch(() => {});
+      if (!quieto()) v.play().catch(() => {});
     }
   };
 
