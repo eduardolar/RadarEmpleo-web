@@ -15,8 +15,10 @@ y abrir http://127.0.0.1:8090/
 
 ## Estructura
 
-- `index.html`: la página, un mosaico de tarjetas (bento). El texto completo de cada tarjeta va
-  en su `.detalle`: con JS se abre en el visor y sin JS se lee en la propia tarjeta.
+- `index.html`: la página, un mosaico de tarjetas (bento). Cada tarjeta enseña su título y su
+  frase completos, sin pulsar nada. Los vídeos y capturas se ven enteros, con su proporción real;
+  al pulsarlos (un botón transparente encima, `.abrir`) se amplían en el visor con su `.detalle`.
+  Sin JS, el texto del `.detalle` se lee en la propia tarjeta.
 - `css/estilos.css`: estilos (identidad de `docs/DISENO.md` de la app).
 - `js/main.js`: el visor (flechas, deslizar, Esc y «atrás») y los vídeos del mosaico.
 - `video/`: los vídeos en bucle de la app (`inicio`, `tablero`, `radar`, `importar` y `movil`),
@@ -35,9 +37,10 @@ Están grabados con la app real funcionando en local, sobre una base de datos te
 inventados: las empresas, las ofertas, las fechas y los documentos son de ejemplo. No llevan audio.
 Los de escritorio miden 1280×800 y el del móvil, 720×1558.
 
-En la página no llevan `autoplay`: `main.js` reproduce cada vídeo del mosaico solo mientras se ve y
-lo pausa al salir de la pantalla; con «reducir movimiento» o el ahorro de datos no arranca ninguno
-solo. Fuera de la portada, el póster va en `data-poster` y `main.js` lo pone al acercarse; sin JS,
+En la página no llevan `autoplay` ni `loop`: `main.js` reproduce cada vídeo del mosaico al entrar
+en pantalla, se queda en el último fotograma y se pausa al salir; con «reducir movimiento» o el
+ahorro de datos no arranca ninguno solo. El radar de la portada da una sola vuelta. El botón de
+pausa sigue en el HTML porque `main.js` lo usa, pero el CSS lo esconde. Fuera de la portada, el póster va en `data-poster` y `main.js` lo pone al acercarse; sin JS,
 un `<noscript>` pone la imagen del póster en su lugar.
 
 En Inicio, Tablero y Rastreos el MP4 va primero porque pesa menos que su WebM; en Importar y Móvil,
