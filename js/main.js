@@ -2,6 +2,8 @@
 // 1) Cada vídeo del mosaico se reproduce una sola vez, la primera vez que se ve, y se queda en
 //    su último fotograma: sin bucle no hace falta botón de pausa. Con «reducir movimiento» o el
 //    ahorro de datos no arranca ninguno solo. El póster se pone al acercarse a la pantalla.
+//    En pantallas estrechas, cada vídeo con data-poster-movil cambia a su versión grabada en el móvil
+//    antes de cargar nada: sin JS, o en pantallas anchas, se queda el de escritorio.
 // 2) Cada tarjeta con .abrir se amplía en un <dialog> con su .detalle. Se pasa de una a otra
 //    con las flechas (botones o teclado) o deslizando el dedo, y se cierra con Esc, la X, un
 //    toque fuera o el botón «atrás» del navegador.
@@ -11,6 +13,21 @@
   const visor = document.querySelector('.visor');
   const cuerpo = visor.querySelector('.visor-cuerpo');
   const contador = visor.querySelector('.visor-contador');
+
+  // ---------- Vídeos del móvil ----------
+  // Todos se grabaron a 390 × 640 px (780 × 1280). Con preload="none" aún no se ha descargado
+  // nada: se cambian las fuentes y load() vuelve a elegir sin bajar el vídeo.
+  if (matchMedia('(max-width: 699px)').matches) {
+    for (const v of document.querySelectorAll('video[data-poster-movil]')) {
+      v.querySelectorAll('source[data-movil]').forEach((s) => { s.src = s.dataset.movil; });
+      v.dataset.poster = v.dataset.posterMovil;
+      if (v.dataset.labelMovil) v.setAttribute('aria-label', v.dataset.labelMovil);
+      v.width = 780;
+      v.height = 1280;
+      if (v.closest('.media')) v.closest('.tesela').classList.add('video-movil');
+      v.load();
+    }
+  }
 
   // ---------- Vídeos del mosaico ----------
   const videos = [...document.querySelectorAll('.mosaico .media video, .mosaico .telefono video')];
@@ -70,6 +87,7 @@
     }
     actualizar();
     for (const v of cuerpo.querySelectorAll('video')) {
+      ponerPoster(v);
       v.preload = 'metadata';
       if (!quieto()) v.play().catch(() => {});
     }

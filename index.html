@@ -20,7 +20,7 @@
   <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios y estadísticas. Con Claude, ofertas nuevas y el CV y la carta de cada una. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
   <link rel="icon" href="img/logo-radarempleo.svg?v=20261118-1" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2?v=20261118-1" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=20261206-5">
+  <link rel="stylesheet" href="css/estilos.css?v=20261206-6">
   <!-- Con JS, el vídeo o la captura de una tarjeta se amplía en el visor; sin JS, su texto va debajo -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Sin JS los vídeos no se reproducen: en su lugar, la imagen del póster -->
@@ -60,8 +60,8 @@
     <!-- Tablero -->
     <article class="tesela t-video t-tab" style="--i:1">
       <div class="media">
-        <video muted playsinline preload="metadata" width="1280" height="800" poster="video/tablero-poster.webp?v=20261118-3" aria-hidden="true">
-          <source src="video/tablero.mp4?v=20261118-3" type="video/mp4"><source src="video/tablero.webm?v=20261118-3" type="video/webm">
+        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/tablero-poster.webp?v=20261118-3" data-poster-movil="video/tablero-movil-poster.webp?v=20261206-1" aria-hidden="true">
+          <source src="video/tablero.mp4?v=20261118-3" data-movil="video/tablero-movil.mp4?v=20261206-1" type="video/mp4"><source src="video/tablero.webm?v=20261118-3" data-movil="video/tablero-movil.webm?v=20261206-1" type="video/webm">
         </video>
         <noscript><img src="video/tablero-poster.webp?v=20261118-3" width="1280" height="800" alt="La pantalla Tablero de RadarEmpleo: las candidaturas en columnas por estado."></noscript>
       </div>
@@ -72,9 +72,10 @@
       </div>
       <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Cada candidatura en su columna" hidden></button>
       <div class="detalle">
-        <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" poster="video/tablero-poster.webp?v=20261118-3"
+        <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" data-poster="video/tablero-poster.webp?v=20261118-3" data-poster-movil="video/tablero-movil-poster.webp?v=20261206-1"
+          data-label-movil="Vídeo sin sonido del tablero en el móvil: se filtran las candidaturas enviadas, una pasa a Entrevista desde su menú y sale el aviso con «Deshacer» y «Apuntar la entrevista»."
           aria-label="Vídeo sin sonido del tablero: la candidatura «Programador/a Angular» se arrastra de la columna Enviada a Entrevista, sale el aviso con «Deshacer» y, en su ficha, se le pone un recordatorio para la entrevista de mañana a las 10:00.">
-          <source src="video/tablero.mp4?v=20261118-3" type="video/mp4"><source src="video/tablero.webm?v=20261118-3" type="video/webm"></video></div>
+          <source src="video/tablero.mp4?v=20261118-3" data-movil="video/tablero-movil.mp4?v=20261206-1" type="video/mp4"><source src="video/tablero.webm?v=20261118-3" data-movil="video/tablero-movil.webm?v=20261206-1" type="video/webm"></video></div>
         <div class="v-texto">
           <p class="num">Tablero</p>
           <h2>Cada candidatura en su columna</h2>
@@ -137,8 +138,8 @@
     <!-- Inicio -->
     <article class="tesela t-video t-ini" style="--i:7">
       <div class="media">
-        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/inicio-poster.webp?v=20261118-3" aria-hidden="true">
-          <source src="video/inicio.mp4?v=20261118-3" type="video/mp4"><source src="video/inicio.webm?v=20261118-3" type="video/webm">
+        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/inicio-poster.webp?v=20261118-3" data-poster-movil="video/inicio-movil-poster.webp?v=20261206-1" aria-hidden="true">
+          <source src="video/inicio.mp4?v=20261118-3" data-movil="video/inicio-movil.mp4?v=20261206-1" type="video/mp4"><source src="video/inicio.webm?v=20261118-3" data-movil="video/inicio-movil.webm?v=20261206-1" type="video/webm">
         </video>
         <noscript><img src="video/inicio-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Inicio de RadarEmpleo: los recordatorios de hoy con Hecho y Posponer, y el resumen de la semana."></noscript>
       </div>
@@ -149,9 +150,10 @@
       </div>
       <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Lo que toca hoy, lo primero" hidden></button>
       <div class="detalle">
-        <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" poster="video/inicio-poster.webp?v=20261118-3"
+        <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" data-poster="video/inicio-poster.webp?v=20261118-3" data-poster-movil="video/inicio-movil-poster.webp?v=20261206-1"
+          data-label-movil="Vídeo sin sonido de Inicio en el móvil: un recordatorio vencido se marca como hecho, sale el aviso con «Deshacer» y, al deshacerlo, vuelve a estar pendiente."
           aria-label="Vídeo sin sonido de la pantalla Inicio: un recordatorio vencido se marca como hecho, sale el aviso con «Deshacer» y, al deshacerlo, vuelve a la lista de pendientes. A la derecha, el resumen: 9 candidaturas activas, un 17 % de tasa de respuesta y la semana del 16 al 22 de noviembre.">
-          <source src="video/inicio.mp4?v=20261118-3" type="video/mp4"><source src="video/inicio.webm?v=20261118-3" type="video/webm"></video></div>
+          <source src="video/inicio.mp4?v=20261118-3" data-movil="video/inicio-movil.mp4?v=20261206-1" type="video/mp4"><source src="video/inicio.webm?v=20261118-3" data-movil="video/inicio-movil.webm?v=20261206-1" type="video/webm"></video></div>
         <div class="v-texto">
           <p class="num">Inicio</p>
           <h2>Lo que toca hoy, lo primero</h2>
@@ -163,8 +165,8 @@
     <!-- Rastreos -->
     <article class="tesela t-video t-radar" style="--i:8">
       <div class="media">
-        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/radar-poster.webp?v=20261118-3" aria-hidden="true">
-          <source src="video/radar.mp4?v=20261118-3" type="video/mp4"><source src="video/radar.webm?v=20261118-3" type="video/webm">
+        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/radar-poster.webp?v=20261118-3" data-poster-movil="video/radar-movil-poster.webp?v=20261206-1" aria-hidden="true">
+          <source src="video/radar.mp4?v=20261118-3" data-movil="video/radar-movil.mp4?v=20261206-1" type="video/mp4"><source src="video/radar.webm?v=20261118-3" data-movil="video/radar-movil.webm?v=20261206-1" type="video/webm">
         </video>
         <noscript><img src="video/radar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Rastreos de RadarEmpleo: el informe del rastreo con las ofertas de la semana."></noscript>
       </div>
@@ -175,9 +177,10 @@
       </div>
       <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Ofertas de la semana, sin repetir" hidden></button>
       <div class="detalle">
-        <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" poster="video/radar-poster.webp?v=20261118-3"
+        <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" data-poster="video/radar-poster.webp?v=20261118-3" data-poster-movil="video/radar-movil-poster.webp?v=20261206-1"
+          data-label-movil="Vídeo sin sonido de Rastreos en el móvil: una oferta avisa «Puede que ya la tengas» y se descarta con «No me interesa»; la siguiente pasa al tablero."
           aria-label="Vídeo sin sonido de la pantalla Rastreos: a la izquierda, el informe del rastreo del lunes con cuatro ofertas; a la derecha, una pasa al tablero, otra avisa «Puede que ya la tengas» porque la empresa ya tiene una candidatura y otra se descarta con «No me interesa».">
-          <source src="video/radar.mp4?v=20261118-3" type="video/mp4"><source src="video/radar.webm?v=20261118-3" type="video/webm"></video></div>
+          <source src="video/radar.mp4?v=20261118-3" data-movil="video/radar-movil.mp4?v=20261206-1" type="video/mp4"><source src="video/radar.webm?v=20261118-3" data-movil="video/radar-movil.webm?v=20261206-1" type="video/webm"></video></div>
         <div class="v-texto">
           <p class="num">Rastreos con Claude</p>
           <h2>Ofertas de la semana, sin repetir</h2>
@@ -231,7 +234,7 @@
 
     <!-- Estadísticas -->
     <article class="tesela t-video t-estad" style="--i:11">
-      <div class="media"><img src="img/estadisticas-escritorio.webp?v=20261118-1" width="1600" height="1244" loading="lazy" decoding="async" alt="La pantalla Estadísticas de RadarEmpleo: candidaturas por estado y enviadas por semana."></div>
+      <div class="media"><picture><source media="(max-width: 699px)" srcset="img/estadisticas-movil.webp?v=20261206-1" width="780" height="1280"><img src="img/estadisticas-escritorio.webp?v=20261118-1" width="1600" height="1244" loading="lazy" decoding="async" alt="La pantalla Estadísticas de RadarEmpleo: candidaturas por estado y enviadas por semana."></picture></div>
       <div class="pie">
         <p class="num">Estadísticas</p>
         <h2>La búsqueda, en números</h2>
@@ -239,8 +242,8 @@
       </div>
       <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: La búsqueda, en números" hidden></button>
       <div class="detalle">
-        <div class="v-media"><img src="img/estadisticas-escritorio.webp?v=20261118-1" width="1600" height="1244" loading="lazy" decoding="async"
-          alt="Pantalla Estadísticas en modo oscuro: barras con las 16 candidaturas por estado y las enviadas por semana durante ocho semanas, con la cifra al lado de cada barra. En el ordenador caben también la tasa de respuesta (3 de 9, un 33 %, con 7 días de media hasta la respuesta) y los motivos de descarte, experiencia e inglés."></div>
+        <div class="v-media"><picture><source media="(max-width: 699px)" srcset="img/estadisticas-movil.webp?v=20261206-1" width="780" height="1280"><img src="img/estadisticas-escritorio.webp?v=20261118-1" width="1600" height="1244" loading="lazy" decoding="async"
+          alt="Pantalla Estadísticas en modo oscuro: barras con las candidaturas por estado y las enviadas por semana, con la cifra al lado de cada barra."></picture></div>
         <div class="v-texto">
           <p class="num">Estadísticas</p>
           <h2>La búsqueda, en números</h2>
@@ -252,8 +255,8 @@
     <!-- Importar -->
     <article class="tesela t-video t-imp" style="--i:12">
       <div class="media">
-        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/importar-poster.webp?v=20261118-3" aria-hidden="true">
-          <source src="video/importar.webm?v=20261118-3" type="video/webm"><source src="video/importar.mp4?v=20261118-3" type="video/mp4">
+        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/importar-poster.webp?v=20261118-3" data-poster-movil="video/importar-movil-poster.webp?v=20261206-1" aria-hidden="true">
+          <source src="video/importar.webm?v=20261118-3" data-movil="video/importar-movil.webm?v=20261206-1" type="video/webm"><source src="video/importar.mp4?v=20261118-3" data-movil="video/importar-movil.mp4?v=20261206-1" type="video/mp4">
         </video>
         <noscript><img src="video/importar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="Importar del registro en RadarEmpleo: las candidaturas nuevas separadas de las que ya están en el tablero."></noscript>
       </div>
@@ -264,9 +267,10 @@
       </div>
       <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: El registro de antes, dentro" hidden></button>
       <div class="detalle">
-        <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" poster="video/importar-poster.webp?v=20261118-3"
+        <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" data-poster="video/importar-poster.webp?v=20261118-3" data-poster-movil="video/importar-movil-poster.webp?v=20261206-1"
+          data-label-movil="Vídeo sin sonido de Importar del registro en el móvil: la app encuentra 8 candidaturas nuevas, se añaden 7 y sale «Se han añadido 7 candidaturas»."
           aria-label="Vídeo sin sonido de Importar del registro: la app lee el archivo de candidaturas enviadas, separa 5 nuevas de 3 que ya están en el tablero, se pulsa «Añadir 5 candidaturas» y queda «Todo al día».">
-          <source src="video/importar.webm?v=20261118-3" type="video/webm"><source src="video/importar.mp4?v=20261118-3" type="video/mp4"></video></div>
+          <source src="video/importar.webm?v=20261118-3" data-movil="video/importar-movil.webm?v=20261206-1" type="video/webm"><source src="video/importar.mp4?v=20261118-3" data-movil="video/importar-movil.mp4?v=20261206-1" type="video/mp4"></video></div>
         <div class="v-texto">
           <p class="num">Importar</p>
           <h2>El registro de antes, dentro</h2>
@@ -356,7 +360,7 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=20261206-5" defer></script>
+  <script src="js/main.js?v=20261206-6" defer></script>
   <script data-goatcounter="https://edulara.goatcounter.com/count" async src="js/count.js?v=20261206-5"></script>
 </body>
 </html>
