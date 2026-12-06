@@ -1148,16 +1148,15 @@ kbd {
 .radar-peque { width: min(720px, 150vw); opacity: .9; }
 .hablamos-contenido { display: flex; flex-direction: column; align-items: center; }
 .hablamos-titulo {
-  font: 800 clamp(3.7rem, 15vw, 11rem)/.95 var(--display);
+  font: 800 clamp(3.4rem, 12vw, 8.5rem)/.95 var(--display);
   letter-spacing: -.035em;
   margin-bottom: 26px;
-  text-shadow: .035em .035em 0 var(--insignia-osc);
 }
 .hablamos-titulo .lima { color: var(--lima); }
 .hablamos-texto { max-width: 44ch; font-size: clamp(1.125rem, 1.8vw, 1.375rem); color: var(--lapiz-osc); margin-bottom: 36px; }
 
 /* ---------- Pie ---------- */
-.pie { background: var(--tinta); color: var(--lapiz-osc); border-top: 3px solid var(--lima); padding: 56px 0 28px; }
+.pie { background: var(--tinta); color: var(--lapiz-osc); border-top: 1px solid var(--linea-osc); padding: 56px 0 28px; }
 .pie-rejilla { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 36px; align-items: start; }
 .pie-marca { display: flex; gap: 14px; align-items: center; }
 .pie-marca img { flex: none; }
