@@ -182,7 +182,7 @@ main:focus { outline: none; }
   align-items: center;
   gap: 12px;
   padding: 6px 6px 6px 12px;
-  background: rgba(17, 24, 39, .97);
+  background: var(--tinta);
   border: 1px solid var(--linea-osc);
   border-radius: 14px;
   box-shadow: var(--sombra-suave-osc);
