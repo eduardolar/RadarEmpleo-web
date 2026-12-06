@@ -320,6 +320,10 @@ button { font: inherit; color: inherit; }
   padding: 0;
 }
 .t-estad { --ar: 1600 / 1244; }
+/* En el móvil, los vídeos y la captura grabados en el móvil (390 × 640): main.js pone .video-movil */
+.t-video.video-movil { --ar: 39 / 64; }
+@media (max-width: 699px) { .t-estad { --ar: 39 / 64; } }
+.media picture { display: contents; }
 .t-video .media, .t-video .abrir {
   grid-area: media;
   align-self: start;
@@ -749,7 +753,7 @@ button { font: inherit; color: inherit; }
   padding: 12px;
   background: #0b111e;
 }
-.v-media > video, .v-media > img {
+.v-media > video, .v-media > img, .v-media > picture > img {
   width: 100%;
   max-height: calc(100svh - 230px);
   object-fit: contain;
