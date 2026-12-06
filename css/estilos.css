@@ -1,6 +1,6 @@
 /* RadarEmpleo · página de presentación
-   Toda la web es un mosaico (bento): cada tarjeta es una cosa y al tocarla se amplía en el
-   visor (js/main.js). Identidad de la app (docs/DISENO.md): tinta, lima y monoespaciada
+   Toda la web es un mosaico (bento): cada tarjeta es una cosa y enseña todo su texto. Los
+   vídeos y capturas se ven enteros y, al pulsarlos, se amplían en el visor (js/main.js). Identidad de la app (docs/DISENO.md): tinta, lima y monoespaciada
    para cifras y etiquetas.
 
    Fuentes alojadas aquí (fonts/, licencia SIL OFL 1.1 junto a cada una): subconjunto latin
@@ -127,46 +127,28 @@ button { font: inherit; color: inherit; }
 .t-dmad { grid-area: dmad; }
 .t-contacto { grid-area: contacto; }
 
+/* Tableta: los vídeos, a todo el ancho para que se lea la app */
 @media (min-width: 700px) {
   :root { --hueco: 12px; --margen: 16px; --radio: 22px; }
   .mosaico {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas:
-      "hero hero tab tab"
-      "hero hero tab tab"
-      "txt tareas claude claude"
-      "stack stack stack git"
-      "ini ini radar radar"
-      "movil estados estad estad"
-      "movil estados imp imp"
+      "hero hero txt txt"
+      "hero hero tareas tareas"
+      "tab tab tab tab"
+      "claude claude claude claude"
+      "stack stack git git"
+      "ini ini ini ini"
+      "radar radar radar radar"
+      "movil movil estados estados"
+      "estad estad estad estad"
+      "imp imp imp imp"
       "arq arq arq arq"
       "d409 d403 dcur dmad"
       "contacto contacto contacto contacto";
   }
 }
-
-/* Escritorio: las tres primeras filas llenan la pantalla. Es la portada. */
-@media (min-width: 1100px) {
-  :root { --hueco: 14px; --margen: 20px; --radio: 24px; }
-  .mosaico {
-    /* Las tres primeras filas llenan la ventana; si es baja (menos de unos 800 px), no bajan
-       de 244 px y la portada sigue con scroll */
-    --fila: max(244px, calc((100svh - 2 * var(--margen) - 2 * var(--hueco)) / 3));
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-areas:
-      "hero hero tab tab tab txt"
-      "hero hero tab tab tab tareas"
-      "claude claude claude stack stack git"
-      "ini ini radar radar movil estados"
-      "estad estad imp imp movil estados"
-      "arq arq arq arq d409 d403"
-      "arq arq arq arq dcur dmad"
-      "contacto contacto contacto contacto contacto contacto";
-  }
-  .js .mosaico {
-    grid-template-rows: repeat(3, var(--fila)) repeat(2, clamp(300px, 24vw, 380px)) repeat(2, minmax(200px, auto)) auto;
-  }
-}
+/* El escritorio (desde 1024 px) va al final, en «Escritorio» */
 
 /* ================= Tarjeta base ================= */
 .tesela {
@@ -196,7 +178,7 @@ button { font: inherit; color: inherit; }
 }
 /* Al pasar el ratón por una tarjeta que se abre: sube y deja su sombra dura */
 @media (hover: hover) {
-  .tesela:has(.abrir):hover,
+  .tesela:has(.abrir:hover),
   .t-git:hover {
     transform: translate(-3px, -3px);
     box-shadow: inset 0 0 0 1px var(--anillo), 6px 6px 0 var(--acento);
@@ -210,40 +192,30 @@ button { font: inherit; color: inherit; }
   color: var(--suave);
 }
 
-/* Botón que cubre toda la tarjeta. El icono de la esquina es la pista visible. */
+/* Una frase por tarjeta, siempre completa */
+.frase {
+  max-width: 46ch;
+  font-size: .9375rem; line-height: 1.4;
+  color: var(--suave);
+  text-wrap: pretty;
+}
+
+/* Ampliar: un botón transparente justo encima del vídeo o la captura (mismo hueco de la
+   rejilla que .media). Sin icono: la pista es el cursor y el foco. */
 .abrir {
   display: none;
-  position: absolute; inset: 0; z-index: 3;
-  width: 100%; height: 100%;
-  padding: 0; margin: 0;
-  border: 0; border-radius: inherit;
+  position: relative; z-index: 3;
+  width: auto; height: auto;
+  padding: 0;
+  border: 0; border-radius: calc(var(--radio) - 8px);
   background: transparent;
   cursor: zoom-in;
 }
 .abrir:not([hidden]) { display: block; }
 .abrir:focus-visible { outline-offset: -4px; }
-.abrir-icono {
-  position: absolute; top: 10px; right: 10px;
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--fondo) 70%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto-t) 22%, transparent);
-  backdrop-filter: blur(6px);
-  transition: background .2s, transform .2s;
-}
-.abrir-icono::before {
-  content: ""; position: absolute; inset: 0; margin: auto;
-  width: 18px; height: 18px;
-  background: var(--texto-t);
-  /* Cuatro esquinas: «ampliar» */
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.abrir:hover .abrir-icono { background: var(--acento); transform: scale(1.06); }
-.abrir:hover .abrir-icono::before { background: var(--tinta); }
 
-/* El texto completo de cada tarjeta. Con JS solo se ve en el visor; sin JS, aquí mismo
-   (sin el título, que ya está en la tarjeta, ni la imagen grande). */
+/* El texto del visor. Con JS solo se ve allí; sin JS, aquí mismo (sin el título ni la frase,
+   que ya están en la tarjeta, ni la imagen grande). */
 .js .detalle { display: none; }
 .detalle { margin-top: 12px; }
 .tesela > .detalle .v-media,
@@ -252,8 +224,7 @@ button { font: inherit; color: inherit; }
 .tesela > .detalle .repite { display: none; }
 .tesela > .detalle .v-texto { padding: 0; gap: 8px; }
 .tesela > .detalle .v-texto p { color: inherit; font-size: .9375rem; }
-.t-video > .detalle { margin: 0; padding: 0 18px 18px; }
-.t-movil > .detalle { padding: 0 18px 18px; }
+.t-video > .detalle, .t-movil > .detalle { grid-column: 1 / -1; margin: 0; padding: 0 18px 18px; }
 
 /* ================= Portada ================= */
 .t-hero {
@@ -280,14 +251,14 @@ button { font: inherit; color: inherit; }
 .barrido {
   position: absolute; inset: 0; border-radius: 50%;
   background: conic-gradient(from 0deg, rgba(163, 230, 53, .32), rgba(163, 230, 53, 0) 70deg, transparent 360deg);
-  animation: gira 6s linear infinite;
+  animation: gira 6s linear 1;
 }
 @keyframes gira { to { transform: rotate(-360deg); } }
 .eco {
   position: absolute; width: 3.2%; aspect-ratio: 1; border-radius: 3px;
   background: var(--lima);
   box-shadow: 0 0 0 4px rgba(163, 230, 53, .2);
-  animation: parpadea 6s ease-in-out infinite;
+  animation: parpadea 6s ease-in-out 1;
 }
 .e1 { left: 54%; top: 38%; }
 .e2 { left: 47%; top: 53%; animation-delay: -2.4s; }
@@ -321,7 +292,7 @@ button { font: inherit; color: inherit; }
   box-shadow: .07em .07em 0 #3a4a10;
 }
 /* En escritorio, si la ventana es baja, el título cede antes que el texto */
-@media (min-width: 1100px) {
+@media (min-width: 1024px) {
   .titulo-radar { font-size: min(25cqi, max(12.5svh, 5.75rem)); }
   .titulo-empleo { font-size: min(20.5cqi, max(10.2svh, 4.7rem)); }
 }
@@ -335,62 +306,49 @@ button { font: inherit; color: inherit; }
 }
 .hero-texto strong { color: var(--lima); font-weight: 800; }
 
-.pausa {
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 44px; min-width: 44px; padding: 0 14px;
-  border: 1px solid var(--borde); border-radius: 999px;
-  background: rgba(17, 24, 39, .8);
-  font: 600 .8125rem/1 var(--mono);
-  color: var(--lapiz-osc);
-  cursor: pointer;
-}
-.pausa:hover { color: var(--papel); border-color: var(--lapiz); }
-.pausa-icono { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
-.pausado .pausa-icono {
-  border: 0; width: 0; height: 0;
-  border-left: 10px solid currentColor; border-block: 6px solid transparent;
-}
+/* Sin botón de pausa: los vídeos no van en bucle y el radar da una sola vuelta. */
 
-/* ================= Pantallas en vídeo ================= */
-.t-video { --fondo: var(--pizarra); padding: 0; }
+/* ================= Pantallas en vídeo =================
+   La tarjeta toma la proporción real del vídeo (o de la captura): se ve entera, sin recortar. */
+.t-video {
+  --fondo: var(--pizarra);
+  --ar: 16 / 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "media" "pie";
+  padding: 0;
+}
+.t-estad { --ar: 1600 / 1244; }
+.t-video .media, .t-video .abrir {
+  grid-area: media;
+  align-self: start;
+  aspect-ratio: var(--ar);
+  margin: 8px 8px 0;
+}
 .t-video .media {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: 8px 8px 0;
   border-radius: calc(var(--radio) - 8px);
   overflow: hidden;
   background: #0b111e;
-  aspect-ratio: 16 / 10;
-  flex: none;
-}
-@media (min-width: 1100px) {
-  .t-video .media { flex: 1 1 auto; aspect-ratio: auto; }
 }
 .t-video .media video,
 .t-video .media img {
   width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 0;
-  background: #0b111e center / cover no-repeat;
+  object-fit: contain;
+  background: #0b111e;
 }
-.t-video .pie { display: grid; gap: 4px; padding: 14px 64px 16px 18px; }
+.t-video .pie { grid-area: pie; display: grid; align-content: start; gap: 6px; padding: 14px 18px 18px; }
 .t-video .num { color: var(--lima); }
+.t-video .frase { color: var(--lapiz-osc); }
 .t-video h2, .t-movil h2 {
   font: 800 clamp(1.1rem, 4.4cqi, 1.5rem)/1.12 var(--display);
   letter-spacing: -.015em;
   text-wrap: balance;
 }
-.solo-grande { display: none; color: var(--lapiz-osc); font-size: .95rem; }
-@container (min-width: 380px) {
-  .solo-grande { display: block; }
-}
 @container (min-width: 560px) {
   .t-tab h2 { font-size: clamp(1.4rem, 4cqi, 2rem); }
 }
-/* El icono de ampliar, sobre el vídeo */
-.t-video .abrir-icono { top: 18px; right: 18px; background: rgba(11, 17, 30, .72); }
-.t-video .abrir-icono::before { background: var(--papel); }
-.t-video .abrir:hover .abrir-icono::before { background: var(--tinta); }
 
 .t-tab {
   --fondo: #1b2432;
@@ -399,49 +357,47 @@ button { font: inherit; color: inherit; }
     var(--fondo);
 }
 
-/* El móvil: un teléfono sobre lima */
+/* El móvil: tres pantallas sobre lima. En pequeño, en abanico con el vídeo delante;
+   en escritorio, una al lado de otra (ver «Escritorio»). */
 .t-movil {
   --fondo: var(--lima);
   --texto-t: var(--tinta);
   --suave: var(--lima-texto);
   --acento: var(--papel);
   --anillo: transparent;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "pie" "media";
   padding: 0;
   background:
     repeating-radial-gradient(circle at 50% 110%, transparent 0 34px, rgba(17, 24, 39, .08) 34px 36px),
     var(--lima);
 }
-.t-movil .pie { position: relative; z-index: 2; display: grid; gap: 4px; padding: 18px 60px 0 18px; }
+.t-movil .pie { grid-area: pie; display: grid; gap: 4px; padding: 18px 18px 0; }
 .t-movil .num { color: var(--lima-texto); }
+.t-movil .telefono, .t-movil .abrir { grid-area: media; align-self: stretch; }
+.t-movil .abrir { border-radius: 0 0 var(--radio) var(--radio); }
 .telefono {
-  position: relative;
-  overflow: hidden;
-  flex: 1 1 auto;
-  display: grid; place-items: end center;
-  min-height: 0;
-  padding: 16px 16px 0;
+  display: grid;
+  grid-template-areas: "tel";
+  place-items: center;
+  padding: 16px 12px 18px;
 }
-/* Las otras dos pantallas, en abanico detrás del vídeo */
-.telefono .atras {
-  position: absolute; bottom: 38%;
-  width: 58%;
-  border: 4px solid var(--tinta);
-  border-radius: 18px;
+.telefono .tel {
+  grid-area: tel;
+  width: min(72%, 230px);
+  height: auto;
+  object-fit: contain;
+  border: 5px solid var(--tinta);
+  border-radius: 22px;
+  background: var(--tinta);
   box-shadow: 6px 6px 0 rgba(17, 24, 39, .25);
 }
-.atras-izq { left: 4%; transform: rotate(-9deg); }
-.atras-der { right: 4%; bottom: 44% !important; transform: rotate(8deg); }
-.telefono video, .telefono .frente { position: relative; z-index: 1; }
-.telefono video, .telefono .frente {
-  width: min(100%, 230px);
-  max-height: 100%;
-  object-fit: cover; object-position: top;
-  border: 6px solid var(--tinta);
-  border-bottom: 0;
-  border-radius: 26px 26px 0 0;
-  background: var(--tinta);
-  box-shadow: 8px 0 0 rgba(17, 24, 39, .25);
-}
+.telefono .tel-video { position: relative; z-index: 1; }
+.telefono .tel-ini, .telefono .tel-est { width: min(50%, 150px); }
+.tel-ini { transform: translateX(-34%) rotate(-8deg); }
+.tel-est { transform: translateX(34%) rotate(8deg); }
 
 /* ================= Cifras ================= */
 .t-cifra, .t-estados { gap: 2px; }
@@ -453,8 +409,8 @@ button { font: inherit; color: inherit; }
 .cifra-texto {
   font: 700 clamp(.95rem, 9cqi, 1.3rem)/1.15 var(--display);
   max-width: 14ch;
-  padding-right: 6px;
 }
+.t-cifra .frase, .t-estados .frase { margin-top: 8px; }
 
 .t-txt {
   --fondo: var(--naranja);
@@ -479,7 +435,7 @@ button { font: inherit; color: inherit; }
   --anillo: transparent;
   gap: 10px;
 }
-.claude-cabeza { display: flex; align-items: center; gap: 12px; padding-right: 50px; flex-wrap: wrap; }
+.claude-cabeza { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .leyenda { display: flex; gap: 6px; }
 .t-claude h2 {
   font: 800 clamp(1.5rem, 6.4cqi, 2.4rem)/1.02 var(--display);
@@ -605,7 +561,7 @@ button { font: inherit; color: inherit; }
     var(--fondo);
 }
 .t-arq h2 {
-  max-width: 18ch; padding-right: 40px;
+  max-width: 18ch;
   font: 800 clamp(1.35rem, 5cqi, 2.2rem)/1.05 var(--display);
   letter-spacing: -.025em;
 }
@@ -713,8 +669,8 @@ button { font: inherit; color: inherit; }
 .boton-contorno, .boton-borde { box-shadow: inset 0 0 0 1px var(--lapiz); color: var(--papel); }
 .boton-contorno:hover, .boton-borde:hover { box-shadow: inset 0 0 0 1px var(--lima); color: var(--lima); }
 
-/* Foco sobre tarjetas claras o lima: anillo oscuro para que se vea */
-.t-txt .abrir:focus-visible, .t-claude .abrir:focus-visible, .t-movil .abrir:focus-visible { outline-color: var(--tinta); }
+/* Foco sobre la tarjeta lima: anillo oscuro para que se vea */
+.t-movil .abrir:focus-visible { outline-color: var(--tinta); }
 
 .pie-web {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px;
@@ -906,12 +862,100 @@ button { font: inherit; color: inherit; }
 }
 .v-moviles > video { transform: scale(1.05); z-index: 1; }
 
+/* ================= Escritorio: bento amplio =================
+   Doce columnas. Cada vídeo ocupa ocho (2/3 del ancho), con su título y su frase debajo, y al
+   lado, una columna de tarjetas de texto que suman más o menos su alto, para que ninguna se
+   estire con huecos. Más hueco entre tarjetas que en el móvil. */
+@media (min-width: 1024px) {
+  :root { --hueco: 20px; --margen: 28px; --radio: 26px; }
+  .mosaico {
+    max-width: 1400px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "hero hero hero hero tab tab tab tab tab tab tab tab"
+      "git git git git tab tab tab tab tab tab tab tab"
+      "ini ini ini ini ini ini ini ini stack stack stack stack"
+      "ini ini ini ini ini ini ini ini estados estados estados estados"
+      "claude claude claude claude radar radar radar radar radar radar radar radar"
+      "txt txt txt txt radar radar radar radar radar radar radar radar"
+      "movil movil movil movil movil movil movil movil movil movil movil movil"
+      "imp imp imp imp imp imp imp imp arq arq arq arq"
+      "imp imp imp imp imp imp imp imp tareas tareas tareas tareas"
+      "estad estad estad estad estad estad estad estad estad estad estad estad"
+      "d409 d409 d409 d403 d403 d403 dcur dcur dcur dmad dmad dmad"
+      "contacto contacto contacto contacto contacto contacto contacto contacto contacto contacto contacto contacto";
+  }
+  .pie-web { max-width: 1400px; }
+
+  .t-video .pie { gap: 8px; padding: 18px 24px 22px; }
+
+  /* Estadísticas, sola en su fila: la captura a 2/3 y el texto al lado */
+  .t-estad {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "media pie";
+    align-items: center;
+  }
+  .t-estad .media, .t-estad .abrir { align-self: center; margin: 10px; }
+  .t-estad .pie { gap: 12px; padding: 32px 36px; }
+
+  .t-video h2 { font-size: clamp(1.35rem, 2vw, 1.9rem); line-height: 1.08; letter-spacing: -.02em; }
+  .t-video .frase { font-size: 1.0625rem; }
+
+  /* El móvil: las tres pantallas en fila, con el texto a la izquierda */
+  .t-movil {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    grid-template-areas: "pie media";
+    align-items: center;
+  }
+  .t-movil .pie { gap: 12px; padding: 32px 36px; }
+  .t-movil h2 { font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.06; }
+  .t-movil .frase { font-size: 1.0625rem; }
+  .t-movil .abrir { border-radius: 0 var(--radio) var(--radio) 0; }
+  .telefono {
+    grid-template-areas: none;
+    grid-template-columns: repeat(3, 250px);
+    gap: 24px;
+    padding: 32px 40px 32px 0;
+  }
+  .telefono .tel, .telefono .tel-ini, .telefono .tel-est { grid-area: auto; width: 100%; transform: none; }
+}
+
+/* Entre 1024 y 1279 px los vídeos miden menos que dos tarjetas de texto juntas: Rastreos e
+   Importar van solos en su fila, con el texto al lado, y el resto de tarjetas, en filas. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .mosaico {
+    grid-template-areas:
+      "hero hero hero hero tab tab tab tab tab tab tab tab"
+      "git git git git tab tab tab tab tab tab tab tab"
+      "ini ini ini ini ini ini ini ini txt txt txt txt"
+      "ini ini ini ini ini ini ini ini tareas tareas tareas tareas"
+      "claude claude claude claude claude claude claude claude claude claude claude claude"
+      "radar radar radar radar radar radar radar radar radar radar radar radar"
+      "movil movil movil movil movil movil movil movil movil movil movil movil"
+      "imp imp imp imp imp imp imp imp imp imp imp imp"
+      "stack stack stack estados estados estados estados arq arq arq arq arq"
+      "estad estad estad estad estad estad estad estad estad estad estad estad"
+      "d409 d409 d409 d403 d403 d403 dcur dcur dcur dmad dmad dmad"
+      "contacto contacto contacto contacto contacto contacto contacto contacto contacto contacto contacto contacto";
+  }
+  .t-radar, .t-imp {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "media pie";
+    align-items: center;
+  }
+  .t-imp { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-areas: "pie media"; }
+  .t-radar .media, .t-radar .abrir, .t-imp .media, .t-imp .abrir { align-self: center; margin: 10px; }
+  .t-radar .pie, .t-imp .pie { gap: 12px; padding: 32px 36px; }
+}
+
 /* ================= Movimiento ================= */
-.pausado .barrido, .pausado .eco { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
   }
-  .tesela:has(.abrir):hover, .t-git:hover { transform: none; }
+  .tesela:has(.abrir:hover), .t-git:hover { transform: none; }
 }
