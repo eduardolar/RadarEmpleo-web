@@ -261,6 +261,9 @@ main:focus { outline: none; }
   }
   .nav.abierta .nav-enlaces { display: flex; }
   .nav-enlaces a { padding: 15px 14px; font-size: 1rem; }
+  /* Para el dedo: todo lo de la barra, de 44 px como mínimo */
+  .nav-marca { min-height: 44px; }
+  .nav-menu, .nav-accion { min-height: 44px; }
 }
 /* Móvil: el nombre cabe junto a «Menú» y «Código» si todo se compacta un poco */
 @media (max-width: 430px) {
@@ -413,6 +416,9 @@ main:focus { outline: none; }
   border-radius: 999px;
 }
 .insignia-ci:hover { color: var(--lima); border-color: var(--lima); }
+/* Se ve pequeña, pero se pulsa en 44 px de alto */
+.insignia-ci { position: relative; }
+.insignia-ci::after { content: ""; position: absolute; inset: -9px -4px; }
 .insignia-ci-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--lima); }
 
 .hero-botones {
@@ -837,8 +843,13 @@ kbd {
   .m-centro { width: min(270px, 31cqi); }
 }
 @media (max-width: 600px) {
-  /* El nombre de la pantalla, en su propia línea bajo los puntos */
-  .carrusel-nombre { order: 5; flex-basis: 100%; margin: 2px 0 0; text-align: center; }
+  /* Flechas y puntos en una fila; debajo, el nombre de la pantalla y la pausa. Así los
+     puntos caben más anchos para el dedo */
+  .pestanas-barra { gap: 0 4px; }
+  .pestanas-lista button { width: 36px; }
+  .pestanas-lista button[aria-current="true"] { width: 48px; }
+  .carrusel-nombre { order: 5; flex: 1 1 auto; margin: 2px 0 0; padding-left: 44px; text-align: center; }
+  .pausar-carrusel { order: 6; }
   .moviles { gap: 2cqi; padding-inline: 0; }
   .m-izq, .m-der { width: 28cqi; }
   .m-centro { width: 33cqi; margin-bottom: 18px; }
@@ -1173,6 +1184,10 @@ kbd {
 .pie-notas p { margin: 0; }
 @media (max-width: 760px) {
   .pie-rejilla { grid-template-columns: 1fr; gap: 26px; }
+  /* Enlaces del pie de 44 px de alto para el dedo */
+  .pie-nav ul { gap: 0; }
+  .pie-nav a,
+  .pie-creditos a { padding-block: 10px; }
 }
 
 /* ---------- Aparición al hacer scroll ----------
@@ -1198,4 +1213,5 @@ kbd {
   .anima-revela .revela.visible { animation: none; }
   .flecha, .pestanas-lista button, .diapo, .js-carrusel .carrusel-pista { transition: none; }
   .pausar, .pausar-carrusel { display: none; }
+  .carrusel-nombre { padding-left: 0; }
 }
