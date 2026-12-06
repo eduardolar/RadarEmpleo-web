@@ -761,7 +761,6 @@ kbd {
 .js-carrusel .diapo .portatil,
 .js-carrusel .diapo .moviles { cursor: grab; }
 .carrusel-pista img { -webkit-user-drag: none; }
-.diapo .etiquetas li { font-size: .6875rem; }
 
 .portatil { margin: 0; filter: drop-shadow(0 18px 22px rgba(17, 24, 39, .16)); }
 .portatil-pantalla {
@@ -911,7 +910,7 @@ kbd {
 .cifra-nota .marca svg { width: 16px; height: 16px; }
 .pq-cadena { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 6px; margin: 0; padding: 0; list-style: none; }
 .pq-estados { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 2px; }
-.pq-cadena.pq-estados li { font-size: .6875rem; overflow-wrap: normal; }
+.pq-cadena.pq-estados li { font-size: .75rem; overflow-wrap: normal; }
 .pq-cadena li { display: grid; justify-items: center; gap: 6px; font-size: .75rem; line-height: 1.2; color: var(--lapiz-osc); text-align: center; overflow-wrap: anywhere; }
 /* Los dos estados finales, separados del camino con una raya */
 .pq-final { opacity: .9; }
@@ -925,6 +924,12 @@ kbd {
   .pq-estados { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .pq-estados li:nth-child(6) { border-left: 0; padding-left: 0; }
   .cifra { padding: 16px; }
+  /* Rótulos de los pictogramas legibles en el móvil (13 px; los estados, 12 px para que
+     «Descartada» quepa en su columna) */
+  .cifra { padding-inline: 12px; }
+  .pq-cadena li { font-size: .8125rem; }
+  .pq-estados { gap: 8px 0; }
+  .pq-cadena.pq-estados li { letter-spacing: -.01em; }
 }
 
 /* ---------- Cómo está hecha ---------- */
