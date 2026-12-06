@@ -1036,7 +1036,7 @@ kbd {
   width: 30px;
   height: 30px;
   flex: none;
-  border: 2px solid var(--tinta);
+  border: 1.5px solid var(--tinta);
   border-radius: 50%;
 }
 .marca svg { width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -1060,33 +1060,33 @@ kbd {
 
 .claude-pasos, .claude-ramas { margin: 0; padding: 0; list-style: none; display: grid; }
 .claude-pasos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px; }
+/* Tarjeta ligera, como la del carrusel; los pasos que decido yo llevan una raya lima arriba */
 .paso {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding: 26px 14px 18px;
+  padding: 28px 14px 20px;
   text-align: center;
   background: var(--blanco);
-  border: 2px solid var(--tinta);
-  border-radius: 4px;
-  box-shadow: 6px 6px 0 var(--tinta);
+  border: 1px solid var(--linea-clara);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
 }
-.paso-yo { box-shadow: 6px 6px 0 var(--lima-texto); border-width: 3px; }
-/* Flecha entre pasos del recorrido */
+.paso-yo { box-shadow: inset 0 3px 0 var(--lima), var(--sombra-suave); }
+/* Flecha fina entre pasos del recorrido */
 .claude-pasos .paso + .paso::before {
   content: "";
   position: absolute;
-  left: -32px;
+  left: -30px;
   top: 50%;
   width: 22px;
   height: 22px;
   translate: 0 -50%;
-  background: var(--tinta);
-  clip-path: polygon(0 38%, 55% 38%, 55% 10%, 100% 50%, 55% 90%, 55% 62%, 0 62%);
+  background: var(--sombra-osc);
+  clip-path: polygon(0 45%, 70% 45%, 70% 25%, 100% 50%, 70% 75%, 70% 55%, 0 55%);
 }
-.paso-yo + .paso::before, .claude-pasos .paso-yo::before { left: -33px; }
 .paso-marcas { position: absolute; top: -15px; right: 10px; display: flex; gap: 4px; }
 .paso-icono {
   width: clamp(64px, 6.5vw, 84px);
@@ -1109,14 +1109,27 @@ kbd {
 .claude-ramas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .paso-rama { flex-direction: row; text-align: left; padding: 16px 18px; gap: 16px; }
 .paso-rama .paso-icono { width: 52px; flex: none; }
-.claude-matices { margin: 30px 0 0; max-width: none; font-size: .9375rem; line-height: 1.6; color: var(--lapiz); }
+.claude-matices { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
+.claude-matices li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  font-size: .875rem;
+  line-height: 1.35;
+  color: var(--lapiz);
+  background: var(--blanco);
+  border: 1px solid var(--linea-clara);
+  border-radius: 999px;
+}
+.claude-matices svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--lima-texto); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 900px) {
   /* Móvil: tira vertical compacta, icono a la izquierda y la flecha hacia abajo */
   .claude-pasos { grid-template-columns: 1fr; gap: 22px; }
   .claude-pasos .paso { flex-direction: row; text-align: left; padding: 10px 16px; gap: 16px; }
   .claude-pasos .paso-icono, .paso-rama .paso-icono { width: 44px; flex: none; }
-  .claude-pasos .paso + .paso::before, .claude-pasos .paso-yo::before {
+  .claude-pasos .paso + .paso::before {
     left: 34px;
     top: -21px;
     width: 18px;
@@ -1130,6 +1143,7 @@ kbd {
   .claude-ramas { grid-template-columns: 1fr; gap: 14px; }
   .paso-rama { padding: 10px 16px; }
   .claude-leyenda { margin-bottom: 20px; }
+  .claude-matices li { border-radius: var(--radio-peque); }
 }
 
 @media (max-width: 1100px) {
