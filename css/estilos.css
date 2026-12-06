@@ -846,8 +846,6 @@ kbd {
   /* Flechas y puntos en una fila; debajo, el nombre de la pantalla y la pausa. Así los
      puntos caben más anchos para el dedo */
   .pestanas-barra { gap: 0 4px; }
-  .pestanas-lista button { width: 36px; }
-  .pestanas-lista button[aria-current="true"] { width: 48px; }
   .carrusel-nombre { order: 5; flex: 1 1 auto; margin: 2px 0 0; padding-left: 44px; text-align: center; }
   .pausar-carrusel { order: 6; }
   .moviles { gap: 2cqi; padding-inline: 0; }
@@ -1197,10 +1195,15 @@ kbd {
 .pie-notas p { margin: 0; }
 @media (max-width: 760px) {
   .pie-rejilla { grid-template-columns: 1fr; gap: 26px; }
-  /* Enlaces del pie de 44 px de alto para el dedo */
+}
+/* Con el dedo (también el móvil en horizontal): enlaces del pie y puntos del carrusel más
+   grandes para pulsarlos */
+@media (max-width: 760px), (pointer: coarse) {
   .pie-nav ul { gap: 0; }
   .pie-nav a,
   .pie-creditos a { padding-block: 10px; }
+  .pestanas-lista button { width: 36px; }
+  .pestanas-lista button[aria-current="true"] { width: 48px; }
 }
 
 /* ---------- Aparición al hacer scroll ----------
