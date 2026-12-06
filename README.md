@@ -21,10 +21,11 @@ y abrir http://127.0.0.1:8090/
   Sin JS, el texto del `.detalle` se lee en la propia tarjeta.
 - `css/estilos.css`: estilos (identidad de `docs/DISENO.md` de la app).
 - `js/main.js`: el visor (flechas, deslizar, Esc y «atrás») y los vídeos del mosaico.
-- `video/`: los vídeos en bucle de la app (`inicio`, `tablero`, `radar`, `importar` y `movil`),
-  cada uno en WebM y MP4 y con su póster en WebP.
-- `img/`: las capturas que quedan (Estadísticas y dos del móvil, en WebP), el logo y la imagen
-  para redes.
+- `video/`: los vídeos de la app (`inicio`, `tablero`, `radar`, `importar` y `movil`), cada uno en
+  WebM y MP4 y con su póster en WebP. Los cuatro primeros tienen también su versión del móvil
+  (`*-movil`).
+- `img/`: las capturas que quedan (Estadísticas, en escritorio y en el móvil, y dos del móvil, en
+  WebP), el logo y la imagen para redes.
 - `fonts/`: Bricolage Grotesque, JetBrains Mono y Roboto en woff2 (subconjunto latin), cada una
   con su licencia SIL OFL 1.1.
 
@@ -35,21 +36,28 @@ queda en local y no se publica.
 
 Están grabados con la app real funcionando en local, sobre una base de datos temporal con datos
 inventados: las empresas, las ofertas, las fechas y los documentos son de ejemplo. No llevan audio.
-Los de escritorio miden 1280×800 y el del móvil, 720×1558.
+Los de escritorio miden 1280×800 y el del móvil, 720×1558. Las versiones `*-movil` de Inicio,
+Tablero, Rastreos e Importar (y `img/estadisticas-movil.webp`) miden 780×1280: la app a 390×640 px,
+a doble resolución.
+
+Por debajo de 700 px de ancho, `main.js` cambia cada vídeo con `data-poster-movil` a su versión del
+móvil (el `data-movil` de cada `<source>`, el póster y el `aria-label` del visor) antes de cargar
+nada, así que solo se descarga uno; sin JS o en pantallas anchas se queda el de escritorio.
+Estadísticas lo hace con `<picture>`.
 
 En la página no llevan `autoplay` ni `loop`: `main.js` reproduce cada vídeo del mosaico al entrar
 en pantalla, se queda en el último fotograma y se pausa al salir; con «reducir movimiento» o el
 ahorro de datos no arranca ninguno solo. El radar de la portada da una sola vuelta. El botón de
-pausa sigue en el HTML porque `main.js` lo usa, pero el CSS lo esconde. Fuera de la portada, el póster va en `data-poster` y `main.js` lo pone al acercarse; sin JS,
+pausa sigue en el HTML porque `main.js` lo usa, pero el CSS lo esconde. El póster va en `data-poster` y `main.js` lo pone al acercarse; sin JS,
 un `<noscript>` pone la imagen del póster en su lugar.
 
 En Inicio, Tablero y Rastreos el MP4 va primero porque pesa menos que su WebM; en Importar y Móvil,
-al revés. Los `.gif` de la grabación no se publican.
+al revés. Las versiones del móvil siguen el mismo orden. Los `.gif` de la grabación no se publican.
 
 Los estilos, el script, las imágenes, los vídeos y las fuentes se enlazan con `?v=AAAAMMDD-N`: al
 cambiarlos, sube la versión en `index.html` (y en las `url()` de las fuentes de `css/estilos.css`)
-para que nadie vea la copia vieja de la caché. Los pósters de los vídeos van en `poster` o
-`data-poster`, también con su `?v=`.
+para que nadie vea la copia vieja de la caché. Los pósters de los vídeos van en `poster`,
+`data-poster` o `data-poster-movil`, también con su `?v=`.
 
 ## La demo
 
