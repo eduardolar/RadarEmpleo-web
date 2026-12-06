@@ -314,6 +314,25 @@
     if (i >= 0 && i !== actual) ir(i, 'mano');
   });
 
+  // En una columna (móvil y tableta) cada tarjeta mide lo suyo: la pista toma la altura de
+  // la que se ve, sin el hueco que dejaría la más alta. La transición la pone el CSS.
+  const unaColumna = window.matchMedia('(max-width: 960px)');
+  const ajustarAltura = () => {
+    if (!unaColumna.matches) { pista.style.height = ''; return; }
+    const s = getComputedStyle(pista);
+    const alto = diapos[actual].offsetHeight + parseFloat(s.paddingTop) + parseFloat(s.paddingBottom);
+    pista.style.height = alto + 'px';
+  };
+  // Si la tarjeta actual cambia de tamaño (fuentes, giro de pantalla), la pista la sigue
+  if ('ResizeObserver' in window) {
+    const obsTamano = new ResizeObserver((entradas) => {
+      if (entradas.some((en) => en.target === diapos[actual])) ajustarAltura();
+    });
+    diapos.forEach((d) => obsTamano.observe(d));
+  }
+  unaColumna.addEventListener('change', ajustarAltura);
+  ajustarAltura();
+
   // Al cambiar el tamaño de la ventana, la actual sigue centrada
   window.addEventListener('resize', () => desplazar(actual, false));
 
@@ -331,6 +350,35 @@
     visto: false, // al menos la mitad dentro de la ventana
     eleccion: '', // «ver» o «parar» si la persona lo ha elegido para ese vídeo
   }));
+  // Pósteres del carrusel (data-poster): no se piden al cargar la página, sino cuando el
+  // carrusel se acerca a la vista, y solo los de la pantalla actual y sus dos vecinas
+  let carruselCerca = false;
+  const ponerPoster = (o) => {
+    const p = o.v.dataset.poster;
+    if (!p) return;
+    o.v.style.backgroundImage = `url('${p}')`;
+    o.v.removeAttribute('data-poster');
+  };
+  const posteresCerca = () => {
+    if (!carruselCerca) return;
+    videos.forEach((o) => {
+      if (!o.diapo) return;
+      const dist = Math.abs(diapos.indexOf(o.diapo) - actual);
+      if (Math.min(dist, total - dist) <= 1) ponerPoster(o);
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const obsCerca = new IntersectionObserver((entradas) => {
+      if (!entradas.some((en) => en.isIntersecting)) return;
+      obsCerca.disconnect();
+      carruselCerca = true;
+      posteresCerca();
+    }, { rootMargin: '100% 0px' });
+    obsCerca.observe(pista);
+  } else {
+    videos.forEach(ponerPoster);
+  }
+
   const arrancaSolo = () => !movReducido.matches && !ahorroDatos && !raiz.classList.contains('pausado');
   // ¿Debe reproducirse cuando esté a la vista?
   const encendido = (o) => o.eleccion === 'ver' || (o.eleccion === '' && arrancaSolo());
@@ -369,8 +417,9 @@
   let ratonDentro = false;
   let tecladoDentro = false;
   let temporizador = 0;
+  let enCompleta = false; // un vídeo a pantalla completa: no se cambia de pantalla por debajo
   const avanceActivo = () => !movReducido.matches && !raiz.classList.contains('pausado')
-    && carruselEnPantalla && !ratonDentro && !tecladoDentro;
+    && carruselEnPantalla && !ratonDentro && !tecladoDentro && !enCompleta;
   const videoActual = () => videos.find((o) => o.diapo && o.diapo === diapos[actual]);
 
   const programar = (recienAnunciado = false) => {
@@ -393,6 +442,8 @@
     const antes = actual;
     actual = n;
     diapos.forEach((d, j) => d.classList.toggle('actual', j === n));
+    ajustarAltura();
+    posteresCerca();
     botonesPantalla.forEach((b, j) => {
       if (j === n) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
@@ -450,6 +501,52 @@
         }
       });
     }
+  });
+
+  /* ---------- Vídeo a pantalla completa ----------
+     Sin salir de la página: la Fullscreen API sobre el propio <video> (en el iPhone, su
+     reproductor nativo). Mientras dura lleva los controles del navegador, que incluyen el
+     de salir; también se sale con Esc o con «atrás». En el móvil intenta girar a horizontal. */
+  const sabeCompleta = (v) => Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled
+    || typeof v.webkitEnterFullscreen === 'function');
+  const salirCompleta = () => {
+    enCompleta = false;
+    videos.forEach((o) => { o.v.controls = false; aplicar(o); });
+    if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch { /* no se puede */ } }
+    programar();
+  };
+  const entrarCompleta = (o) => {
+    // Desde una tarjeta vecina, primero se trae al centro
+    if (o.diapo && o.diapo !== diapos[actual]) ir(diapos.indexOf(o.diapo), 'mano', false);
+    const v = o.v;
+    enCompleta = true;
+    clearTimeout(temporizador);
+    o.eleccion = 'ver';
+    v.controls = true;
+    let peticion;
+    if (v.requestFullscreen) peticion = v.requestFullscreen();
+    else if (v.webkitRequestFullscreen) peticion = v.webkitRequestFullscreen();
+    else peticion = v.webkitEnterFullscreen(); // iPhone
+    Promise.resolve(peticion).then(() => {
+      v.play().catch(() => {});
+      pintarBoton(o);
+      // Los del portátil se ven mejor en horizontal; el del teléfono, en vertical
+      if (!o.marco.classList.contains('movil') && screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+    }).catch(() => { v.controls = false; enCompleta = false; programar(); });
+  };
+  const alCambiarCompleta = () => {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) salirCompleta();
+  };
+  document.addEventListener('fullscreenchange', alCambiarCompleta);
+  document.addEventListener('webkitfullscreenchange', alCambiarCompleta);
+  videos.forEach((o) => {
+    const boton = o.marco.querySelector('.video-completa');
+    if (!boton || !sabeCompleta(o.v)) return;
+    boton.hidden = false;
+    boton.addEventListener('click', () => entrarCompleta(o));
+    o.v.addEventListener('webkitendfullscreen', salirCompleta); // iPhone
   });
 
   // «Pausar animaciones» y «reducir movimiento» mandan sobre lo elegido en cada vídeo

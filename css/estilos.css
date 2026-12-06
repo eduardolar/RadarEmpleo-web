@@ -261,6 +261,9 @@ main:focus { outline: none; }
   }
   .nav.abierta .nav-enlaces { display: flex; }
   .nav-enlaces a { padding: 15px 14px; font-size: 1rem; }
+  /* Para el dedo: todo lo de la barra, de 44 px como mínimo */
+  .nav-marca { min-height: 44px; }
+  .nav-menu, .nav-accion { min-height: 44px; }
 }
 /* Móvil: el nombre cabe junto a «Menú» y «Código» si todo se compacta un poco */
 @media (max-width: 430px) {
@@ -413,6 +416,9 @@ main:focus { outline: none; }
   border-radius: 999px;
 }
 .insignia-ci:hover { color: var(--lima); border-color: var(--lima); }
+/* Se ve pequeña, pero se pulsa en 44 px de alto */
+.insignia-ci { position: relative; }
+.insignia-ci::after { content: ""; position: absolute; inset: -9px -4px; }
 .insignia-ci-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--lima); }
 
 .hero-botones {
@@ -453,7 +459,8 @@ main:focus { outline: none; }
 
 /* ---------- Vídeos de la app ----------
    El póster va de fondo del propio <video> y no en «poster»: así solo se descarga el
-   de los vídeos que se ven (el de un panel oculto o el del otro marco del hero, no).
+   de los vídeos que se ven (el de un panel oculto o el del otro marco del hero, no). En el
+   carrusel, main.js lo pone (data-poster) cuando se acerca, solo en la actual y sus vecinas.
    width/height en el HTML y aspect-ratio aquí: el hueco está reservado desde el principio. */
 .video {
   display: block;
@@ -510,6 +517,31 @@ main:focus { outline: none; }
   box-shadow: 0 10px 30px -10px rgba(17, 24, 39, .6);
 }
 .video-marco.parado .video-boton:hover { color: var(--tinta); background: var(--papel); }
+/* Pantalla completa (main.js lo muestra si el navegador sabe): el vídeo se ve en grande sin
+   salir de la página y se cierra con Esc, «atrás» o el botón del propio reproductor.
+   En el portátil, abajo a la derecha; en el teléfono, abajo a la derecha también. */
+.video-completa {
+  position: absolute;
+  right: calc(clamp(6px, 1.1vw, 14px) + 6px);
+  bottom: calc(clamp(8px, 1.4vw, 18px) + 6px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  color: var(--papel);
+  background: rgba(17, 24, 39, .85);
+  border: 1px solid var(--sombra-osc);
+  border-radius: var(--radio-peque);
+  cursor: pointer;
+}
+.video-completa svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.movil .video-completa { right: 12px; bottom: 12px; }
+.video-completa[hidden] { display: none; }
+.video-completa:hover { color: var(--lima); border-color: var(--lima); }
+.video-completa:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; box-shadow: 0 0 0 8px var(--lima); }
+/* A pantalla completa, el vídeo entero y sin recortes */
+.video:fullscreen { object-fit: contain; background: #000; border-radius: 0; }
 .video-marco.parado .video-boton:focus-visible { box-shadow: 0 0 0 8px var(--lima); }
 /* Teléfono pequeño de la pestaña Móvil: el ▶ un poco más contenido */
 .m-centro.parado .video-boton { width: 56px; height: 56px; font-size: 1.4rem; }
@@ -730,8 +762,6 @@ kbd {
 .js-carrusel .diapo .portatil,
 .js-carrusel .diapo .moviles { cursor: grab; }
 .carrusel-pista img { -webkit-user-drag: none; }
-.diapo .etiquetas li { font-size: .6875rem; }
-.diapo .ampliar { font-weight: 500; font-size: .9375rem; }
 
 .portatil { margin: 0; filter: drop-shadow(0 18px 22px rgba(17, 24, 39, .16)); }
 .portatil-pantalla {
@@ -763,7 +793,8 @@ kbd {
 }
 
 /* El texto va dentro de la tarjeta: sin marco propio para no apilar bordes */
-.panel-texto { min-width: 0; }
+.panel-texto,
+.panel-medio { min-width: 0; }
 .panel-num { font: 700 .875rem/1 var(--mono); color: var(--lima-texto); margin-bottom: 14px; }
 .panel-texto p { color: var(--tinta); }
 .panel-texto q { font-weight: 700; quotes: "«" "»"; }
@@ -777,25 +808,6 @@ kbd {
   color: var(--lapiz);
   border: 1px solid var(--linea-clara);
   border-radius: 999px;
-}
-.ampliar {
-  display: inline-block;
-  margin-top: 20px;
-  font-weight: 700;
-  color: var(--lima-texto);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.ampliar:hover { color: var(--tinta); }
-/* Bajo el portátil: el enlace al vídeo en grande; en el móvil avisa de que se ve mejor en horizontal */
-.panel-medio { min-width: 0; }
-.ampliar-video { margin-top: 26px; }
-.ampliar-nota { display: none; }
-@media (max-width: 600px) {
-  .ampliar-nota { display: inline; font-weight: 500; }
-  /* Una sola línea de texto que puede partirse, no columnas de flex */
-  .ampliar.ampliar-video { display: block; margin-top: 22px; text-align: center; line-height: 1.4; }
 }
 
 .moviles {
@@ -822,13 +834,20 @@ kbd {
 .m-der { transform: rotate(4deg); }
 
 @media (max-width: 960px) {
+  /* En una columna las tarjetas miden distinto: cada una, su altura, y la pista toma la de
+     la que se ve (main.js le pone la altura y la cambia con una transición suave) */
+  .carrusel-pista { align-items: flex-start; }
+  .js-carrusel .carrusel-pista { overflow-y: hidden; transition: height .35s ease; }
   .panel { grid-template-columns: 1fr; align-content: start; }
   .m-izq, .m-der { width: min(230px, 26cqi); }
   .m-centro { width: min(270px, 31cqi); }
 }
 @media (max-width: 600px) {
-  /* El nombre de la pantalla, en su propia línea bajo los puntos */
-  .carrusel-nombre { order: 5; flex-basis: 100%; margin: 2px 0 0; text-align: center; }
+  /* Flechas y puntos en una fila; debajo, el nombre de la pantalla y la pausa. Así los
+     puntos caben más anchos para el dedo */
+  .pestanas-barra { gap: 0 4px; }
+  .carrusel-nombre { order: 5; flex: 1 1 auto; margin: 2px 0 0; padding-left: 44px; text-align: center; }
+  .pausar-carrusel { order: 6; }
   .moviles { gap: 2cqi; padding-inline: 0; }
   .m-izq, .m-der { width: 28cqi; }
   .m-centro { width: 33cqi; margin-bottom: 18px; }
@@ -836,29 +855,20 @@ kbd {
   .m-der { transform: rotate(3deg); }
 
   /* Estadísticas cambia a la captura del móvil (<picture>): marco de teléfono */
-  .con-movil { width: min(250px, 80cqi); margin-inline: auto; filter: none; }
+  .con-movil { width: min(190px, 60cqi); margin-inline: auto; filter: none; }
   .con-movil .portatil-pantalla {
     padding: 7px;
     border-radius: 30px;
   }
   .con-movil .portatil-pantalla img { border-radius: 24px; }
   .con-movil .portatil-base { display: none; }
-
-  /* El enlace para ver el vídeo o la captura en grande pasa a ser un botón claro */
-  .ampliar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 10px 16px;
-    color: var(--tinta);
-    text-decoration: none;
-    background: var(--blanco);
-    border: 1px solid var(--linea-clara);
-    border-radius: var(--radio-peque);
-  }
-  .ampliar:hover { color: var(--tinta); border-color: var(--tinta); }
+}
+/* Móvil en horizontal (poco alto): vídeo y texto lado a lado, para que la tarjeta quepa
+   en la pantalla sin tener que bajar para leerla */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) and (max-width: 960px) {
+  .panel { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+  .m-izq, .m-der { width: 14cqi; }
+  .m-centro { width: 17cqi; }
 }
 
 /* ---------- Por qué ---------- */
@@ -906,7 +916,7 @@ kbd {
 .cifra-nota .marca svg { width: 16px; height: 16px; }
 .pq-cadena { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 6px; margin: 0; padding: 0; list-style: none; }
 .pq-estados { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 2px; }
-.pq-cadena.pq-estados li { font-size: .6875rem; overflow-wrap: normal; }
+.pq-cadena.pq-estados li { font-size: .75rem; overflow-wrap: normal; }
 .pq-cadena li { display: grid; justify-items: center; gap: 6px; font-size: .75rem; line-height: 1.2; color: var(--lapiz-osc); text-align: center; overflow-wrap: anywhere; }
 /* Los dos estados finales, separados del camino con una raya */
 .pq-final { opacity: .9; }
@@ -920,6 +930,12 @@ kbd {
   .pq-estados { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .pq-estados li:nth-child(6) { border-left: 0; padding-left: 0; }
   .cifra { padding: 16px; }
+  /* Rótulos de los pictogramas legibles en el móvil (13 px; los estados, 12 px para que
+     «Descartada» quepa en su columna) */
+  .cifra { padding-inline: 12px; }
+  .pq-cadena li { font-size: .8125rem; }
+  .pq-estados { gap: 8px 0; }
+  .pq-cadena.pq-estados li { letter-spacing: -.01em; }
 }
 
 /* ---------- Cómo está hecha ---------- */
@@ -1180,6 +1196,15 @@ kbd {
 @media (max-width: 760px) {
   .pie-rejilla { grid-template-columns: 1fr; gap: 26px; }
 }
+/* Con el dedo (también el móvil en horizontal): enlaces del pie y puntos del carrusel más
+   grandes para pulsarlos */
+@media (max-width: 760px), (pointer: coarse) {
+  .pie-nav ul { gap: 0; }
+  .pie-nav a,
+  .pie-creditos a { padding-block: 10px; }
+  .pestanas-lista button { width: 36px; }
+  .pestanas-lista button[aria-current="true"] { width: 48px; }
+}
 
 /* ---------- Aparición al hacer scroll ----------
    El contenido se ve siempre (sin JS, al imprimir o en una captura de página
@@ -1202,6 +1227,7 @@ kbd {
   html { scroll-behavior: auto; }
   .radar-barrido { animation: none; transform: rotate(35deg); }
   .anima-revela .revela.visible { animation: none; }
-  .flecha, .pestanas-lista button, .diapo { transition: none; }
+  .flecha, .pestanas-lista button, .diapo, .js-carrusel .carrusel-pista { transition: none; }
   .pausar, .pausar-carrusel { display: none; }
+  .carrusel-nombre { padding-left: 0; }
 }

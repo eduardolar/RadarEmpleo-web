@@ -20,7 +20,7 @@
   <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios y estadísticas. Con Claude, ofertas nuevas y el CV y la carta de cada una. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
   <link rel="icon" href="img/logo-radarempleo.svg?v=20261118-1" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2?v=20261118-1" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=20261206-1">
+  <link rel="stylesheet" href="css/estilos.css?v=20261206-2">
   <!-- Sin JS: los vídeos no se reproducen y el navegador les pondría sus controles encima;
        en su lugar se ve la imagen del póster (en <noscript>, solo donde se ve sin JS) -->
   <noscript><style>.video-marco video.video, .pausar, .pestanas-barra { display: none; }</style></noscript>
@@ -70,7 +70,7 @@
             <span class="titulo-empleo" aria-hidden="true">EMPLEO</span>
           </p>
           <p class="hero-eslogan"><span aria-hidden="true">// </span>¿La de trabajar te la sabes?</p>
-          <h1 class="hero-titulo" id="titulo-hero">Mi búsqueda de empleo, <span class="lima">en una app</span>: tablero, recordatorios y, con Claude, ofertas nuevas y el CV y la carta para cada una.</h1>
+          <h1 class="hero-titulo" id="titulo-hero">Mi búsqueda de empleo, <span class="lima">en una app</span>. Con Claude, el CV y la carta para cada oferta.</h1>
           <ul class="hero-stack" aria-label="Stack">
             <li>ASP.NET Core 10</li>
             <li>Angular 22</li>
@@ -84,14 +84,13 @@
               Ver el código en GitHub<span class="sr-only"> (se abre en otra pestaña)</span>
             </a>
             <a class="boton boton-borde" href="#pantallas">Verla en 30&nbsp;s <span aria-hidden="true">↓</span></a>
-            <!-- DEMO: cuando esté publicada, cambia este <span> por el enlace y quita «está en camino» de la nota:
+            <!-- DEMO: cuando esté publicada, cambia este <span> por el enlace:
             <a class="boton boton-borde" href="URL-DE-LA-DEMO" target="_blank" rel="noopener">
               Probar la demo <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span>
             </a>
             -->
             <span class="boton boton-pronto">Probar la demo <small>· pronto</small></span>
           </div>
-          <p class="hero-nota">La demo en línea, con datos inventados, está en camino. Mientras, aquí la tienes en vídeo.</p>
         </div>
 
         <!-- Vídeo de la app: el portátil en escritorio y el teléfono en el móvil (solo se ve uno) -->
@@ -105,6 +104,7 @@
             </video>
             <noscript><picture><source media="(max-width: 1023px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="video" src="video/tablero-poster.webp?v=20261118-3" width="1280" height="800" alt="La pantalla Tablero de RadarEmpleo: las candidaturas en columnas por estado."></picture></noscript>
             <button class="video-boton" type="button" data-nombre="del tablero (portada)" hidden><span aria-hidden="true">▶</span></button>
+            <button class="video-completa" type="button" aria-label="Ver el vídeo del tablero en pantalla completa" title="Ver el vídeo del tablero en pantalla completa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
           </div>
           <div class="portatil-base" aria-hidden="true"></div>
         </figure>
@@ -129,7 +129,7 @@
         <header class="cabecera revela">
           <p class="antetitulo">// 01 · Qué hace</p>
           <h2 class="h2" id="titulo-que-hace"><span class="subrayado">Seis pantallas</span> y ni un archivo de texto</h2>
-          <p class="entradilla">Son las que uso cada día. Los vídeos y capturas son de la app de verdad, con datos inventados.</p>
+          <p class="entradilla">Las que uso cada día.</p>
         </header>
       </div>
 
@@ -148,24 +148,23 @@
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
                   <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
-                         style="background-image: url('video/inicio-poster.webp?v=20261118-3')"
+                         data-poster="video/inicio-poster.webp?v=20261118-3"
                          aria-label="Vídeo sin sonido de la pantalla Inicio: un recordatorio vencido se marca como hecho, sale el aviso con «Deshacer» y, al deshacerlo, vuelve a la lista de pendientes. A la derecha, el resumen: 9 candidaturas activas, un 17 % de tasa de respuesta y la semana del 16 al 22 de noviembre.">
                     <source src="video/inicio.mp4?v=20261118-3" type="video/mp4">
                     <source src="video/inicio.webm?v=20261118-3" type="video/webm">
                   </video>
                   <noscript><img class="video" src="video/inicio-poster.webp?v=20261118-3" width="1280" height="800" alt="La pantalla Inicio de RadarEmpleo: los recordatorios de hoy con Hecho y Posponer, y el resumen de la semana."></noscript>
                   <button class="video-boton" type="button" data-nombre="de Inicio" hidden><span aria-hidden="true">▶</span></button>
+                  <button class="video-completa" type="button" aria-label="Ver el vídeo de Inicio en pantalla completa" title="Ver el vídeo de Inicio en pantalla completa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
               </figure>
-              <a class="ampliar ampliar-video" href="video/inicio.mp4?v=20261118-3" target="_blank" rel="noopener">Ver el vídeo en grande<span class="ampliar-nota"> · mejor en horizontal</span> <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
             </div>
             <div class="panel-texto">
               <p class="panel-num">01 / 06</p>
               <h3 class="h3">Lo que toca hoy, lo primero</h3>
-              <p>Al abrirla veo lo vencido y lo de hoy: seguimientos, entrevistas y plazos. Cada recordatorio tiene <strong>Hecho</strong> y <strong>Posponer</strong>, y si me equivoco, <strong>Deshacer</strong> o <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
-              <p>Debajo, los próximos siete días y las enviadas que siguen sin respuesta.</p>
-              <ul class="etiquetas"><li>Recordatorios</li><li>Hecho</li><li>Posponer</li><li>Deshacer</li></ul>
+              <p>Lo vencido, arriba.</p>
+              <ul class="etiquetas"><li>Posponer</li><li>Deshacer</li></ul>
             </div>
           </div>
 
@@ -175,24 +174,22 @@
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
                   <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
-                         style="background-image: url('video/tablero-poster.webp?v=20261118-3')"
+                         data-poster="video/tablero-poster.webp?v=20261118-3"
                          aria-label="Vídeo sin sonido del tablero: la candidatura «Programador/a Angular» se arrastra de la columna Enviada a Entrevista, sale el aviso con «Deshacer» y, en su ficha, se le pone un recordatorio para la entrevista de mañana a las 10:00.">
                     <source src="video/tablero.mp4?v=20261118-3" type="video/mp4">
                     <source src="video/tablero.webm?v=20261118-3" type="video/webm">
                   </video>
                   <noscript><img class="video" src="video/tablero-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Tablero de RadarEmpleo: las candidaturas en columnas por estado."></noscript>
                   <button class="video-boton" type="button" data-nombre="del tablero" hidden><span aria-hidden="true">▶</span></button>
+                  <button class="video-completa" type="button" aria-label="Ver el vídeo del tablero en pantalla completa" title="Ver el vídeo del tablero en pantalla completa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
               </figure>
-              <a class="ampliar ampliar-video" href="video/tablero.mp4?v=20261118-3" target="_blank" rel="noopener">Ver el vídeo en grande<span class="ampliar-nota"> · mejor en horizontal</span> <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
             </div>
             <div class="panel-texto">
               <p class="panel-num">02 / 06</p>
               <h3 class="h3">Cada candidatura en su columna</h3>
-              <p>Detectada, Preparada, Enviada, Entrevista, Oferta, Descartada y Cerrada. Las muevo arrastrando o con el menú ⋮, y las columnas sin uso se pliegan para que quepa todo.</p>
-              <p>¿Moví una sin querer? Tengo 10 minutos para deshacerlo y vuelve tal cual estaba, con sus fechas y sus seguimientos.</p>
-              <ul class="etiquetas"><li>Arrastrar</li><li>Deshacer</li><li>Recordatorios</li></ul>
+              <p>Las muevo arrastrando y tengo 10 minutos para deshacerlo.</p>
             </div>
           </div>
 
@@ -210,11 +207,8 @@
             </figure>
             <div class="panel-texto">
               <p class="panel-num">03 / 06</p>
-              <h3 class="h3">Cómo va la búsqueda, en números</h3>
-              <p>Candidaturas por estado, enviadas por semana, tasa de respuesta, días de media hasta que contestan y por qué me descartan.</p>
-              <p>Cada cifra se lee también como texto, sin depender del color.</p>
-              <ul class="etiquetas"><li>Por estado</li><li>Por semana</li><li>Tasa de respuesta</li><li>Descartes</li></ul>
-              <a class="ampliar" href="img/estadisticas-escritorio.webp?v=20261118-1" target="_blank" rel="noopener">Ver la captura en grande <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
+              <h3 class="h3">La búsqueda, en números</h3>
+              <p>Cuánto tardan en contestar y por qué me descartan.</p>
             </div>
           </div>
 
@@ -224,24 +218,22 @@
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
                   <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
-                         style="background-image: url('video/radar-poster.webp?v=20261118-3')"
+                         data-poster="video/radar-poster.webp?v=20261118-3"
                          aria-label="Vídeo sin sonido de la pantalla Rastreos: a la izquierda, el informe del rastreo del lunes con cuatro ofertas; a la derecha, una pasa al tablero, otra avisa «Puede que ya la tengas» porque la empresa ya tiene una candidatura y otra se descarta con «No me interesa».">
                     <source src="video/radar.mp4?v=20261118-3" type="video/mp4">
                     <source src="video/radar.webm?v=20261118-3" type="video/webm">
                   </video>
                   <noscript><img class="video" src="video/radar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Rastreos de RadarEmpleo: el informe del rastreo con las ofertas de la semana."></noscript>
                   <button class="video-boton" type="button" data-nombre="de Rastreos" hidden><span aria-hidden="true">▶</span></button>
+                  <button class="video-completa" type="button" aria-label="Ver el vídeo de Rastreos en pantalla completa" title="Ver el vídeo de Rastreos en pantalla completa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
               </figure>
-              <a class="ampliar ampliar-video" href="video/radar.mp4?v=20261118-3" target="_blank" rel="noopener">Ver el vídeo en grande<span class="ampliar-nota"> · mejor en horizontal</span> <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
             </div>
             <div class="panel-texto">
               <p class="panel-num">04 / 06</p>
-              <h3 class="h3">Las ofertas de la semana, sin repetir</h3>
-              <p>Cada semana, un rastreo con Claude deja un informe con las ofertas que encajan. También lo lanzo yo cuando quiero, con <strong>Lanzar rastreo</strong>. Paso al tablero las que me interesan y el resto se queda fuera.</p>
-              <p>Si la empresa ya tiene una candidatura, avisa antes de duplicarla: <q>Puede que ya la tengas</q>.</p>
-              <ul class="etiquetas"><li>Informe semanal</li><li>Aviso de duplicadas</li><li>Pasar al tablero</li></ul>
+              <h3 class="h3">Ofertas de la semana, sin repetir</h3>
+              <p>Un rastreo con Claude trae las que encajan y paso al tablero las que me interesan.</p>
             </div>
           </div>
 
@@ -251,24 +243,22 @@
               <figure class="portatil video-marco">
                 <div class="portatil-pantalla">
                   <video class="video" role="img" muted playsinline preload="none" width="1280" height="800"
-                         style="background-image: url('video/importar-poster.webp?v=20261118-3')"
+                         data-poster="video/importar-poster.webp?v=20261118-3"
                          aria-label="Vídeo sin sonido de Importar del registro: la app lee el archivo de candidaturas enviadas, separa 5 nuevas de 3 que ya están en el tablero, se pulsa «Añadir 5 candidaturas» y queda «Todo al día».">
                     <source src="video/importar.webm?v=20261118-3" type="video/webm">
                     <source src="video/importar.mp4?v=20261118-3" type="video/mp4">
                   </video>
                   <noscript><img class="video" src="video/importar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="Importar del registro en RadarEmpleo: las candidaturas nuevas separadas de las que ya están en el tablero."></noscript>
                   <button class="video-boton" type="button" data-nombre="de Importar" hidden><span aria-hidden="true">▶</span></button>
+                  <button class="video-completa" type="button" aria-label="Ver el vídeo de Importar en pantalla completa" title="Ver el vídeo de Importar en pantalla completa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
                 </div>
                 <div class="portatil-base" aria-hidden="true"></div>
               </figure>
-              <a class="ampliar ampliar-video" href="video/importar.mp4?v=20261118-3" target="_blank" rel="noopener">Ver el vídeo en grande<span class="ampliar-nota"> · mejor en horizontal</span> <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
             </div>
             <div class="panel-texto">
               <p class="panel-num">05 / 06</p>
-              <h3 class="h3">El registro de antes, dentro de una vez</h3>
-              <p>Las candidaturas que llevaba en el Markdown no las copié a mano: la app lee la tabla del registro, aparta las que ya tengo y añade el resto de golpe. El archivo no se toca.</p>
-              <p>Si una fecha no está clara, lo dice: <q>La fecha es aproximada</q>. Lo que apunté en frases sueltas lo lee Claude, y no entra nada hasta que pulso <strong>Aplicar</strong>.</p>
-              <ul class="etiquetas"><li>Importar</li><li>Sin duplicadas</li><li>Archivo intacto</li></ul>
+              <h3 class="h3">El registro de antes, dentro</h3>
+              <p>La app lee el Markdown que llevaba y añade de golpe las candidaturas que faltan.</p>
             </div>
           </div>
 
@@ -281,13 +271,14 @@
               </figure>
               <figure class="movil m-centro video-marco">
                 <video class="video video-movil" role="img" muted playsinline preload="none" width="720" height="1558"
-                       style="background-image: url('video/movil-poster.webp?v=20261118-3')"
+                       data-poster="video/movil-poster.webp?v=20261118-3"
                        aria-label="Vídeo sin sonido de la app en el móvil: la ficha de una candidatura enviada, con su sello, el CV, los recordatorios y el historial con notas; al final cambia a modo oscuro.">
                   <source src="video/movil.webm?v=20261118-3" type="video/webm">
                   <source src="video/movil.mp4?v=20261118-3" type="video/mp4">
                 </video>
                 <noscript><img class="video video-movil" src="video/movil-poster.webp?v=20261118-3" width="720" height="1558" loading="lazy" alt="RadarEmpleo en el móvil: la ficha de una candidatura enviada, con su sello."></noscript>
                 <button class="video-boton" type="button" data-nombre="del móvil" hidden><span aria-hidden="true">▶</span></button>
+                <button class="video-completa" type="button" aria-label="Ver el vídeo del móvil en pantalla completa" title="Ver el vídeo del móvil en pantalla completa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
               </figure>
               <figure class="movil m-der">
                 <img src="img/movil-estadisticas.webp?v=20261118-1" width="620" height="1377" loading="lazy" decoding="async"
@@ -296,11 +287,8 @@
             </div>
             <div class="panel-texto">
               <p class="panel-num">06 / 06</p>
-              <h3 class="h3">Y en el móvil, igual de cómoda</h3>
-              <p>Menú abajo, zonas de toque de 48&nbsp;px y textos sin jerga, en claro y en oscuro.</p>
-              <p>La ficha de cada candidatura lleva su sello, el historial de estados, las notas y, cuando la envío, el CV y la carta que mandé, que se abren dentro de la propia ficha.</p>
-              <ul class="etiquetas"><li>Ficha con historial</li><li>CV enviado</li><li>Claro y oscuro</li></ul>
-              <a class="ampliar" href="video/movil.mp4?v=20261118-3" target="_blank" rel="noopener">Ver el vídeo en grande <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
+              <h3 class="h3">También en el móvil</h3>
+              <p>Menú abajo, en claro y en oscuro.</p>
             </div>
           </div>
         </div>
@@ -329,7 +317,7 @@
           <header class="cabecera revela">
             <p class="antetitulo">// Con Claude</p>
             <h2 class="h2" id="titulo-con-claude">Claude propone, <span class="subrayado">decido yo</span></h2>
-            <p class="entradilla">La app lanza Claude Code en mi PC para unas tareas fijas. Los clics que cuentan son míos.</p>
+            <p class="entradilla">La app lanza Claude Code en mi PC para unas tareas fijas.</p>
           </header>
 
           <ul class="claude-leyenda revela" aria-label="Leyenda">
@@ -386,11 +374,9 @@
           </div>
 
           <ul class="claude-matices revela" aria-label="Límites">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M3 3l18 18"/></svg>Sin chat: tareas fijas</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/><path d="M4 20h16"/></svg>Con mi suscripción y un tope al día</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21H6V3h8l4 4v5"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M15.5 16v-2a2 2 0 0 1 4 0v2"/></svg>El CV original no se toca</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>El correo, de momento, solo va a mi cuenta</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>«Ya lo he corregido» saca el PDF nuevo</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>El correo, de momento, solo a mi cuenta</li>
           </ul>
         </section>
       </div>
@@ -402,8 +388,8 @@
         <div class="por-que-texto revela">
           <p class="antetitulo">// 02 · Por qué la hice</p>
           <h2 class="h2" id="titulo-por-que">Más de 30 candidaturas en un <span class="txt">.txt</span></h2>
-          <p>Así llevaba la búsqueda: un archivo de texto (un Markdown) con la empresa, el puesto y la fecha. Pasadas las treinta ya no sabía a quién escribir esa semana ni qué CV había mandado a cada sitio.</p>
-          <p>Así que me hice una app para ordenarlo. De paso es mi portfolio, con el stack que piden las ofertas a las que me presento. La uso yo: los fallos los sufro el primero.</p>
+          <p>Así llevaba la búsqueda. Pasadas las treinta, ya no sabía qué CV había mandado a cada sitio.</p>
+          <p>Así que me hice una app. De paso, es mi portfolio, con el stack que piden las ofertas.</p>
         </div>
         <div class="pq-lado">
           <div class="pq-antes revela">
@@ -429,7 +415,6 @@
                 <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="relleno" d="M6 3h20v26H6z"/><path d="M10 10h12M10 15h8"/><circle class="acento" cx="22" cy="23" r="7"/><path d="m19 23 2 2 4-4"/></svg>Revisar</li>
                 <li><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="relleno" cx="14" cy="11" r="6"/><path class="relleno" d="M3 29c0-6 5-10 11-10s11 4 11 10z"/><circle class="acento" cx="25" cy="8" r="5"/><path d="M25 5.5v5M22.5 8h5"/></svg>Mejorar perfil</li>
               </ol>
-              <p class="cifra-nota"><span class="marca marca-yo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7v12l3.2-3 2.4 5 2.4-1.1-2.4-5H18z"/><path class="marca-clic" d="M8 2v2M3.5 4l1.5 1.5M12.5 4 11 5.5"/></svg></span>y ninguna se aplica sin mi OK</p>
             </li>
             <li class="cifra revela">
               <p class="cifra-cabeza"><span class="cifra-num" data-cuenta="7">7</span> <span class="cifra-nombre">estados por candidatura</span></p>
@@ -442,7 +427,6 @@
                 <li class="pq-final"><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="relleno" cx="16" cy="16" r="12"/><path d="m11 11 10 10m0-10L11 21"/></svg>Descartada</li>
                 <li class="pq-final"><svg class="pq-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="relleno" d="M5 12h22v17H5z"/><path d="M5 12 9 4h14l4 8M12 18h8"/></svg>Cerrada</li>
               </ol>
-              <p class="cifra-nota">Cinco en orden y dos finales, desde cualquiera</p>
             </li>
           </ul>
         </div>
@@ -455,7 +439,7 @@
         <header class="cabecera revela">
           <p class="antetitulo">// 03 · Cómo está hecha</p>
           <h2 class="h2" id="titulo-como"><span class="subrayado">Por dentro</span></h2>
-          <p class="entradilla">Una API en .NET y un front en Angular, cada uno con sus tests. GitHub Actions los pasa en cada push a <code>main</code>.</p>
+          <p class="entradilla">Una API en .NET y un front en Angular.</p>
         </header>
 
         <div class="como">
@@ -543,7 +527,7 @@
       <div class="radar radar-peque" aria-hidden="true"><div class="radar-barrido"></div></div>
       <div class="contenedor hablamos-contenido revela">
         <h2 class="hablamos-titulo" id="titulo-hablamos"><span class="lima">¿</span>Hablamos<span class="lima">?</span></h2>
-        <p class="hablamos-texto">Busco trabajo como desarrollador junior de .NET y Angular. El código de RadarEmpleo está en GitHub, y yo, en LinkedIn.</p>
+        <p class="hablamos-texto">Busco trabajo como desarrollador junior de .NET y Angular.</p>
         <div class="hero-botones">
           <a class="boton boton-lima" href="https://github.com/eduardolar/RadarEmpleo" target="_blank" rel="noopener">
             <svg class="icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
@@ -586,12 +570,12 @@
     </div>
     <div class="contenedor pie-notas">
       <p>Vídeos y capturas con datos de ejemplo: las empresas y las ofertas son inventadas.</p>
-      <p>Web de presentación del proyecto · Actualizado: <time datetime="2026-12">dic 2026</time></p>
-      <p>Esta web cuenta visitas de forma anónima con GoatCounter, sin cookies.</p>
+      <p>Actualizado: <time datetime="2026-12">dic 2026</time></p>
+      <p>Visitas anónimas con GoatCounter, sin cookies.</p>
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261206-1" defer></script>
-  <script data-goatcounter="https://edulara.goatcounter.com/count" async src="js/count.js?v=20261206-1"></script>
+  <script src="js/main.js?v=20261206-2" defer></script>
+  <script data-goatcounter="https://edulara.goatcounter.com/count" async src="js/count.js?v=20261206-2"></script>
 </body>
 </html>
