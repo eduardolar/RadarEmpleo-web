@@ -459,7 +459,8 @@ main:focus { outline: none; }
 
 /* ---------- Vídeos de la app ----------
    El póster va de fondo del propio <video> y no en «poster»: así solo se descarga el
-   de los vídeos que se ven (el de un panel oculto o el del otro marco del hero, no).
+   de los vídeos que se ven (el de un panel oculto o el del otro marco del hero, no). En el
+   carrusel, main.js lo pone (data-poster) cuando se acerca, solo en la actual y sus vecinas.
    width/height en el HTML y aspect-ratio aquí: el hueco está reservado desde el principio. */
 .video {
   display: block;

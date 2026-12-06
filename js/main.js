@@ -350,6 +350,35 @@
     visto: false, // al menos la mitad dentro de la ventana
     eleccion: '', // «ver» o «parar» si la persona lo ha elegido para ese vídeo
   }));
+  // Pósteres del carrusel (data-poster): no se piden al cargar la página, sino cuando el
+  // carrusel se acerca a la vista, y solo los de la pantalla actual y sus dos vecinas
+  let carruselCerca = false;
+  const ponerPoster = (o) => {
+    const p = o.v.dataset.poster;
+    if (!p) return;
+    o.v.style.backgroundImage = `url('${p}')`;
+    o.v.removeAttribute('data-poster');
+  };
+  const posteresCerca = () => {
+    if (!carruselCerca) return;
+    videos.forEach((o) => {
+      if (!o.diapo) return;
+      const dist = Math.abs(diapos.indexOf(o.diapo) - actual);
+      if (Math.min(dist, total - dist) <= 1) ponerPoster(o);
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const obsCerca = new IntersectionObserver((entradas) => {
+      if (!entradas.some((en) => en.isIntersecting)) return;
+      obsCerca.disconnect();
+      carruselCerca = true;
+      posteresCerca();
+    }, { rootMargin: '100% 0px' });
+    obsCerca.observe(pista);
+  } else {
+    videos.forEach(ponerPoster);
+  }
+
   const arrancaSolo = () => !movReducido.matches && !ahorroDatos && !raiz.classList.contains('pausado');
   // ¿Debe reproducirse cuando esté a la vista?
   const encendido = (o) => o.eleccion === 'ver' || (o.eleccion === '' && arrancaSolo());
@@ -414,6 +443,7 @@
     actual = n;
     diapos.forEach((d, j) => d.classList.toggle('actual', j === n));
     ajustarAltura();
+    posteresCerca();
     botonesPantalla.forEach((b, j) => {
       if (j === n) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
