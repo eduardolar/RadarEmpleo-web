@@ -15,9 +15,10 @@ y abrir http://127.0.0.1:8090/
 
 ## Estructura
 
-- `index.html`: la página.
+- `index.html`: la página, un mosaico de tarjetas (bento). El texto completo de cada tarjeta va
+  en su `.detalle`: con JS se abre en el visor y sin JS se lee en la propia tarjeta.
 - `css/estilos.css`: estilos (identidad de `docs/DISENO.md` de la app).
-- `js/main.js`: menú, parallax del hero, apariciones al hacer scroll, cifras, pestañas y vídeos.
+- `js/main.js`: el visor (flechas, deslizar, Esc y «atrás») y los vídeos del mosaico.
 - `video/`: los vídeos en bucle de la app (`inicio`, `tablero`, `radar`, `importar` y `movil`),
   cada uno en WebM y MP4 y con su póster en WebP.
 - `img/`: las capturas que quedan (Estadísticas y dos del móvil, en WebP), el logo y la imagen
@@ -34,27 +35,25 @@ Están grabados con la app real funcionando en local, sobre una base de datos te
 inventados: las empresas, las ofertas, las fechas y los documentos son de ejemplo. No llevan audio.
 Los de escritorio miden 1280×800 y el del móvil, 720×1558.
 
-En la página no llevan `autoplay` ni `poster`: `main.js` reproduce cada vídeo solo mientras se ve
-al menos la mitad (y solo el de la pestaña activa) y lo pausa al salir de la pantalla; con «reducir
-movimiento» o el ahorro de datos no arranca ninguno solo. El póster va como fondo del propio
-`<video>` para que solo se descargue el de los vídeos que se ven; sin JS, un `<noscript>` pone la
-imagen del póster en su lugar. En el hero del móvil no hay vídeo: es la imagen fija del teléfono
-(el vídeo vertical está en la pestaña Móvil).
+En la página no llevan `autoplay`: `main.js` reproduce cada vídeo del mosaico solo mientras se ve y
+lo pausa al salir de la pantalla; con «reducir movimiento» o el ahorro de datos no arranca ninguno
+solo. Fuera de la portada, el póster va en `data-poster` y `main.js` lo pone al acercarse; sin JS,
+un `<noscript>` pone la imagen del póster en su lugar.
 
 En Inicio, Tablero y Rastreos el MP4 va primero porque pesa menos que su WebM; en Importar y Móvil,
 al revés. Los `.gif` de la grabación no se publican.
 
 Los estilos, el script, las imágenes, los vídeos y las fuentes se enlazan con `?v=AAAAMMDD-N`: al
 cambiarlos, sube la versión en `index.html` (y en las `url()` de las fuentes de `css/estilos.css`)
-para que nadie vea la copia vieja de la caché. Los pósters de los vídeos van en el `style` de cada
-`<video>`, también con su `?v=`.
+para que nadie vea la copia vieja de la caché. Los pósters de los vídeos van en `poster` o
+`data-poster`, también con su `?v=`.
 
 ## La demo
 
-Mientras la demo en línea no esté publicada, el hero enseña un botón «Probar la demo · pronto» que no
+Mientras la demo en línea no esté publicada, la portada enseña un botón «Probar la demo · pronto» que no
 se puede pulsar (`<span class="boton boton-pronto">` en `index.html`). Justo encima hay un comentario
 `DEMO:` con el enlace ya escrito: basta con poner la URL en lugar de `URL-DE-LA-DEMO`, cambiar el
-`<span>` por ese enlace y quitar «está en camino» de la nota de debajo.
+`<span>` por ese enlace.
 
 ## Visitas
 
