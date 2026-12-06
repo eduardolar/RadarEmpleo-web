@@ -884,18 +884,18 @@ kbd {
 .pq-ico-grande { width: 60px; stroke-width: 3.5; }
 .pq-antes { display: flex; align-items: center; justify-content: center; gap: 22px; }
 .pq-pieza { margin: 0; display: grid; justify-items: center; gap: 8px; font: 700 .875rem/1.3 var(--mono); color: var(--papel); text-align: center; }
-.pq-codigo { padding: 2px 7px; color: var(--tinta); background: var(--lima); border-radius: 3px; }
-.pq-flecha { width: 44px; fill: none; stroke: var(--lima); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.pq-codigo { padding: 2px 8px; color: var(--tinta); background: var(--lima); border-radius: 999px; }
+.pq-flecha { width: 44px; fill: none; stroke: var(--lima); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
 .cifras { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
 .cifra {
   display: grid;
-  gap: 14px;
-  padding: 18px 20px;
-  background: var(--tinta);
-  border: 2px solid var(--lapiz-osc);
-  border-radius: 4px;
-  box-shadow: 6px 6px 0 var(--sombra-osc);
+  gap: 16px;
+  padding: 20px 22px;
+  background: rgba(17, 24, 39, .6);
+  border: 1px solid var(--linea-osc);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave-osc);
 }
 .cifra-cabeza { display: flex; align-items: baseline; gap: 12px; margin: 0; }
 .cifra-num {
@@ -904,7 +904,7 @@ kbd {
   letter-spacing: -.04em;
   font-variant-numeric: tabular-nums;
 }
-.cifra-nombre { font: 700 1rem/1.3 var(--texto); letter-spacing: .06em; text-transform: uppercase; color: var(--papel); }
+.cifra-nombre { font: 800 1.125rem/1.3 var(--display); color: var(--papel); }
 .cifra-nota { display: flex; align-items: center; gap: 10px; margin: 0; font-size: .95rem; color: var(--lapiz-osc); }
 .cifra-nota .marca { width: 26px; height: 26px; }
 .cifra-nota .marca svg { width: 16px; height: 16px; }
@@ -914,7 +914,7 @@ kbd {
 .pq-cadena li { display: grid; justify-items: center; gap: 6px; font-size: .75rem; line-height: 1.2; color: var(--lapiz-osc); text-align: center; overflow-wrap: anywhere; }
 /* Los dos estados finales, separados del camino con una raya */
 .pq-final { opacity: .9; }
-.pq-estados li:nth-child(6) { border-left: 2px dashed var(--sombra-osc); padding-left: 6px; }
+.pq-estados li:nth-child(6) { border-left: 1px dashed var(--sombra-osc); padding-left: 6px; }
 
 @media (max-width: 960px) {
   .por-que { grid-template-columns: 1fr; }
