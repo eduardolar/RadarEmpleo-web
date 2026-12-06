@@ -20,8 +20,8 @@
   <meta property="og:description" content="¿La de trabajar te la sabes? La app con la que llevo mi búsqueda de empleo: tablero, recordatorios y estadísticas. Con Claude, ofertas nuevas y el CV y la carta de cada una. .NET 10 + Angular 22, con tests en xUnit y Vitest.">
   <link rel="icon" href="img/logo-radarempleo.svg?v=20261118-1" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2?v=20261118-1" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=20261206-4">
-  <!-- Con JS, el detalle de cada tarjeta se ve en el visor; sin JS, debajo de la tarjeta -->
+  <link rel="stylesheet" href="css/estilos.css?v=20261206-5">
+  <!-- Con JS, el vídeo o la captura de una tarjeta se amplía en el visor; sin JS, su texto va debajo -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Sin JS los vídeos no se reproducen: en su lugar, la imagen del póster -->
   <noscript><style>.media video, .telefono video { display: none; }</style></noscript>
@@ -29,8 +29,9 @@
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- Toda la página es un mosaico. Cada tarjeta con .abrir se amplía en el visor (js/main.js);
-       su texto completo va en .detalle, que sin JS se ve dentro de la propia tarjeta. -->
+  <!-- Toda la página es un mosaico y cada tarjeta enseña todo su texto. En las de vídeo o captura,
+       .abrir es un botón transparente encima de la pantalla que la amplía en el visor (js/main.js)
+       con su .detalle; sin JS, el texto del .detalle se ve dentro de la propia tarjeta. -->
   <main id="contenido" class="mosaico" tabindex="-1">
 
     <!-- Portada -->
@@ -62,7 +63,7 @@
     <!-- Tablero -->
     <article class="tesela t-video t-tab" style="--i:1">
       <div class="media">
-        <video muted loop playsinline preload="metadata" width="1280" height="800" poster="video/tablero-poster.webp?v=20261118-3" aria-hidden="true">
+        <video muted playsinline preload="metadata" width="1280" height="800" poster="video/tablero-poster.webp?v=20261118-3" aria-hidden="true">
           <source src="video/tablero.mp4?v=20261118-3" type="video/mp4"><source src="video/tablero.webm?v=20261118-3" type="video/webm">
         </video>
         <noscript><img src="video/tablero-poster.webp?v=20261118-3" width="1280" height="800" alt="La pantalla Tablero de RadarEmpleo: las candidaturas en columnas por estado."></noscript>
@@ -70,9 +71,9 @@
       <div class="pie">
         <p class="num">02 / 06 · Tablero</p>
         <h2>Cada candidatura en su columna</h2>
-        <p class="solo-grande">Las muevo arrastrando y tengo 10 minutos para deshacerlo.</p>
+        <p class="frase">Las muevo arrastrando y tengo 10 minutos para deshacerlo.</p>
       </div>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Cada candidatura en su columna" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
+      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Cada candidatura en su columna" hidden></button>
       <div class="detalle">
         <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" poster="video/tablero-poster.webp?v=20261118-3"
           aria-label="Vídeo sin sonido del tablero: la candidatura «Programador/a Angular» se arrastra de la columna Enviada a Entrevista, sale el aviso con «Deshacer» y, en su ficha, se le pone un recordatorio para la entrevista de mañana a las 10:00.">
@@ -90,25 +91,7 @@
       <p class="etiqueta">Por qué</p>
       <p class="cifra">+30</p>
       <h2 class="cifra-texto">candidaturas en un .txt</h2>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Por qué la hice" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico" aria-hidden="true">
-          <div class="antes-despues">
-            <div class="nota-txt">
-              <p class="nota-cabeza">candidaturas.txt</p>
-              <p>Lumen Tech · ¿qué CV?</p><p>Brisa Software · enviada…</p><p>Nube Imaginaria · ¿?</p><p>…</p><p class="nota-mas">+30</p>
-            </div>
-            <span class="flecha">→</span>
-            <div class="nota-app"><img src="img/logo-radarempleo.svg?v=20261118-1" width="72" height="72" alt="" loading="lazy"><span>RadarEmpleo</span></div>
-          </div>
-        </div>
-        <div class="v-texto">
-          <p class="num">Por qué la hice</p>
-          <h2>Más de 30 candidaturas en un .txt</h2>
-          <p>Así llevaba la búsqueda. Pasadas las treinta, ya no sabía qué CV había mandado a cada sitio.</p>
-          <p>Así que me hice una app. De paso, es mi portfolio, con el stack que piden las ofertas.</p>
-        </div>
-      </div>
+      <p class="frase">Ya no sabía qué CV había mandado a cada sitio, así que me hice una app.</p>
     </article>
 
     <!-- 6 tareas con Claude -->
@@ -116,20 +99,7 @@
       <p class="etiqueta">Con Claude</p>
       <p class="cifra">6</p>
       <h2 class="cifra-texto">tareas con Claude</h2>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: 6 tareas con Claude" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico">
-          <ol class="lista-fichas">
-            <li><span>01</span>Encaje</li><li><span>02</span>Importar registro</li><li><span>03</span>Rastreo</li>
-            <li><span>04</span>Redactar</li><li><span>05</span>Revisar</li><li><span>06</span>Mejorar perfil</li>
-          </ol>
-        </div>
-        <div class="v-texto">
-          <p class="num">Con Claude</p>
-          <h2>6 tareas con Claude</h2>
-          <p>La app lanza Claude Code en mi PC para unas tareas fijas. Todas a la vista: hecha, en curso o no ha salido, con Cancelar o Reintentar.</p>
-        </div>
-      </div>
+      <p class="frase">Encaje, importar, rastreo, redactar, revisar y mejorar el perfil.</p>
     </article>
 
     <!-- Con Claude -->
@@ -139,6 +109,7 @@
         <p class="leyenda" aria-hidden="true"><span class="quien q-claude">Claude</span><span class="quien q-yo">Yo</span></p>
       </div>
       <h2>Claude propone, decido yo</h2>
+      <p class="frase">Con mi suscripción, un tope al día y el CV original sin tocar.</p>
       <ol class="flujo">
         <li><b>La oferta</b><span class="quien q-claude">Claude</span></li>
         <li><b>¿Encaja?</b><span class="quien q-claude">Claude</span></li>
@@ -146,61 +117,16 @@
         <li><b>Vista previa</b><span class="quien q-yo">Yo</span></li>
         <li><b>Enviar</b><span class="quien q-yo">Yo</span></li>
       </ol>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Claude propone, decido yo" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico v-claro">
-          <ol class="flujo-grande">
-            <li><span class="quien q-claude">Claude</span><b>La oferta</b> Claude la descarga.</li>
-            <li><span class="quien q-claude">Claude</span><span class="quien q-yo">Yo</span><b>¿Encaja con mi perfil?</b> Claude la compara y yo la acepto o la descarto.</li>
-            <li><span class="quien q-claude">Claude ×2</span><b>CV y carta, revisados</b> Un Claude los adapta a la oferta y otro los revisa.</li>
-            <li><span class="quien q-yo">Yo</span><b>Vista previa</b> Veo el correo con el CV y la carta antes de enviarlo.</li>
-            <li><span class="quien q-yo">Yo</span><b>Enviar correo</b> Solo sale cuando pulso el botón.</li>
-          </ol>
-        </div>
-        <div class="v-texto">
-          <p class="num">Con Claude</p>
-          <h2>Claude propone, decido yo</h2>
-          <p>La app lanza Claude Code en mi PC para unas tareas fijas.</p>
-          <h3>Y además</h3>
-          <ul class="puntos">
-            <li><b>Rastreo:</b> Claude busca ofertas nuevas que encajen.</li>
-            <li><b>Perfil:</b> propone mejoras y acepto una a una.</li>
-            <li><b>Agentes:</b> Cancelar o Reintentar cualquier tarea.</li>
-          </ul>
-          <ul class="sellos">
-            <li>Con mi suscripción y un tope al día</li>
-            <li>El CV original no se toca</li>
-            <li>El correo, de momento, solo a mi cuenta</li>
-          </ul>
-        </div>
-      </div>
     </article>
 
     <!-- Stack -->
     <article class="tesela t-stack" style="--i:5">
       <p class="etiqueta">Stack</p>
+      <p class="frase">El stack que piden las ofertas.</p>
       <ul class="chips">
         <li class="chip-fuerte">.NET 10</li><li class="chip-fuerte">Angular 22</li><li>EF Core</li><li>SQLite</li>
         <li>Tailwind 4</li><li>xUnit</li><li>Vitest</li><li>GitHub Actions</li>
       </ul>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: el stack" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico">
-          <dl class="capas">
-            <div><dt>API</dt><dd>ASP.NET Core Web API (.NET 10) · ProblemDetails · OpenAPI</dd></div>
-            <div><dt>Datos</dt><dd>Entity Framework Core + SQLite, con migraciones</dd></div>
-            <div><dt>Front</dt><dd>Angular 22 (standalone, signals, zoneless) · Tailwind 4 · Angular Material</dd></div>
-            <div><dt>Tests</dt><dd>xUnit en .NET · Vitest en Angular</dd></div>
-            <div><dt>CI</dt><dd>GitHub Actions compila y pasa los tests en cada push a main</dd></div>
-          </dl>
-        </div>
-        <div class="v-texto">
-          <p class="num">Stack</p>
-          <h2>Una API en .NET y un front en Angular</h2>
-          <p>El stack que piden las ofertas.</p>
-          <a class="boton boton-contorno" href="https://github.com/eduardolar/RadarEmpleo/actions" target="_blank" rel="noopener">Ver el CI <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
-        </div>
-      </div>
     </article>
 
     <!-- GitHub -->
@@ -214,13 +140,17 @@
     <!-- Inicio -->
     <article class="tesela t-video t-ini" style="--i:7">
       <div class="media">
-        <video muted loop playsinline preload="none" width="1280" height="800" data-poster="video/inicio-poster.webp?v=20261118-3" aria-hidden="true">
+        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/inicio-poster.webp?v=20261118-3" aria-hidden="true">
           <source src="video/inicio.mp4?v=20261118-3" type="video/mp4"><source src="video/inicio.webm?v=20261118-3" type="video/webm">
         </video>
         <noscript><img src="video/inicio-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Inicio de RadarEmpleo: los recordatorios de hoy con Hecho y Posponer, y el resumen de la semana."></noscript>
       </div>
-      <div class="pie"><p class="num">01 / 06 · Inicio</p><h2>Lo que toca hoy, lo primero</h2></div>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Lo que toca hoy, lo primero" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
+      <div class="pie">
+        <p class="num">01 / 06 · Inicio</p>
+        <h2>Lo que toca hoy, lo primero</h2>
+        <p class="frase">Lo vencido, arriba. Con Posponer y Deshacer.</p>
+      </div>
+      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Lo que toca hoy, lo primero" hidden></button>
       <div class="detalle">
         <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" poster="video/inicio-poster.webp?v=20261118-3"
           aria-label="Vídeo sin sonido de la pantalla Inicio: un recordatorio vencido se marca como hecho, sale el aviso con «Deshacer» y, al deshacerlo, vuelve a la lista de pendientes. A la derecha, el resumen: 9 candidaturas activas, un 17 % de tasa de respuesta y la semana del 16 al 22 de noviembre.">
@@ -228,7 +158,7 @@
         <div class="v-texto">
           <p class="num">01 / 06 · Inicio</p>
           <h2>Lo que toca hoy, lo primero</h2>
-          <p>Lo vencido, arriba. Con Posponer y Deshacer.</p>
+          <p class="repite">Lo vencido, arriba. Con Posponer y Deshacer.</p>
         </div>
       </div>
     </article>
@@ -236,13 +166,17 @@
     <!-- Rastreos -->
     <article class="tesela t-video t-radar" style="--i:8">
       <div class="media">
-        <video muted loop playsinline preload="none" width="1280" height="800" data-poster="video/radar-poster.webp?v=20261118-3" aria-hidden="true">
+        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/radar-poster.webp?v=20261118-3" aria-hidden="true">
           <source src="video/radar.mp4?v=20261118-3" type="video/mp4"><source src="video/radar.webm?v=20261118-3" type="video/webm">
         </video>
         <noscript><img src="video/radar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="La pantalla Rastreos de RadarEmpleo: el informe del rastreo con las ofertas de la semana."></noscript>
       </div>
-      <div class="pie"><p class="num">04 / 06 · Rastreos</p><h2>Ofertas de la semana, sin repetir</h2></div>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Ofertas de la semana, sin repetir" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
+      <div class="pie">
+        <p class="num">04 / 06 · Rastreos</p>
+        <h2>Ofertas de la semana, sin repetir</h2>
+        <p class="frase">Un rastreo con Claude trae las que encajan y paso al tablero las que me interesan.</p>
+      </div>
+      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Ofertas de la semana, sin repetir" hidden></button>
       <div class="detalle">
         <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" poster="video/radar-poster.webp?v=20261118-3"
           aria-label="Vídeo sin sonido de la pantalla Rastreos: a la izquierda, el informe del rastreo del lunes con cuatro ofertas; a la derecha, una pasa al tablero, otra avisa «Puede que ya la tengas» porque la empresa ya tiene una candidatura y otra se descarta con «No me interesa».">
@@ -250,23 +184,27 @@
         <div class="v-texto">
           <p class="num">04 / 06 · Rastreos con Claude</p>
           <h2>Ofertas de la semana, sin repetir</h2>
-          <p>Un rastreo con Claude trae las que encajan y paso al tablero las que me interesan.</p>
+          <p class="repite">Un rastreo con Claude trae las que encajan y paso al tablero las que me interesan.</p>
         </div>
       </div>
     </article>
 
     <!-- Móvil -->
     <article class="tesela t-movil" style="--i:9">
-      <div class="pie"><p class="num">06 / 06 · Móvil</p><h2>También en el móvil</h2></div>
+      <div class="pie">
+        <p class="num">06 / 06 · Móvil</p>
+        <h2>También en el móvil</h2>
+        <p class="frase">Menú abajo, en claro y en oscuro.</p>
+      </div>
       <div class="telefono">
-        <img class="atras atras-izq" src="img/movil-inicio.webp?v=20261118-1" width="620" height="1377" loading="lazy" decoding="async" alt="">
-        <img class="atras atras-der" src="img/movil-estadisticas.webp?v=20261118-1" width="620" height="1377" loading="lazy" decoding="async" alt="">
-        <video muted loop playsinline preload="none" width="720" height="1558" data-poster="video/movil-poster.webp?v=20261118-3" aria-hidden="true">
+        <img class="tel tel-ini" src="img/movil-inicio.webp?v=20261118-1" width="620" height="1377" loading="lazy" decoding="async" alt="Inicio en el móvil, en modo oscuro: los recordatorios de hoy con Hecho y Posponer.">
+        <video class="tel tel-video" muted playsinline preload="none" width="720" height="1558" data-poster="video/movil-poster.webp?v=20261118-3" aria-hidden="true">
           <source src="video/movil.webm?v=20261118-3" type="video/webm"><source src="video/movil.mp4?v=20261118-3" type="video/mp4">
         </video>
-        <noscript><img class="frente" src="video/movil-poster.webp?v=20261118-3" width="720" height="1558" loading="lazy" alt="RadarEmpleo en el móvil: la ficha de una candidatura enviada, con su sello."></noscript>
+        <noscript><img class="tel tel-video" src="video/movil-poster.webp?v=20261118-3" width="720" height="1558" loading="lazy" alt="RadarEmpleo en el móvil: la ficha de una candidatura enviada, con su sello."></noscript>
+        <img class="tel tel-est" src="img/movil-estadisticas.webp?v=20261118-1" width="620" height="1377" loading="lazy" decoding="async" alt="Estadísticas en el móvil, en modo oscuro: candidaturas por estado y enviadas por semana.">
       </div>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: También en el móvil" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
+      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: También en el móvil" hidden></button>
       <div class="detalle">
         <div class="v-media v-moviles">
           <img src="img/movil-inicio.webp?v=20261118-1" width="620" height="1377" loading="lazy" decoding="async" alt="Inicio en el móvil, en modo oscuro: el botón «Nuevo recordatorio», los filtros por tipo y los recordatorios de hoy con Hecho y Posponer.">
@@ -278,7 +216,7 @@
         <div class="v-texto">
           <p class="num">06 / 06 · Móvil</p>
           <h2>También en el móvil</h2>
-          <p>Menú abajo, en claro y en oscuro.</p>
+          <p class="repite">Menú abajo, en claro y en oscuro.</p>
         </div>
       </div>
     </article>
@@ -292,33 +230,24 @@
         <li class="s-det">Detectada</li><li class="s-pre">Preparada</li><li class="s-env">Enviada</li><li class="s-ent">Entrevista</li>
         <li class="s-ofe">Oferta</li><li class="s-des">Descartada</li><li class="s-cer">Cerrada</li>
       </ol>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: 7 estados por candidatura" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico">
-          <ol class="estados estados-grande">
-            <li class="s-det">Detectada</li><li class="s-pre">Preparada</li><li class="s-env">Enviada</li><li class="s-ent">Entrevista</li>
-            <li class="s-ofe">Oferta</li><li class="s-des">Descartada</li><li class="s-cer">Cerrada</li>
-          </ol>
-        </div>
-        <div class="v-texto">
-          <p class="num">Candidaturas</p>
-          <h2>7 estados por candidatura</h2>
-        </div>
-      </div>
     </article>
 
     <!-- Estadísticas -->
     <article class="tesela t-video t-estad" style="--i:11">
       <div class="media"><img src="img/estadisticas-escritorio.webp?v=20261118-1" width="1600" height="1244" loading="lazy" decoding="async" alt="La pantalla Estadísticas de RadarEmpleo: candidaturas por estado y enviadas por semana."></div>
-      <div class="pie"><p class="num">03 / 06 · Estadísticas</p><h2>La búsqueda, en números</h2></div>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: La búsqueda, en números" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
+      <div class="pie">
+        <p class="num">03 / 06 · Estadísticas</p>
+        <h2>La búsqueda, en números</h2>
+        <p class="frase">Cuánto tardan en contestar y por qué me descartan.</p>
+      </div>
+      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: La búsqueda, en números" hidden></button>
       <div class="detalle">
         <div class="v-media"><img src="img/estadisticas-escritorio.webp?v=20261118-1" width="1600" height="1244" loading="lazy" decoding="async"
           alt="Pantalla Estadísticas en modo oscuro: barras con las 16 candidaturas por estado y las enviadas por semana durante ocho semanas, con la cifra al lado de cada barra. En el ordenador caben también la tasa de respuesta (3 de 9, un 33 %, con 7 días de media hasta la respuesta) y los motivos de descarte, experiencia e inglés."></div>
         <div class="v-texto">
           <p class="num">03 / 06 · Estadísticas</p>
           <h2>La búsqueda, en números</h2>
-          <p>Cuánto tardan en contestar y por qué me descartan.</p>
+          <p class="repite">Cuánto tardan en contestar y por qué me descartan.</p>
         </div>
       </div>
     </article>
@@ -326,13 +255,17 @@
     <!-- Importar -->
     <article class="tesela t-video t-imp" style="--i:12">
       <div class="media">
-        <video muted loop playsinline preload="none" width="1280" height="800" data-poster="video/importar-poster.webp?v=20261118-3" aria-hidden="true">
+        <video muted playsinline preload="none" width="1280" height="800" data-poster="video/importar-poster.webp?v=20261118-3" aria-hidden="true">
           <source src="video/importar.webm?v=20261118-3" type="video/webm"><source src="video/importar.mp4?v=20261118-3" type="video/mp4">
         </video>
         <noscript><img src="video/importar-poster.webp?v=20261118-3" width="1280" height="800" loading="lazy" alt="Importar del registro en RadarEmpleo: las candidaturas nuevas separadas de las que ya están en el tablero."></noscript>
       </div>
-      <div class="pie"><p class="num">05 / 06 · Importar</p><h2>El registro de antes, dentro</h2></div>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: El registro de antes, dentro" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
+      <div class="pie">
+        <p class="num">05 / 06 · Importar</p>
+        <h2>El registro de antes, dentro</h2>
+        <p class="frase">La app lee el Markdown que llevaba y añade de golpe las candidaturas que faltan.</p>
+      </div>
+      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: El registro de antes, dentro" hidden></button>
       <div class="detalle">
         <div class="v-media"><video controls muted loop playsinline preload="none" width="1280" height="800" poster="video/importar-poster.webp?v=20261118-3"
           aria-label="Vídeo sin sonido de Importar del registro: la app lee el archivo de candidaturas enviadas, separa 5 nuevas de 3 que ya están en el tablero, se pulsa «Añadir 5 candidaturas» y queda «Todo al día».">
@@ -340,7 +273,7 @@
         <div class="v-texto">
           <p class="num">05 / 06 · Importar</p>
           <h2>El registro de antes, dentro</h2>
-          <p>La app lee el Markdown que llevaba y añade de golpe las candidaturas que faltan.</p>
+          <p class="repite">La app lee el Markdown que llevaba y añade de golpe las candidaturas que faltan.</p>
         </div>
       </div>
     </article>
@@ -349,6 +282,7 @@
     <article class="tesela t-arq" style="--i:13">
       <p class="etiqueta">Por dentro</p>
       <h2>Una API en .NET y un front en Angular</h2>
+      <p class="frase">Tests con xUnit y Vitest en cada push a main.</p>
       <div class="esquema" aria-hidden="true">
         <div class="nodo n-front"><b>Front</b><span>Angular 22</span></div>
         <span class="enlace">→</span>
@@ -362,63 +296,26 @@
         </div>
         <div class="n-movil"><span>Móvil</span><b>403</b></div>
       </div>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Por dentro" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico">
-          <ul class="capas capas-lista">
-            <li><b>En mi PC, la API</b> ASP.NET Core Web API (.NET 10), ProblemDetails y OpenAPI.</li>
-            <li><b>La base de datos</b> Entity Framework Core + SQLite, con migraciones.</li>
-            <li><b>El front</b> Angular 22 (standalone, signals, zoneless), Tailwind 4 y Angular Material.</li>
-            <li><b>Desde el PC salen</b> Claude Code, con una plantilla por tarea y la respuesta validada con un esquema; el correo, por Microsoft Graph, con vista previa y confirmación; y la carpeta Curriculum, con lectura acotada.</li>
-            <li><b>El móvil</b> entra por la red; para lo que lanza Claude o escribe archivos, la API le responde 403.</li>
-          </ul>
-        </div>
-        <div class="v-texto">
-          <p class="num">Por dentro</p>
-          <h2>Una API en .NET y un front en Angular</h2>
-          <p>Tests con xUnit y Vitest. GitHub Actions los pasa en cada push a main.</p>
-        </div>
-      </div>
     </article>
 
     <article class="tesela t-detalle t-d409" style="--i:14">
       <p class="codigo">409</p><h2>No se pisa un cambio</h2>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: 409, no se pisa un cambio" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico" aria-hidden="true"><p class="codigo-grande">409</p></div>
-        <div class="v-texto"><p class="num">Por dentro</p><h2>No se pisa un cambio</h2>
-          <p>Si cambio la misma candidatura desde dos sitios, el segundo recibe un 409 en vez de pisar el cambio (concurrencia optimista).</p></div>
-      </div>
+      <p class="frase">Si cambio la misma candidatura desde dos sitios, el segundo recibe un 409.</p>
     </article>
 
     <article class="tesela t-detalle t-naranja t-d403" style="--i:15">
       <p class="codigo">403</p><h2>Claude, solo desde el PC</h2>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: 403, Claude solo desde el PC" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico" aria-hidden="true"><p class="codigo-grande naranja">403</p></div>
-        <div class="v-texto"><p class="num">Por dentro</p><h2>Claude, solo desde el PC</h2>
-          <p>Lo que lanza Claude o escribe archivos solo se pide desde el propio PC. Desde el móvil, la API responde 403.</p></div>
-      </div>
+      <p class="frase">Desde el móvil, lo que lanza Claude o escribe archivos da 403.</p>
     </article>
 
     <article class="tesela t-detalle t-dcur" style="--i:16">
       <p class="codigo codigo-largo">/curriculum</p><h2>Solo sus carpetas</h2>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: /curriculum, solo sus carpetas" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico" aria-hidden="true"><p class="codigo-grande codigo-largo">/curriculum</p></div>
-        <div class="v-texto"><p class="num">Por dentro</p><h2>Solo sus carpetas</h2>
-          <p>Solo abre CV y cartas de unas carpetas concretas. Comprueba rutas, enlaces duros y la ruta final del archivo ya abierto, para que nunca sirva otra cosa.</p></div>
-      </div>
+      <p class="frase">Solo abre CV y cartas de unas carpetas concretas.</p>
     </article>
 
     <article class="tesela t-detalle t-dmad" style="--i:17">
       <p class="codigo codigo-largo">Europe/<wbr>Madrid</p><h2>Cambio de hora incluido</h2>
-      <button class="abrir" type="button" aria-haspopup="dialog" aria-label="Ampliar: Europe/Madrid, cambio de hora incluido" hidden><span class="abrir-icono" aria-hidden="true"></span></button>
-      <div class="detalle">
-        <div class="v-media v-grafico" aria-hidden="true"><p class="codigo-grande codigo-largo">Europe/<wbr>Madrid</p></div>
-        <div class="v-texto"><p class="num">Por dentro</p><h2>Cambio de hora incluido</h2>
-          <p>Fechas en hora de Madrid, probado con el cambio de hora de marzo, incluida la hora que ese día no existe.</p></div>
-      </div>
+      <p class="frase">Probado con el cambio de hora de marzo, incluida la hora que ese día no existe.</p>
     </article>
 
     <!-- Contacto -->
@@ -462,7 +359,7 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=20261206-4" defer></script>
-  <script data-goatcounter="https://edulara.goatcounter.com/count" async src="js/count.js?v=20261206-4"></script>
+  <script src="js/main.js?v=20261206-5" defer></script>
+  <script data-goatcounter="https://edulara.goatcounter.com/count" async src="js/count.js?v=20261206-5"></script>
 </body>
 </html>
