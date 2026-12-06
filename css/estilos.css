@@ -865,31 +865,12 @@ kbd {
   .ampliar:hover { color: var(--tinta); border-color: var(--tinta); }
 }
 
-/* ---------- Franja ---------- */
-.franja {
-  position: relative;
-  z-index: 5;
-  width: 110vw;
-  margin: -34px 0 -34px -5vw;
-  padding-block: 16px;
-  overflow: hidden;
-  background: var(--tinta);
-  border-block: 3px solid var(--lima);
-  transform: rotate(-2deg);
-}
-.franja-cinta { display: flex; width: max-content; animation: desplazar 32s linear infinite; }
-.franja-grupo { display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap; }
-.franja span { font: 800 clamp(1.5rem, 3.2vw, 2.5rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: var(--papel); }
-.franja i { font-style: normal; color: var(--lima); font-size: clamp(1.1rem, 2.2vw, 1.7rem); }
-@keyframes desplazar { to { transform: translateX(-50%); } }
-
 /* ---------- Por qué ---------- */
 .por-que {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(40px, 6vw, 90px);
   align-items: center;
-  padding-top: 30px;
 }
 .por-que-texto p { color: var(--lapiz-osc); font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.7; max-width: 58ch; }
 .txt { font-family: var(--mono); font-weight: 700; color: var(--lima); letter-spacing: -.04em; }
@@ -1218,15 +1199,12 @@ kbd {
 @keyframes revela-entra { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
 
 /* Animaciones en pausa (botón del hero) */
-.pausado .radar-barrido,
-.pausado .franja-cinta { animation-play-state: paused; }
+.pausado .radar-barrido { animation-play-state: paused; }
 
 /* Sin movimiento si la persona lo ha pedido */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .radar-barrido { animation: none; transform: rotate(35deg); }
-  .franja-cinta { animation: none; }
-  .franja-cinta { transform: translateX(-12%); }
   .anima-revela .revela.visible { animation: none; }
   .flecha, .pestanas-lista button, .diapo { transition: none; }
   .pausar, .pausar-carrusel { display: none; }
